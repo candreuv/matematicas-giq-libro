@@ -55,7 +55,7 @@
 
 <div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{2}\): envoltura lineal</span></h5>
 <p>Sea \(S=\{\mathbf v_1,\dots,\mathbf v_k\}\) un conjunto de vectores de un espacio vectorial \(E\). La <strong>envoltura lineal</strong> (o subespacio generado) de \(S\) es el conjunto de todas sus combinaciones lineales:</p>
-<p>\[ \mathcal L(S)=\mathcal L(\mathbf v_1,\dots,\mathbf v_k)=\{\alpha_1\mathbf v_1+\dots+\alpha_k\mathbf v_k:\ \alpha_1,\dots,\alpha_k\in\mathbb K\}. \]</p>
+<p>\[ \begin{aligned} \mathcal L(S)&amp;=\mathcal L(\mathbf v_1,\dots,\mathbf v_k)\\ &amp;=\{\alpha_1\mathbf v_1+\dots+\alpha_k\mathbf v_k:\ \alpha_1,\dots,\alpha_k\in\mathbb K\}. \end{aligned} \]</p>
 </div>
 
 <div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): la envoltura lineal es un subespacio</span></h5>
@@ -71,7 +71,7 @@
 <p>Calcula \(\mathcal L(\mathbf v_1,\mathbf v_2)\) con \(\mathbf v_1=(1,1,1)\) y \(\mathbf v_2=(1,0,1)\). ¿Están \((5,6,5)\) y \((1,0,2)\) en ella?</p>
 <dl><dt>Solución</dt><dd>
 <p>Por definición,</p>
-<p>\[ \mathcal L(\mathbf v_1,\mathbf v_2)=\{\alpha(1,1,1)+\beta(1,0,1)\}=\{(\alpha+\beta,\ \alpha,\ \alpha+\beta):\ \alpha,\beta\in\mathbb R\}. \]</p>
+<p>\[ \begin{aligned} \mathcal L(\mathbf v_1,\mathbf v_2)&amp;=\{\alpha(1,1,1)+\beta(1,0,1)\}\\ &amp;=\{(\alpha+\beta,\ \alpha,\ \alpha+\beta):\ \alpha,\beta\in\mathbb R\}. \end{aligned} \]</p>
 <p>Todos sus vectores tienen la primera y la tercera componentes iguales, y la primera y la segunda pueden tomar cualquier valor (\(a=\alpha+\beta\), \(b=\alpha\)). Por tanto,</p>
 <p>\[ \mathcal L(\mathbf v_1,\mathbf v_2)=\{(x,y,z)\in\mathbb R^3:\ x=z\}, \]</p>
 <p>un plano que pasa por el origen. El vector \((5,6,5)\) está en él: resolviendo \(\alpha+\beta=5\), \(\alpha=6\), obtenemos \((5,6,5)=6\,\mathbf v_1-\mathbf v_2\). En cambio, \((1,0,2)\) no está, porque \(1\ne2\).</p>
@@ -133,7 +133,7 @@ es compatible para cualquier \((x,y)\). La matriz de coeficientes tiene rango 2,
 
 <div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) __F1__</span></h5>
 <p>Considera las matrices</p>
-<p>\[ M_1=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\quad M_2=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad M_3=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}. \]</p>
+<p>\[ M_1=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\ M_2=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\ M_3=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}. \]</p>
 <ol>
 <li>¿Pertenecen \(P=\begin{pmatrix}3&amp;3\\1&amp;1\end{pmatrix}\) y \(Q=\begin{pmatrix}4&amp;3\\1&amp;-2\end{pmatrix}\) a \(\mathcal L(M_1,M_2,M_3)\)?</li>
 <li>¿Es \(\{M_1,M_2,M_3\}\) un sistema generador de \(\mathbb R_{2\times2}\)?</li>
@@ -158,7 +158,7 @@ Para \(P\): \(\beta=1\), \(\alpha+\beta=3\Rightarrow\alpha=2\), \(\alpha+\gamma=
 <ol>
 <li>De \(\alpha\mathbf u+\beta\mathbf v=\mathbf w\) sale el sistema \(\alpha+\beta=1\), \(2\alpha+3\beta=1\), \(\alpha+2\beta=0\). De la primera y la tercera, \(\beta=-1\) y \(\alpha=2\), y la segunda se cumple: \(\mathbf w=2\mathbf u-\mathbf v\). Para \(\mathbf z\), la primera y la tercera ecuaciones (\(\alpha+\beta=1\), \(\alpha+2\beta=0\)) dan otra vez \(\alpha=2\), \(\beta=-1\), pero la segunda exige \(2\alpha+3\beta=0\), y sale \(1\ne0\): incompatible.</li>
 <li>Escalonamos la ampliada con un vector genérico \((x,y,z)\):
-<p>\[ \left(\begin{array}{cc|c}1&amp;1&amp;x\\2&amp;3&amp;y\\1&amp;2&amp;z\end{array}\right)\to\left(\begin{array}{cc|c}1&amp;1&amp;x\\0&amp;1&amp;y-2x\\0&amp;1&amp;z-x\end{array}\right)\to\left(\begin{array}{cc|c}1&amp;1&amp;x\\0&amp;1&amp;y-2x\\0&amp;0&amp;x-y+z\end{array}\right). \nonumber \]</p>
+<p>\[ \begin{gathered} \left(\begin{array}{cc|c}1&amp;1&amp;x\\2&amp;3&amp;y\\1&amp;2&amp;z\end{array}\right)\to\left(\begin{array}{cc|c}1&amp;1&amp;x\\0&amp;1&amp;y-2x\\0&amp;1&amp;z-x\end{array}\right)\\ \to\left(\begin{array}{cc|c}1&amp;1&amp;x\\0&amp;1&amp;y-2x\\0&amp;0&amp;x-y+z\end{array}\right). \end{gathered} \nonumber \]</p>
 El sistema es compatible si y solo si \(x-y+z=0\). Así, \(\mathcal L(\mathbf u,\mathbf v)\) es el plano \(x-y+z=0\), que pasa por el origen (se comprueba que \(\mathbf w\) lo cumple y \(\mathbf z\) no). No genera \(\mathbb R^3\).</li>
 </ol>
 </dd></dl>
@@ -205,7 +205,7 @@ La solución es \(\alpha=0\), \(\beta=\frac12\), \(\gamma=\frac32\): sí, \(\mat
 <li>El determinante de la matriz con columnas \(\mathbf v_1,\mathbf v_2,\mathbf v_3\) es
 <p>\[ \begin{vmatrix}1&amp;0&amp;2\\0&amp;1&amp;1\\2&amp;1&amp;3\end{vmatrix}=1\cdot(3-1)-0+2\cdot(0-2)=-2\ne0, \nonumber \]</p>
 así que el sistema tiene solución única para cualquier \((x,y,z)\) y los tres vectores generan \(\mathbb R^3\). Resolviendo (por ejemplo, con la inversa),
-<p>\[ \alpha=-x-y+z,\qquad \beta=-x+\frac{y+z}{2},\qquad \gamma=x+\frac{y-z}{2}. \nonumber \]</p>
+<p>\[ \begin{gathered} \alpha=-x-y+z,\qquad \beta=-x+\frac{y+z}{2},\\ \gamma=x+\frac{y-z}{2}. \end{gathered} \nonumber \]</p>
 Matemáticamente se alcanza cualquier composición, pero en la práctica hacen falta \(\alpha,\beta,\gamma\ge0\). Por ejemplo, \((1,0,0)\) exigiría \(\alpha=-1\): no se puede preparar.</li>
 </ol>
 </dd></dl>

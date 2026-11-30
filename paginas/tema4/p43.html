@@ -168,7 +168,7 @@ La misma composición se obtiene con 0.45 L de \(d_1\) y 0.55 L de \(d_2\), sin 
 
 <div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) __F1__</span></h5>
 <p>Describa el subespacio columna de las matrices</p>
-<p>\[ A=\begin{pmatrix}1&amp;2\\0&amp;0\\0&amp;0\end{pmatrix},\qquad B=\begin{pmatrix}1&amp;0\\0&amp;2\\0&amp;0\end{pmatrix},\qquad C=\begin{pmatrix}1&amp;0\\2&amp;0\\0&amp;0\end{pmatrix}, \]</p>
+<p>\[ A=\begin{pmatrix}1&amp;2\\0&amp;0\\0&amp;0\end{pmatrix},\quad B=\begin{pmatrix}1&amp;0\\0&amp;2\\0&amp;0\end{pmatrix},\quad C=\begin{pmatrix}1&amp;0\\2&amp;0\\0&amp;0\end{pmatrix}, \]</p>
 <p>indicando su dimensión, una base, su forma geométrica en \(\mathbb R^3\) y si contiene al vector \(\mathbf b=(1,2,0)\).</p>
 <dl><dt>Solución</dt><dd>
 <ul>
@@ -185,7 +185,7 @@ La misma composición se obtiene con 0.45 L de \(d_1\) y 0.55 L de \(d_2\), sin 
 <p>indique su dimensión, compruebe que \(\mathbf b=(1,0,-1,2)\in V\) y calcule las coordenadas de \(\mathbf b\) en la base obtenida.</p>
 <dl><dt>Solución</dt><dd>
 <p>Despejando \(x=-y-z\), los vectores de \(V\) son</p>
-<p>\[ (-y-z,\ y,\ z,\ t)=y\,(-1,1,0,0)+z\,(-1,0,1,0)+t\,(0,0,0,1). \nonumber \]</p>
+<p>\[ \begin{aligned} (-y-z,\ y,\ z,\ t)&amp;=y\,(-1,1,0,0)+z\,(-1,0,1,0)\\ &amp;\quad+t\,(0,0,0,1). \end{aligned} \nonumber \]</p>
 <p>Los tres vectores generan \(V\) y son LI (cada uno tiene un 1 en una posición, la 2.ª, la 3.ª o la 4.ª, en la que los demás tienen un 0). Así que \(\mathcal B=\{(-1,1,0,0),(-1,0,1,0),(0,0,0,1)\}\) es una base y \(\dim V=3\). El vector \(\mathbf b\) cumple \(1+0-1=0\), luego está en \(V\), y con \(y=0\), \(z=-1\), \(t=2\):</p>
 <p>\[ [\mathbf b]_{\mathcal B}=\begin{pmatrix}0\\-1\\2\end{pmatrix}. \nonumber \]</p>
 </dd></dl>
@@ -204,7 +204,7 @@ La misma composición se obtiene con 0.45 L de \(d_1\) y 0.55 L de \(d_2\), sin 
 <p>¿Para qué valores de \(a\in\mathbb R\) son linealmente independientes los vectores \(\mathbf u=(1,1,1)\), \(\mathbf v=(1,a,a^2)\) y \(\mathbf w=(1,2,4)\)? Interprete los casos en que no lo son.</p>
 <dl><dt>Solución</dt><dd>
 <p>Colocamos los vectores como filas (el determinante no cambia al trasponer) y restamos la primera fila a las otras dos:</p>
-<p>\[ \begin{vmatrix}1&amp;1&amp;1\\1&amp;a&amp;a^2\\1&amp;2&amp;4\end{vmatrix}=\begin{vmatrix}1&amp;1&amp;1\\0&amp;a-1&amp;a^2-1\\0&amp;1&amp;3\end{vmatrix}=3(a-1)-(a^2-1)=(a-1)(2-a). \nonumber \]</p>
+<p>\[ \begin{aligned} \begin{vmatrix}1&amp;1&amp;1\\1&amp;a&amp;a^2\\1&amp;2&amp;4\end{vmatrix}&amp;=\begin{vmatrix}1&amp;1&amp;1\\0&amp;a-1&amp;a^2-1\\0&amp;1&amp;3\end{vmatrix}\\ &amp;=3(a-1)-(a^2-1)=(a-1)(2-a). \end{aligned} \nonumber \]</p>
 <p>Son LI si y solo si \(a\ne1\) y \(a\ne2\). Si \(a=1\), \(\mathbf v=\mathbf u\); si \(a=2\), \(\mathbf v=\mathbf w\): en los dos casos hay un vector repetido.</p>
 </dd></dl>
 </div>
@@ -247,11 +247,11 @@ El rango es 2 &lt; 3: el conjunto es <strong>LD</strong>.</li>
 
 <div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{8}\) __F3__</span></h5>
 <p>Considere los subespacios de \(\mathbb R_{2\times2}\)</p>
-<p>\[ U=\left\{\begin{pmatrix}u&amp;-u-x\\0&amp;x\end{pmatrix}:\ u,x\in\mathbb R\right\},\qquad V=\left\{\begin{pmatrix}v&amp;0\\w&amp;-v\end{pmatrix}:\ v,w\in\mathbb R\right\}. \]</p>
+<p>\[ \begin{gathered} U=\left\{\begin{pmatrix}u&amp;-u-x\\0&amp;x\end{pmatrix}:\ u,x\in\mathbb R\right\},\\ V=\left\{\begin{pmatrix}v&amp;0\\w&amp;-v\end{pmatrix}:\ v,w\in\mathbb R\right\}. \end{gathered} \]</p>
 <p>Encuentre una base y la dimensión de \(U\), de \(V\), de \(U\cap V\) y de \(U+V\). Compruebe que \(\dim(U+V)=\dim U+\dim V-\dim(U\cap V)\).</p>
 <dl><dt>Solución</dt><dd>
 <p>Separando parámetros,</p>
-<p>\[ U=\mathcal L\left(U_1=\begin{pmatrix}1&amp;-1\\0&amp;0\end{pmatrix},\ U_2=\begin{pmatrix}0&amp;-1\\0&amp;1\end{pmatrix}\right),\quad V=\mathcal L\left(V_1=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\ V_2=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}\right). \nonumber \]</p>
+<p>\[ \begin{gathered} U=\mathcal L\left(U_1=\begin{pmatrix}1&amp;-1\\0&amp;0\end{pmatrix},\ U_2=\begin{pmatrix}0&amp;-1\\0&amp;1\end{pmatrix}\right),\\ V=\mathcal L\left(V_1=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\ V_2=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}\right). \end{gathered} \nonumber \]</p>
 <p>En cada caso las dos matrices no son proporcionales, así que son LI: \(\dim U=\dim V=2\).</p>
 <p><strong>Intersección.</strong> Igualando un elemento de cada uno: \(u=v\), \(-u-x=0\), \(0=w\), \(x=-v\). De ahí \(w=0\), \(x=-u\) y \(v=u\), y la segunda ecuación se cumple. Los elementos comunes son \(u\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\): \(U\cap V=\mathcal L(V_1)\), de dimensión 1.</p>
 <p><strong>Suma.</strong> \(U+V=\mathcal L(U_1,U_2,V_1,V_2)\). Escribiendo cada matriz como el vector de sus 4 entradas (en la base canónica) y escalonando la matriz que las tiene como columnas, el rango es 3, con pivotes en las columnas de \(U_1\), \(U_2\) y \(V_2\) (de hecho, \(V_1=U_1-U_2\)). Así, \(\{U_1,U_2,V_2\}\) es una base de \(U+V\), y \(\dim(U+V)=3\). Se comprueba la fórmula: \(3=2+2-1\). (Las matrices de \(U+V\) son exactamente las \(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\) con \(a+b+d=0\).)</p>
