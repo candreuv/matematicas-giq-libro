@@ -34,7 +34,7 @@
 <p>Sea \(f:E\to F\) una aplicación.</p>
 <ul>
 <li>\(f\) es <strong>inyectiva</strong> si elementos distintos tienen imágenes distintas:
-<p>\[ x\neq y\ \Longrightarrow\ f(x)\neq f(y),\quad\text{o, equivalentemente,}\quad f(x)=f(y)\ \Longrightarrow\ x=y. \]</p></li>
+<p>\[ x\neq y\ \Longrightarrow\ f(x)\neq f(y), \]</p><p>o, equivalentemente,</p><p>\[ f(x)=f(y)\ \Longrightarrow\ x=y. \]</p></li>
 <li>\(f\) es <strong>suprayectiva</strong> (o sobreyectiva) si todo elemento del codominio es imagen de alguno del dominio:
 <p>\[ \forall y\in F,\ \exists x\in E:\ f(x)=y. \]</p></li>
 <li>\(f\) es <strong>biyectiva</strong> si es inyectiva y suprayectiva a la vez: cada elemento de \(F\) es imagen de <em>exactamente un</em> elemento de \(E\). También se dice que \(f\) es una correspondencia «uno a uno» entre \(E\) y \(F\).</li>
@@ -74,7 +74,7 @@
 
 <div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): criterio de linealidad</span></h5>
 <p>Una aplicación \(T:E\to F\) entre espacios vectoriales sobre \(\mathbb K\) es lineal si y solo si</p>
-<p>\[ T(\alpha\mathbf u+\beta\mathbf v)=\alpha\,T(\mathbf u)+\beta\,T(\mathbf v)\qquad\text{para todos }\mathbf u,\mathbf v\in E,\ \alpha,\beta\in\mathbb K. \]</p>
+<p>\[ T(\alpha\mathbf u+\beta\mathbf v)=\alpha\,T(\mathbf u)+\beta\,T(\mathbf v) \]</p><p>para todos \(\mathbf u,\mathbf v\in E\) y todos \(\alpha,\beta\in\mathbb K\).</p>
 </div>
 <dl><dt>Demostración</dt><dd>
 <p>Si \(T\) es lineal, aplicando primero la condición 1 y después la 2, \(T(\alpha\mathbf u+\beta\mathbf v)=T(\alpha\mathbf u)+T(\beta\mathbf v)=\alpha T(\mathbf u)+\beta T(\mathbf v)\). Recíprocamente, si se cumple la igualdad del enunciado, tomando \(\alpha=\beta=1\) obtenemos la condición 1, y tomando \(\beta=0\) (y usando que \(0\,\mathbf v=\mathbf 0\)) obtenemos la condición 2. \(\blacksquare\)</p>
@@ -206,8 +206,8 @@
 
 <div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) __F2__</span></h5>
 <p>Demuestra que son lineales las aplicaciones</p>
-<p>\[ T\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=\begin{pmatrix}y-x\\z-y\\t-z\end{pmatrix},\ T:\mathbb R^4\to\mathbb R^3, \]</p>
-<p>\[ G\begin{pmatrix}a\\b\\c\end{pmatrix}=(a+2b+3c)+(a+2b)\,x+c\,x^2,\ G:\mathbb R^3\to\mathcal P_2. \]</p>
+<p>\(T:\mathbb R^4\to\mathbb R^3\) y \(G:\mathbb R^3\to\mathcal P_2\), dadas por</p><p>\[ T\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=\begin{pmatrix}y-x\\z-y\\t-z\end{pmatrix}, \]</p>
+<p>\[ G\begin{pmatrix}a\\b\\c\end{pmatrix}=(a+2b+3c)+(a+2b)\,x+c\,x^2. \]</p>
 <dl><dt>Pista</dt><dd><p>Cada componente de \(T\), y cada coeficiente del polinomio \(G(a,b,c)\), es una suma de constantes por las variables, sin productos entre variables ni términos independientes.</p></dd></dl>
 <dl><dt>Solución</dt><dd>
 <p>Para \(T\): sean \(\mathbf u=(x,y,z,t)\), \(\mathbf u'=(x',y',z',t')\) y \(\alpha,\beta\in\mathbb R\). La primera componente de \(T(\alpha\mathbf u+\beta\mathbf u')\) es \((\alpha y+\beta y')-(\alpha x+\beta x')=\alpha(y-x)+\beta(y'-x')\), que es la primera componente de \(\alpha T(\mathbf u)+\beta T(\mathbf u')\). Las otras dos se comprueban igual.</p>

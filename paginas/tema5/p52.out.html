@@ -82,7 +82,7 @@
 <li>El <strong>núcleo</strong> de \(T\) es el conjunto de vectores de \(E\) cuya imagen es el vector nulo:
 <p>\[ \operatorname{N}(T)=\{\mathbf x\in E:\ T(\mathbf x)=\mathbf 0\}. \nonumber \]</p></li>
 <li>La <strong>imagen</strong> de \(T\) es el conjunto de todas las imágenes:
-<p>\[ \operatorname{Im}(T)=\{T(\mathbf x):\ \mathbf x\in E\}=\{\mathbf y\in F:\ \exists\,\mathbf x\in E,\ T(\mathbf x)=\mathbf y\}. \nonumber \]</p></li>
+<p>\[ \begin{aligned} \operatorname{Im}(T)&amp;=\{T(\mathbf x):\ \mathbf x\in E\}\\ &amp;=\{\mathbf y\in F:\ \exists\,\mathbf x\in E,\ T(\mathbf x)=\mathbf y\}. \end{aligned} \nonumber \]</p></li>
 </ul>
 <p>Al núcleo también se le llama <em>kernel</em>, y se escribe \(\ker T\).</p>
 </div>
@@ -116,7 +116,7 @@
 <p><strong>Núcleo.</strong> \(B(\mathbf x)=\mathbf 0\) es el sistema homogéneo de 2 ecuaciones y 6 incógnitas</p>
 <p>\[ s_A=u_A+v_A,\qquad s_B=u_B+v_B. \nonumber \]</p>
 <p>La matriz tiene rango 2, así que es compatible indeterminado con \(6-2=4\) parámetros libres, por ejemplo \(u_A,u_B,v_A,v_B\). Entonces</p>
-<p>\[ \mathbf x=\begin{pmatrix}u_A\\u_B\\v_A\\v_B\\u_A+v_A\\u_B+v_B\end{pmatrix}=u_A\begin{pmatrix}1\\0\\0\\0\\1\\0\end{pmatrix}+u_B\begin{pmatrix}0\\1\\0\\0\\0\\1\end{pmatrix}+v_A\begin{pmatrix}0\\0\\1\\0\\1\\0\end{pmatrix}+v_B\begin{pmatrix}0\\0\\0\\1\\0\\1\end{pmatrix}. \nonumber \]</p>
+<p>\[ \mathbf x=\begin{pmatrix}u_A\\u_B\\v_A\\v_B\\u_A+v_A\\u_B+v_B\end{pmatrix}, \nonumber \]</p><p>es decir,</p><p>\[ \begin{aligned} \mathbf x&amp;=u_A\begin{pmatrix}1\\0\\0\\0\\1\\0\end{pmatrix}+u_B\begin{pmatrix}0\\1\\0\\0\\0\\1\end{pmatrix}\\ &amp;\quad+v_A\begin{pmatrix}0\\0\\1\\0\\1\\0\end{pmatrix}+v_B\begin{pmatrix}0\\0\\0\\1\\0\\1\end{pmatrix}. \end{aligned} \nonumber \]</p>
 <p>Estos cuatro vectores generan el núcleo y son LI (mirando las cuatro primeras componentes, una combinación nula obliga a \(u_A=u_B=v_A=v_B=0\)). Son una base, y \(\dim\operatorname{N}(B)=4\). <em>Interpretación:</em> las operaciones sin fugas son exactamente aquellas en las que cada componente sale en la misma cantidad en la que entra; podemos elegir libremente las cuatro entradas, y las salidas quedan determinadas. El núcleo no es todo \(\mathbb R^6\): por ejemplo, \((1,1,1,1,0,0)^T\) (entra materia y no sale nada) no está en él.</p>
 <p><strong>Imagen.</strong> Es el subespacio generado por las columnas de la matriz del Ejemplo 5.2.1: \((-1,0)\), \((0,-1)\), \((-1,0)\), \((0,-1)\), \((1,0)\) y \((0,1)\). Hay muchas repetidas (salvo el signo), pero ya \((1,0)\) y \((0,1)\) son LI y generan \(\mathbb R^2\). Así que</p>
 <p>\[ \operatorname{Im}(B)=\mathbb R^2,\qquad \dim\operatorname{Im}(B)=2. \nonumber \]</p>
@@ -187,7 +187,7 @@
 
 <div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
 <p>Para las aplicaciones lineales del Ejercicio 5.1.3,</p>
-<p>\[ T\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=\begin{pmatrix}y-x\\z-y\\t-z\end{pmatrix},\qquad G\begin{pmatrix}a\\b\\c\end{pmatrix}=(a+2b+3c)+(a+2b)\,x+c\,x^2, \nonumber \]</p>
+<p>\[ T\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=\begin{pmatrix}y-x\\z-y\\t-z\end{pmatrix}, \nonumber \]</p><p>\[ G\begin{pmatrix}a\\b\\c\end{pmatrix}=(a+2b+3c)+(a+2b)\,x+c\,x^2, \nonumber \]</p>
 <p>calcula el núcleo, la imagen y sus dimensiones. Comprueba el teorema de las dimensiones en ambos casos.</p>
 <dl><dt>Pista</dt><dd><p>Para \(G\), agrupa los términos de \(G(a,b,c)\) según aparezcan \(a+2b\) o \(c\).</p></dd></dl>
 <dl><dt>Solución</dt><dd>
@@ -247,7 +247,7 @@
 <dl><dt>Solución</dt><dd>
 <ol>
 <li>Nodo 1: entra \(C_1\), salen \(C_2\) y \(C_3\). Nodo 2: entra \(C_2\), sale \(C_5\). Nodo 3: entra \(C_3\), sale \(C_4\). Nodo 4: entran \(C_4\) y \(C_5\), sale \(C_6\). Así que
-<p>\[ T(\mathbf C)=\begin{pmatrix}C_1-C_2-C_3\\C_2-C_5\\C_3-C_4\\C_4+C_5-C_6\end{pmatrix}=\begin{pmatrix}1&amp;-1&amp;-1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0&amp;-1&amp;0\\0&amp;0&amp;1&amp;-1&amp;0&amp;0\\0&amp;0&amp;0&amp;1&amp;1&amp;-1\end{pmatrix}\mathbf C. \nonumber \]</p></li>
+<p>\[ \begin{aligned} T(\mathbf C)&amp;=\begin{pmatrix}C_1-C_2-C_3\\C_2-C_5\\C_3-C_4\\C_4+C_5-C_6\end{pmatrix}\\ &amp;=\begin{pmatrix}1&amp;-1&amp;-1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0&amp;-1&amp;0\\0&amp;0&amp;1&amp;-1&amp;0&amp;0\\0&amp;0&amp;0&amp;1&amp;1&amp;-1\end{pmatrix}\mathbf C. \end{aligned} \nonumber \]</p></li>
 <li>Son los vectores con \(T(\mathbf C)=\mathbf 0\): forman el núcleo \(\operatorname{N}(T)\), que es un subespacio de \(\mathbb R^6\). La matriz tiene rango 4: ya está escalonada si miramos las columnas 1, 2, 3 y 4, que tienen pivote en las filas 1, 2, 3 y 4. Por el teorema de las dimensiones, \(\dim\operatorname{N}(T)=6-4=2\).</li>
 <li>Dos caudales son libres y los otros cuatro dependen de ellos. Por ejemplo, con \(C_2\) y \(C_3\) libres: \(C_5=C_2\), \(C_4=C_3\), \(C_1=C_2+C_3\) y \(C_6=C_4+C_5=C_2+C_3\). Es decir,
 <p>\[ \operatorname{N}(T)=\mathcal L\{(1,1,0,0,1,1),\ (1,0,1,1,0,1)\}. \nonumber \]</p>

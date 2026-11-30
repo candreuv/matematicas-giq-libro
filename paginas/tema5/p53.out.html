@@ -102,7 +102,7 @@ es decir, 3 L de \(\mathbf v_1\) y 4 L de \(\mathbf v_2\). Comprobación: \(3(3,
 
 <div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{2}\) (Laboratorio): mezclar, concentrar y filtrar en una sola matriz</span></h5>
 <p><em>Contexto.</em> Dos sistemas de mezclado preparan disoluciones de dos solutos \(A\) y \(B\) a partir de unas cantidades \(\mathbf x=(\alpha,\beta)^T\) (en litros) de sus disoluciones madre. El resultado son los gramos de cada soluto:</p>
-<p>\[ S_1(\mathbf x)=\alpha\begin{pmatrix}10\\0\end{pmatrix}+\beta\begin{pmatrix}0\\10\end{pmatrix}=\begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}\mathbf x,\qquad S_2(\mathbf x)=\alpha\begin{pmatrix}5\\5\end{pmatrix}+\beta\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}5&amp;1\\5&amp;2\end{pmatrix}\mathbf x. \nonumber \]</p>
+<p>\[ \begin{aligned} S_1(\mathbf x)&amp;=\alpha\begin{pmatrix}10\\0\end{pmatrix}+\beta\begin{pmatrix}0\\10\end{pmatrix}=\begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}\mathbf x,\\ S_2(\mathbf x)&amp;=\alpha\begin{pmatrix}5\\5\end{pmatrix}+\beta\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}5&amp;1\\5&amp;2\end{pmatrix}\mathbf x. \end{aligned} \nonumber \]</p>
 <p>Con las mismas cantidades \(\mathbf x\) en ambos sistemas, el proceso es:</p>
 <ol>
 <li>quintuplicar lo que produce el sistema 2 (por ejemplo, usando cinco unidades en paralelo);</li>
@@ -112,7 +112,7 @@ es decir, 3 L de \(\mathbf v_1\) y 4 L de \(\mathbf v_2\). Comprobación: \(3(3,
 <p>Encuentra la matriz del proceso completo y calcula el resultado para \(\mathbf x=(1,2)^T\).</p>
 <dl><dt>Solución</dt><dd>
 <p>Los pasos 1 y 2 dan la aplicación \(S_1+5S_2\), cuya matriz es la suma</p>
-<p>\[ \begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}+5\begin{pmatrix}5&amp;1\\5&amp;2\end{pmatrix}=\begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}+\begin{pmatrix}25&amp;5\\25&amp;10\end{pmatrix}=\begin{pmatrix}35&amp;5\\25&amp;20\end{pmatrix}. \nonumber \]</p>
+<p>\[ \begin{aligned} &amp;\begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}+5\begin{pmatrix}5&amp;1\\5&amp;2\end{pmatrix}\\ &amp;\quad=\begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}+\begin{pmatrix}25&amp;5\\25&amp;10\end{pmatrix}=\begin{pmatrix}35&amp;5\\25&amp;20\end{pmatrix}. \end{aligned} \nonumber \]</p>
 <p>El filtro es la aplicación lineal \(F(a,b)=(0.4\,a,\ 0.5\,b)\), con matriz \(\begin{pmatrix}0.4&amp;0\\0&amp;0.5\end{pmatrix}\). Como el filtro actúa <em>después</em>, el proceso es \(M=F\circ(S_1+5S_2)\), con matriz</p>
 <p>\[ M=\begin{pmatrix}0.4&amp;0\\0&amp;0.5\end{pmatrix}\begin{pmatrix}35&amp;5\\25&amp;20\end{pmatrix}=\begin{pmatrix}14&amp;2\\12.5&amp;10\end{pmatrix}. \nonumber \]</p>
 <p>Para \(\mathbf x=(1,2)^T\):</p>
@@ -136,7 +136,7 @@ es decir, 3 L de \(\mathbf v_1\) y 4 L de \(\mathbf v_2\). Comprobación: \(3(3,
 <dl><dt>Solución</dt><dd>
 <ol>
 <li>La matriz con los vectores de \(\mathcal B\) por columnas es \(P_{\mathcal B}=(\mathrm{Id})_{\mathcal B\mathcal C}\). La que buscamos es su inversa:
-<p>\[ P_{\mathcal B}=\begin{pmatrix}1&amp;3&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix},\qquad (\mathrm{Id})_{\mathcal C\mathcal B}=P_{\mathcal B}^{-1}=\begin{pmatrix}1&amp;-3&amp;-1\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}. \nonumber \]</p>
+<p>\[ \begin{gathered} P_{\mathcal B}=\begin{pmatrix}1&amp;3&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix},\\ (\mathrm{Id})_{\mathcal C\mathcal B}=P_{\mathcal B}^{-1}=\begin{pmatrix}1&amp;-3&amp;-1\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}. \end{gathered} \nonumber \]</p>
 (Se comprueba que \(P_{\mathcal B}P_{\mathcal B}^{-1}=I\).)</li>
 <li>\[ [\mathbf x]_{\mathcal B}=\begin{pmatrix}1&amp;-3&amp;-1\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}2\\1\\3\end{pmatrix}=\begin{pmatrix}-4\\1\\3\end{pmatrix}. \nonumber \]
 Comprobación: \(-4(1,0,0)+(3,1,0)+3(1,0,1)=(2,1,3)\).</li>
@@ -167,7 +167,7 @@ Comprobación: \(-4(1,0,0)+(3,1,0)+3(1,0,1)=(2,1,3)\).</li>
 <dl><dt>Pista</dt><dd><p>Las columnas de \(M\) son las coordenadas de \(\mathbf b_1\) y \(\mathbf b_2\) en la base \(\mathcal A\).</p></dd></dl>
 <dl><dt>Solución</dt><dd>
 <p>Como \(M=(\mathrm{Id})_{\mathcal B\mathcal A}\), \([\mathbf b_1]_{\mathcal A}=(1,0)\) y \([\mathbf b_2]_{\mathcal A}=(2,3)\). Luego</p>
-<p>\[ \mathbf b_1=1\,(1,1)+0\,(0,2)=(1,1),\qquad \mathbf b_2=2\,(1,1)+3\,(0,2)=(2,8). \nonumber \]</p>
+<p>\[ \begin{aligned} \mathbf b_1&amp;=1\,(1,1)+0\,(0,2)=(1,1),\\ \mathbf b_2&amp;=2\,(1,1)+3\,(0,2)=(2,8). \end{aligned} \nonumber \]</p>
 <p>Así, \(\mathcal B=\{(1,1),\ (2,8)\}\).</p>
 </dd></dl>
 </div>
