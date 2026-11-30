@@ -1,0 +1,232 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Construir la matriz de cambio de base entre dos bases de un espacio vectorial y usarla para traducir coordenadas.</li>
+<li>Saber que la matriz de cambio de base es invertible y que su inversa hace el cambio contrario.</li>
+<li>Sumar aplicaciones lineales, multiplicarlas por escalares y componerlas, y obtener la matriz del resultado.</li>
+<li>Entender que el producto de matrices representa la composición de aplicaciones, y por qué el orden importa.</li>
+<li>Reducir una secuencia de operaciones lineales de un proceso a una única matriz.</li>
+</ul>
+</div>
+
+<h2>Motivación: la misma mezcla con otras disoluciones madre</h2>
+
+<p>En el laboratorio preparamos mezclas de dos solutos combinando dos disoluciones madre. Las cantidades que usamos de cada una son las <em>coordenadas</em> de la mezcla en la base que forman las disoluciones madre. Supongamos que se acaban las disoluciones habituales y en el almacén hay otras dos distintas. Las recetas que teníamos escritas ya no sirven tal cual: hay que <em>traducirlas</em> a las nuevas disoluciones, de modo que la mezcla final sea la misma. Esta traducción es una aplicación lineal muy particular, el <strong>cambio de base</strong>.</p>
+
+<p>Además, un proceso real rara vez consiste en una sola operación: se mezcla, se concentra, se filtra, se calienta... Si cada paso es una aplicación lineal, el proceso completo se obtiene <strong>sumando y componiendo</strong> aplicaciones lineales. Veremos que todo ello se traduce en operaciones con matrices, y que el proceso entero se resume en una sola matriz.</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: la física cuántica descubre que el orden importa</span></h5>
+<p>En el verano de 1925, Werner Heisenberg, con 23 años, se retiró a la isla de Heligoland para recuperarse de una alergia al polen. Allí escribió una nueva teoría del átomo en la que las magnitudes físicas se representaban mediante tablas de números que se multiplicaban con una regla extraña: el resultado de multiplicar \(X\) por \(Y\) no coincidía con el de multiplicar \(Y\) por \(X\). Heisenberg no sabía qué eran esas tablas. Fue su director, Max Born, quien las reconoció: eran matrices, y la regla de Heisenberg era el producto de matrices que Cayley había definido setenta años antes para componer transformaciones. Que \(XY\neq YX\) acabó siendo el corazón del principio de incertidumbre: medir una magnitud y luego otra no es lo mismo que hacerlo en el orden contrario.</p>
+</div>
+
+<h2>Matriz de cambio de base</h2>
+
+<p>Si \(\mathcal A\) y \(\mathcal B\) son dos bases del mismo espacio \(E\), un vector \(\mathbf x\) tiene unas coordenadas \([\mathbf x]_{\mathcal A}\) en la primera y otras \([\mathbf x]_{\mathcal B}\) en la segunda. El vector es el mismo; solo cambia la forma de describirlo. La traducción entre ambas descripciones es un caso particular de la matriz asociada de la sección anterior.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): matriz de cambio de base</span></h5>
+<p>Sean \(\mathcal A=\{\mathbf a_1,\dots,\mathbf a_n\}\) y \(\mathcal B\) dos bases de un espacio vectorial \(E\). La <strong>matriz de cambio de base</strong> de \(\mathcal A\) a \(\mathcal B\) es la matriz asociada a la identidad \(\mathrm{Id}_E\) en esas bases:</p>
+<p>\[ (\mathrm{Id}_E)_{\mathcal A\mathcal B}=\Big([\mathbf a_1]_{\mathcal B}\ \ [\mathbf a_2]_{\mathcal B}\ \cdots\ [\mathbf a_n]_{\mathcal B}\Big). \]</p>
+<p>Su columna \(j\) son las coordenadas del vector \(\mathbf a_j\) de la base de partida, expresado en la base de llegada. Por el Teorema 5.2.1, para todo \(\mathbf x\in E\),</p>
+<p>\[ [\mathbf x]_{\mathcal B}=(\mathrm{Id}_E)_{\mathcal A\mathcal B}\,[\mathbf x]_{\mathcal A}. \]</p>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): la matriz de cambio de base es invertible</span></h5>
+<p>Toda matriz de cambio de base es invertible, y su inversa es el cambio de base en sentido contrario:</p>
+<p>\[ (\mathrm{Id}_E)_{\mathcal B\mathcal A}=\big((\mathrm{Id}_E)_{\mathcal A\mathcal B}\big)^{-1}. \]</p>
+<p>En particular, si \(E=\mathbb K^n\) y \(\mathcal C\) es la base canónica, \((\mathrm{Id})_{\mathcal A\mathcal C}=P_{\mathcal A}\) es la matriz que tiene por columnas los vectores de \(\mathcal A\), y</p>
+<p>\[ [\mathbf x]_{\mathcal A}=P_{\mathcal A}^{-1}\,\mathbf x,\qquad (\mathrm{Id})_{\mathcal A\mathcal B}=P_{\mathcal B}^{-1}P_{\mathcal A}. \]</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Sean \(M=(\mathrm{Id}_E)_{\mathcal A\mathcal B}\) y \(N=(\mathrm{Id}_E)_{\mathcal B\mathcal A}\). Para todo \(\mathbf x\), \([\mathbf x]_{\mathcal A}=N[\mathbf x]_{\mathcal B}=NM[\mathbf x]_{\mathcal A}\). Como \([\mathbf x]_{\mathcal A}\) puede ser cualquier vector de \(\mathbb K^n\) (todo vector de coordenadas corresponde a algún \(\mathbf x\)), tomando \([\mathbf x]_{\mathcal A}=\mathbf e_j\) vemos que la columna \(j\) de \(NM\) es \(\mathbf e_j\): \(NM=I\). Del mismo modo, \(MN=I\). Luego \(M\) es invertible y \(M^{-1}=N\).</p>
+<p>En \(\mathbb K^n\), las coordenadas canónicas de un vector son sus componentes, así que la columna \(j\) de \((\mathrm{Id})_{\mathcal A\mathcal C}\) es el propio \(\mathbf a_j\): es \(P_{\mathcal A}\). Por lo anterior, \((\mathrm{Id})_{\mathcal C\mathcal A}=P_{\mathcal A}^{-1}\). Finalmente, para pasar de \(\mathcal A\) a \(\mathcal B\) podemos pasar de \(\mathcal A\) a la canónica y de ahí a \(\mathcal B\): \([\mathbf x]_{\mathcal B}=P_{\mathcal B}^{-1}\mathbf x=P_{\mathcal B}^{-1}P_{\mathcal A}[\mathbf x]_{\mathcal A}\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>En resumen, hay dos maneras de obtener \((\mathrm{Id})_{\mathcal A\mathcal B}\): escribir cada vector de \(\mathcal A\) como combinación de los de \(\mathcal B\) (un sistema por vector, todos con la misma matriz de coeficientes \(P_{\mathcal B}\)), o calcular directamente \(P_{\mathcal B}^{-1}P_{\mathcal A}\). Lo que nunca hay que olvidar es el sentido: <strong>las columnas son los vectores de la base de partida, escritos en la base de llegada</strong>.</p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{1}\) (Laboratorio): traducir una receta a otras disoluciones madre</span></h5>
+<p><em>Contexto.</em> Preparamos mezclas de dos solutos \(A\) y \(B\) con dos disoluciones madre, de composiciones (en g/L)</p>
+<p>\[ \mathcal A=\{\mathbf u_1,\mathbf u_2\}=\left\{\begin{pmatrix}10\\12\end{pmatrix},\begin{pmatrix}15\\11\end{pmatrix}\right\}. \]</p>
+<p>Con \(\alpha\) litros de la primera y \(\beta\) de la segunda obtenemos la mezcla \(\alpha\mathbf u_1+\beta\mathbf u_2\): la receta \((\alpha,\beta)\) son sus coordenadas en la base \(\mathcal A\). Ahora queremos preparar las mismas mezclas con las disoluciones del almacén,</p>
+<p>\[ \mathcal B=\{\mathbf v_1,\mathbf v_2\}=\left\{\begin{pmatrix}3\\5\end{pmatrix},\begin{pmatrix}4\\2\end{pmatrix}\right\}. \]</p>
+<ol>
+<li>Encuentra la matriz que traduce cualquier receta \((\alpha,\beta)\) en la base \(\mathcal A\) a la receta \((\gamma,\delta)\) equivalente en la base \(\mathcal B\).</li>
+<li>Con 1 L de cada disolución de \(\mathcal A\) obtenemos una mezcla. ¿Cuánto hay que usar de cada disolución de \(\mathcal B\) para obtener la misma mezcla?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Buscamos \((\mathrm{Id})_{\mathcal A\mathcal B}\): sus columnas son las coordenadas de \(\mathbf u_1\) y \(\mathbf u_2\) en la base \(\mathcal B\). Para \(\mathbf u_1\), resolvemos \(\gamma\mathbf v_1+\delta\mathbf v_2=\mathbf u_1\):
+<p>\[ \left\{\begin{aligned} 3\gamma+4\delta&amp;=10\\ 5\gamma+2\delta&amp;=12 \end{aligned}\right.\ \Longrightarrow\ \gamma=2,\ \delta=1. \]</p>
+Para \(\mathbf u_2\):
+<p>\[ \left\{\begin{aligned} 3\gamma+4\delta&amp;=15\\ 5\gamma+2\delta&amp;=11 \end{aligned}\right.\ \Longrightarrow\ \gamma=1,\ \delta=3. \]</p>
+Los dos sistemas son compatibles determinados, porque su matriz de coeficientes \(P_{\mathcal B}\) tiene columnas LI. Así que
+<p>\[ (\mathrm{Id})_{\mathcal A\mathcal B}=\begin{pmatrix}2&amp;1\\1&amp;3\end{pmatrix},\qquad \begin{pmatrix}\gamma\\\delta\end{pmatrix}=\begin{pmatrix}2&amp;1\\1&amp;3\end{pmatrix}\begin{pmatrix}\alpha\\\beta\end{pmatrix}. \]</p>
+La primera columna dice que «1 L de \(\mathbf u_1\)» equivale a «2 L de \(\mathbf v_1\) y 1 L de \(\mathbf v_2\)»: en efecto, \(2(3,5)+(4,2)=(10,12)\).</li>
+<li>Con \((\alpha,\beta)=(1,1)\) la mezcla es \(\mathbf u_1+\mathbf u_2=(25,23)\). La receta nueva es
+<p>\[ \begin{pmatrix}2&amp;1\\1&amp;3\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}3\\4\end{pmatrix}, \]</p>
+es decir, 3 L de \(\mathbf v_1\) y 4 L de \(\mathbf v_2\). Comprobación: \(3(3,5)+4(4,2)=(9+16,\ 15+8)=(25,23)\).</li>
+</ol>
+<p>Para la traducción contraria (de \(\mathcal B\) a \(\mathcal A\)) basta invertir: \((\mathrm{Id})_{\mathcal B\mathcal A}=\begin{pmatrix}2&amp;1\\1&amp;3\end{pmatrix}^{-1}=\frac15\begin{pmatrix}3&amp;-1\\-1&amp;2\end{pmatrix}\).</p>
+</dd></dl>
+</div>
+
+<h2>Operaciones con aplicaciones lineales</h2>
+
+<p>Las aplicaciones lineales se pueden sumar, multiplicar por números y componer, y el resultado sigue siendo lineal. Cada operación se corresponde con la operación de matrices que cabría esperar.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{2}\): suma, producto por escalar y composición</span></h5>
+<ul>
+<li><strong>Suma.</strong> Si \(T,S:E\to F\), la aplicación \(T+S:E\to F\) es \((T+S)(\mathbf x)=T(\mathbf x)+S(\mathbf x)\).</li>
+<li><strong>Producto por escalar.</strong> Si \(T:E\to F\) y \(\lambda\in\mathbb K\), la aplicación \(\lambda T:E\to F\) es \((\lambda T)(\mathbf x)=\lambda\,T(\mathbf x)\).</li>
+<li><strong>Composición.</strong> Si \(T:E\to F\) y \(S:F\to G\), la aplicación \(S\circ T:E\to G\) es \((S\circ T)(\mathbf x)=S\big(T(\mathbf x)\big)\): primero se aplica \(T\) y después \(S\).</li>
+</ul>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): operaciones y matrices</span></h5>
+<p>Las aplicaciones \(T+S\), \(\lambda T\) y \(S\circ T\) son lineales. Si \(T\), \(S\) tienen matrices \(A\), \(B\) en las bases canónicas, entonces:</p>
+<ul>
+<li>la matriz de \(T+S\) es \(A+B\);</li>
+<li>la matriz de \(\lambda T\) es \(\lambda A\);</li>
+<li>la matriz de \(S\circ T\) es el producto \(BA\) (en este orden).</li>
+</ul>
+<p>Además, si \(T:\mathbb K^n\to\mathbb K^n\) es biyectiva, su inversa \(T^{-1}\) también es lineal, y su matriz es \(A^{-1}\).</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Para la composición: \((S\circ T)(\alpha\mathbf u+\beta\mathbf v)=S\big(\alpha T(\mathbf u)+\beta T(\mathbf v)\big)=\alpha\,S(T(\mathbf u))+\beta\,S(T(\mathbf v))\), usando primero la linealidad de \(T\) y luego la de \(S\). Y \((S\circ T)(\mathbf x)=B(A\mathbf x)=(BA)\mathbf x\) por la asociatividad del producto de matrices. La suma y el producto por escalar se tratan igual, usando \(A\mathbf x+B\mathbf x=(A+B)\mathbf x\) y \(\lambda(A\mathbf x)=(\lambda A)\mathbf x\).</p>
+<p>Para la inversa: si \(T\) es biyectiva, \(\det A\neq0\) (Teorema 5.2.4), así que \(A\) es invertible. La aplicación \(\mathbf y\mapsto A^{-1}\mathbf y\) es lineal y cumple \(A(A^{-1}\mathbf y)=\mathbf y\) y \(A^{-1}(A\mathbf x)=\mathbf x\): es la inversa de \(T\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Aquí está, por fin, la razón de ser del producto de matrices «fila por columna» que vimos en el tema 3: <strong>es la regla que hace que multiplicar matrices sea lo mismo que encadenar transformaciones</strong>. Y como componer transformaciones en distinto orden suele dar resultados distintos, el producto de matrices no es conmutativo.</p>
+
+<div class="box-warning"><h5 class="box-legend"><span>Cuidado: la composición se lee de derecha a izquierda</span></h5>
+<p>En \(S\circ T\) y en \(BA\) se aplica primero lo que está a la <em>derecha</em> (\(T\), con matriz \(A\)) y después lo de la izquierda. Si un proceso hace primero el paso 1, luego el 2 y luego el 3, con matrices \(M_1\), \(M_2\), \(M_3\), la matriz del proceso completo es \(M_3M_2M_1\), y en general es distinta de \(M_1M_2M_3\).</p>
+</div>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{2}\) (Laboratorio): mezclar, concentrar y filtrar en una sola matriz</span></h5>
+<p><em>Contexto.</em> Dos sistemas de mezclado preparan disoluciones de dos solutos \(A\) y \(B\) a partir de unas cantidades \(\mathbf x=(\alpha,\beta)^T\) (en litros) de sus disoluciones madre. El resultado son los gramos de cada soluto:</p>
+<p>\[ S_1(\mathbf x)=\alpha\begin{pmatrix}10\\0\end{pmatrix}+\beta\begin{pmatrix}0\\10\end{pmatrix}=\begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}\mathbf x,\qquad S_2(\mathbf x)=\alpha\begin{pmatrix}5\\5\end{pmatrix}+\beta\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}5&amp;1\\5&amp;2\end{pmatrix}\mathbf x. \]</p>
+<p>Con las mismas cantidades \(\mathbf x\) en ambos sistemas, el proceso es:</p>
+<ol>
+<li>quintuplicar lo que produce el sistema 2 (por ejemplo, usando cinco unidades en paralelo);</li>
+<li>juntarlo con lo que produce el sistema 1;</li>
+<li>pasar la mezcla por un filtro que retiene el 60 % del soluto \(A\) y el 50 % del soluto \(B\) (es decir, deja pasar el 40 % de \(A\) y el 50 % de \(B\)).</li>
+</ol>
+<p>Encuentra la matriz del proceso completo y calcula el resultado para \(\mathbf x=(1,2)^T\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Los pasos 1 y 2 dan la aplicación \(S_1+5S_2\), cuya matriz es la suma</p>
+<p>\[ \begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}+5\begin{pmatrix}5&amp;1\\5&amp;2\end{pmatrix}=\begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}+\begin{pmatrix}25&amp;5\\25&amp;10\end{pmatrix}=\begin{pmatrix}35&amp;5\\25&amp;20\end{pmatrix}. \]</p>
+<p>El filtro es la aplicación lineal \(F(a,b)=(0.4\,a,\ 0.5\,b)\), con matriz \(\begin{pmatrix}0.4&amp;0\\0&amp;0.5\end{pmatrix}\). Como el filtro actúa <em>después</em>, el proceso es \(M=F\circ(S_1+5S_2)\), con matriz</p>
+<p>\[ M=\begin{pmatrix}0.4&amp;0\\0&amp;0.5\end{pmatrix}\begin{pmatrix}35&amp;5\\25&amp;20\end{pmatrix}=\begin{pmatrix}14&amp;2\\12.5&amp;10\end{pmatrix}. \]</p>
+<p>Para \(\mathbf x=(1,2)^T\):</p>
+<p>\[ M\mathbf x=\begin{pmatrix}14&amp;2\\12.5&amp;10\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix}=\begin{pmatrix}18\\32.5\end{pmatrix}. \]</p>
+<p>Se obtienen 18 g de \(A\) y 32.5 g de \(B\). Comprobación paso a paso: \(S_1(1,2)=(10,20)\), \(S_2(1,2)=(7,9)\), \(5S_2(1,2)=(35,45)\), la suma es \((45,65)\), y tras el filtro, \((18,\ 32.5)\). La ventaja de la matriz \(M\) es que, para cualquier otra receta \(\mathbf x\), el resultado se obtiene con un único producto.</p>
+</dd></dl>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en el libro de Kuttler en LibreTexts: <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/05%3A_Transformaciones_lineales/5.03%3A_Propiedades_de_las_Transformaciones_Lineales">composición de transformaciones lineales</a>, <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/05%3A_Transformaciones_lineales/5.06%3A_Isomorfismos">isomorfismos</a>, <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/05%3A_Transformaciones_lineales/5.08%3A_La_Matriz_de_una_Transformaci%C3%B3n_Lineal_II">la matriz de una transformación en bases cualesquiera</a> y <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/09%3A_Espacios_vectoriales/9.09%3A_La_matriz_de_una_transformaci%C3%B3n_lineal">la matriz de una transformación entre espacios generales</a>.</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) __F1__</span></h5>
+<p>Sabiendo que</p>
+<p>\[ \mathcal B=\left\{\mathbf v_1=\begin{pmatrix}1\\0\\0\end{pmatrix},\ \mathbf v_2=\begin{pmatrix}3\\1\\0\end{pmatrix},\ \mathbf v_3=\begin{pmatrix}1\\0\\1\end{pmatrix}\right\} \]</p>
+<p>es una base de \(\mathbb R^3\):</p>
+<ol>
+<li>Obtén la matriz de cambio de base \((\mathrm{Id})_{\mathcal C\mathcal B}\) de la base canónica \(\mathcal C\) a la base \(\mathcal B\).</li>
+<li>Usándola, encuentra las coordenadas de \((2,1,3)^T\) en la base \(\mathcal B\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>La matriz con los vectores de \(\mathcal B\) por columnas es \(P_{\mathcal B}=(\mathrm{Id})_{\mathcal B\mathcal C}\). La que buscamos es su inversa:
+<p>\[ P_{\mathcal B}=\begin{pmatrix}1&amp;3&amp;1\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix},\qquad (\mathrm{Id})_{\mathcal C\mathcal B}=P_{\mathcal B}^{-1}=\begin{pmatrix}1&amp;-3&amp;-1\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}. \]</p>
+(Se comprueba que \(P_{\mathcal B}P_{\mathcal B}^{-1}=I\).)</li>
+<li>\[ [\mathbf x]_{\mathcal B}=\begin{pmatrix}1&amp;-3&amp;-1\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}\begin{pmatrix}2\\1\\3\end{pmatrix}=\begin{pmatrix}-4\\1\\3\end{pmatrix}. \]
+Comprobación: \(-4(1,0,0)+(3,1,0)+3(1,0,1)=(2,1,3)\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) __F1__</span></h5>
+<p>En un intervalo de temperaturas, la concentración de una sustancia se modela como \(C(T)=a+bT\). El vector de parámetros \((a,b)\) son las coordenadas del polinomio en la base \(\mathcal E=\{1,\ T\}\) de \(\mathcal P_1\). Otro ingeniero usa la base \(\mathcal A=\{1+T,\ 1-T\}\) para representar los mismos modelos.</p>
+<ol>
+<li>Escribe las coordenadas de los elementos de \(\mathcal A\) en la base \(\mathcal E\).</li>
+<li>Encuentra la matriz de cambio de base de \(\mathcal A\) a \(\mathcal E\), y la de \(\mathcal E\) a \(\mathcal A\).</li>
+<li>Para el modelo \(C(T)=3-2T\), da sus coordenadas en ambas bases.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\([1+T]_{\mathcal E}=(1,1)\) y \([1-T]_{\mathcal E}=(1,-1)\).</li>
+<li>\((\mathrm{Id})_{\mathcal A\mathcal E}=\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\). Su inversa es \((\mathrm{Id})_{\mathcal E\mathcal A}=\frac12\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\).</li>
+<li>\([C]_{\mathcal E}=(3,-2)\). Entonces \([C]_{\mathcal A}=\frac12\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\begin{pmatrix}3\\-2\end{pmatrix}=\begin{pmatrix}1/2\\5/2\end{pmatrix}\). Comprobación: \(\frac12(1+T)+\frac52(1-T)=3-2T\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) __F2__</span></h5>
+<p>La matriz de cambio de base de una base desconocida \(\mathcal B=\{\mathbf b_1,\mathbf b_2\}\) de \(\mathbb R^2\) a la base \(\mathcal A=\{(1,1),\ (0,2)\}\) es</p>
+<p>\[ M=\begin{pmatrix}1&amp;2\\0&amp;3\end{pmatrix}. \]</p>
+<p>Encuentra la base \(\mathcal B\).</p>
+<dl><dt>Pista</dt><dd><p>Las columnas de \(M\) son las coordenadas de \(\mathbf b_1\) y \(\mathbf b_2\) en la base \(\mathcal A\).</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>Como \(M=(\mathrm{Id})_{\mathcal B\mathcal A}\), \([\mathbf b_1]_{\mathcal A}=(1,0)\) y \([\mathbf b_2]_{\mathcal A}=(2,3)\). Luego</p>
+<p>\[ \mathbf b_1=1\,(1,1)+0\,(0,2)=(1,1),\qquad \mathbf b_2=2\,(1,1)+3\,(0,2)=(2,8). \]</p>
+<p>Así, \(\mathcal B=\{(1,1),\ (2,8)\}\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) __F2__</span></h5>
+<p>En un reactor discontinuo (<em>batch</em>: se cargan los reactivos al inicio, se cierra, y la reacción transcurre sin entradas ni salidas) se estudia una reacción enzimática con dos sustratos. El estado se describe con \(\mathbf x=(x_1,x_2)^T\), las cantidades (en mol) de cada sustrato. Se consideran los vectores</p>
+<p>\[ \mathbf v_1=\begin{pmatrix}1\\1\end{pmatrix},\qquad \mathbf v_2=\begin{pmatrix}1\\-1\end{pmatrix}. \]</p>
+<ol>
+<li>Escribe la aplicación lineal \(T\) con matriz \(A=(\mathbf v_1\ \mathbf v_2)\) e interpreta sus componentes.</li>
+<li>Encuentra la matriz de cambio de base de la base canónica a \(\mathcal B=\{\mathbf v_1,\mathbf v_2\}\).</li>
+<li>Expresa \(\mathbf x=(2,-1)^T\) en la base \(\mathcal B\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(T(x_1,x_2)=(x_1+x_2,\ x_1-x_2)\). La primera componente es la cantidad total de sustrato y la segunda, el exceso del sustrato 1 sobre el 2.</li>
+<li>\(A=P_{\mathcal B}=(\mathrm{Id})_{\mathcal B\mathcal C}\), así que la matriz pedida es \(A^{-1}=\frac{1}{-2}\begin{pmatrix}-1&amp;-1\\-1&amp;1\end{pmatrix}=\begin{pmatrix}1/2&amp;1/2\\1/2&amp;-1/2\end{pmatrix}\).</li>
+<li>\([\mathbf x]_{\mathcal B}=A^{-1}(2,-1)^T=(1/2,\ 3/2)^T\), es decir, \(\mathbf x=\frac12\mathbf v_1+\frac32\mathbf v_2\). Comprobación: \(\frac12(1,1)+\frac32(1,-1)=(2,-1)\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) __F2__</span></h5>
+<p>En una planta de producción de vino, el mosto debe precalentarse antes de entrar al fermentador. El flujo se divide en dos tuberías, y \(\mathbf q=(q_1,q_2)^T\) representa la energía que lleva el mosto de cada tubería. Hay dos intercambiadores de calor:</p>
+<ul>
+<li>\(E_1\), de vapor a alta presión, multiplica por 100 la energía de cada tubería;</li>
+<li>\(E_2\), de agua caliente residual, multiplica por 60 la energía de la tubería 1 y por 30 la de la tubería 2.</li>
+</ul>
+<p>El proceso consiste en: duplicar el aporte de \(E_2\); sumarlo al aporte de \(E_1\); y hacer pasar el flujo por un tramo con pérdidas térmicas del 30 % en la tubería 1 y del 20 % en la tubería 2. Representa el proceso completo con una única matriz.</p>
+<dl><dt>Solución</dt><dd>
+<p>Las matrices son \(E_1=100\,I\), \(E_2=\begin{pmatrix}60&amp;0\\0&amp;30\end{pmatrix}\) y, para las pérdidas (se conserva el 70 % y el 80 %), \(P=\begin{pmatrix}0.7&amp;0\\0&amp;0.8\end{pmatrix}\). El proceso es \(P\circ(E_1+2E_2)\):</p>
+<p>\[ P\,(E_1+2E_2)=\begin{pmatrix}0.7&amp;0\\0&amp;0.8\end{pmatrix}\begin{pmatrix}220&amp;0\\0&amp;160\end{pmatrix}=\begin{pmatrix}154&amp;0\\0&amp;128\end{pmatrix}. \]</p>
+<p>La energía final es \((154\,q_1,\ 128\,q_2)\). Aquí las matrices son diagonales, así que el orden no importa; en el ejercicio siguiente veremos que, en general, sí importa.</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) __F2__</span></h5>
+<p>Sean \(G\) el giro de \(90^\circ\) en sentido antihorario y \(S\) la simetría respecto del eje \(x\), ambos en \(\mathbb R^2\) (Ejemplo 5.2.3).</p>
+<ol>
+<li>Calcula las matrices de \(S\circ G\) y de \(G\circ S\). ¿Coinciden?</li>
+<li>Aplica ambas al vector \((1,0)\) e interpreta el resultado.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(G=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\), \(S=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\). Entonces
+<p>\[ SG=\begin{pmatrix}0&amp;-1\\-1&amp;0\end{pmatrix},\qquad GS=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}. \]</p>
+No coinciden: \(S\circ G\) es la simetría respecto de la recta \(y=-x\), y \(G\circ S\), respecto de \(y=x\).</li>
+<li>\((S\circ G)(1,0)=S(0,1)=(0,-1)\), mientras que \((G\circ S)(1,0)=G(1,0)=(0,1)\). Girar y luego reflejar no es lo mismo que reflejar y luego girar: por eso \(SG\neq GS\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{7}\) __F3__</span></h5>
+<p>Sea \(T\) el endomorfismo de \(\mathbb R_{2\times2}\) del Ejercicio 5.2.7,</p>
+<p>\[ T\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=\begin{pmatrix}2a-2d&amp;b\\0&amp;2a-2d\end{pmatrix}. \]</p>
+<p>Calcula \(T\circ T\). ¿Qué relación hay entre \(\operatorname{Im}(T)\) e \(\operatorname{Im}(T\circ T)\)? ¿Es cierto en general que \(\operatorname{Im}(T\circ T)\subset\operatorname{Im}(T)\) para cualquier endomorfismo?</p>
+<dl><dt>Solución</dt><dd>
+<p>En \(T(X)\) las dos entradas de la diagonal son iguales (\(a'=d'=2a-2d\)), así que al aplicar \(T\) otra vez, \(2a'-2d'=0\):</p>
+<p>\[ (T\circ T)\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=\begin{pmatrix}0&amp;b\\0&amp;0\end{pmatrix}. \]</p>
+<p>Luego \(\operatorname{Im}(T\circ T)=\mathcal L\left\{\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\right\}\), de dimensión 1, que está estrictamente contenida en \(\operatorname{Im}(T)\) (de dimensión 2, Ejercicio 5.2.7).</p>
+<p>En general sí: si \(\mathbf y=T(T(\mathbf x))\), entonces \(\mathbf y=T(\mathbf z)\) con \(\mathbf z=T(\mathbf x)\), así que \(\mathbf y\in\operatorname{Im}(T)\). Al componer, la imagen solo puede encogerse (o quedarse igual).</p>
+</dd></dl>
+</div>

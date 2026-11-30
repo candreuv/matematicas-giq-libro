@@ -1,0 +1,293 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Entender que una aplicación lineal queda determinada por las imágenes de los vectores de una base.</li>
+<li>Construir la matriz asociada a una aplicación lineal, colocando por columnas las imágenes de la base.</li>
+<li>Calcular el núcleo y la imagen de una aplicación lineal, con bases y dimensiones.</li>
+<li>Usar el teorema de las dimensiones para ahorrar cálculos.</li>
+<li>Decidir si una aplicación lineal es inyectiva o suprayectiva a partir de su núcleo y su imagen, e interpretarlo en un balance de materia.</li>
+</ul>
+</div>
+
+<h2>Motivación: basta con saber qué les pasa a unos pocos vectores</h2>
+
+<p>Para conocer una función cualquiera \(f:\mathbb R\to\mathbb R\) necesitamos saber su valor en cada punto: infinitos datos. Con las aplicaciones lineales ocurre algo mucho más económico. Si \(\{\mathbf v_1,\dots,\mathbf v_n\}\) es una base de \(E\), todo vector \(\mathbf x\in E\) se escribe como \(\mathbf x=\alpha_1\mathbf v_1+\dots+\alpha_n\mathbf v_n\) y, por el Teorema 5.1.2,</p>
+<p>\[ T(\mathbf x)=\alpha_1\,T(\mathbf v_1)+\dots+\alpha_n\,T(\mathbf v_n). \]</p>
+<p>Es decir: <strong>si sabemos dónde van los \(n\) vectores de una base, sabemos dónde va cualquier vector</strong>. Toda la información de \(T\) cabe en \(n\) vectores, que podemos guardar como columnas de una matriz. En esta sección veremos que, en el fondo, aplicar una aplicación lineal es multiplicar por una matriz, y usaremos las herramientas de los temas 3 y 4 para estudiarla.</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: Sylvester y la «ley de la nulidad»</span></h5>
+<p>James Joseph Sylvester fue uno de los matemáticos más pintorescos del siglo XIX. Por ser judío no pudo graduarse en Cambridge, trabajó como actuario y abogado, dio clases en la Universidad de Virginia (de donde salió tras un incidente con un alumno) y acabó fundando la primera revista de matemáticas de Estados Unidos. Sylvester inventó mucho vocabulario matemático: suya es la palabra <em>matrix</em> (1850, del latín «útero», porque de una matriz «nacen» los determinantes de sus submatrices) y también la palabra <em>nullity</em>. En 1884 enunció su «ley de la nulidad», que relaciona la nulidad de un producto de matrices con las de los factores, y que está muy cerca del teorema de las dimensiones que veremos en esta sección. Él mismo se describía como un «Adán matemático», por la cantidad de cosas a las que puso nombre.</p>
+</div>
+
+<h2>Matriz asociada a una aplicación lineal</h2>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): una aplicación lineal es una matriz</span></h5>
+<p>Sea \(T:E\to F\) una aplicación lineal, \(\mathcal A=\{\mathbf v_1,\dots,\mathbf v_n\}\) una base de \(E\) y \(\mathcal B\) una base de \(F\), con \(\dim F=m\). Sea \(T_{\mathcal A\mathcal B}\) la matriz \(m\times n\) cuya columna \(j\) son las coordenadas de \(T(\mathbf v_j)\) en la base \(\mathcal B\):</p>
+<p>\[ T_{\mathcal A\mathcal B}=\Big([T(\mathbf v_1)]_{\mathcal B}\ \ [T(\mathbf v_2)]_{\mathcal B}\ \cdots\ [T(\mathbf v_n)]_{\mathcal B}\Big). \]</p>
+<p>Entonces, para todo \(\mathbf x\in E\),</p>
+<p>\[ [T(\mathbf x)]_{\mathcal B}=T_{\mathcal A\mathcal B}\,[\mathbf x]_{\mathcal A}. \]</p>
+<p>La matriz \(T_{\mathcal A\mathcal B}\) se llama <strong>matriz asociada</strong> a \(T\) en las bases \(\mathcal A\) y \(\mathcal B\). En particular, una aplicación lineal queda completamente determinada por las imágenes de los vectores de una base.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Sea \([\mathbf x]_{\mathcal A}=(\alpha_1,\dots,\alpha_n)^T\), es decir, \(\mathbf x=\alpha_1\mathbf v_1+\dots+\alpha_n\mathbf v_n\). Por la linealidad de \(T\), \(T(\mathbf x)=\alpha_1T(\mathbf v_1)+\dots+\alpha_nT(\mathbf v_n)\). Tomar coordenadas en la base \(\mathcal B\) también es lineal (las coordenadas de una suma son la suma de las coordenadas, y lo mismo con los múltiplos), así que</p>
+<p>\[ [T(\mathbf x)]_{\mathcal B}=\alpha_1[T(\mathbf v_1)]_{\mathcal B}+\dots+\alpha_n[T(\mathbf v_n)]_{\mathcal B}. \]</p>
+<p>Por el Teorema 4.2.1, esta combinación lineal de las columnas de \(T_{\mathcal A\mathcal B}\), con coeficientes \(\alpha_1,\dots,\alpha_n\), es exactamente el producto \(T_{\mathcal A\mathcal B}\,(\alpha_1,\dots,\alpha_n)^T\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p><strong>Casi siempre trabajaremos con las bases canónicas</strong> de \(\mathbb K^n\) y \(\mathbb K^m\). Entonces las coordenadas de un vector son sus propias componentes, y la matriz asociada, que llamaremos simplemente \(A\), es la que tiene por columnas las imágenes de los vectores canónicos \(\mathbf e_1,\dots,\mathbf e_n\):</p>
+<p>\[ A=\big(T(\mathbf e_1)\ \ T(\mathbf e_2)\ \cdots\ T(\mathbf e_n)\big),\qquad T(\mathbf x)=A\mathbf x. \]</p>
+<p>Recíprocamente, toda matriz \(A\in\mathbb K_{m\times n}\) define una aplicación lineal \(T(\mathbf x)=A\mathbf x\) de \(\mathbb K^n\) en \(\mathbb K^m\), porque \(A(\alpha\mathbf u+\beta\mathbf v)=\alpha A\mathbf u+\beta A\mathbf v\). Así pues, <strong>entre espacios \(\mathbb K^n\), aplicaciones lineales y matrices son lo mismo</strong>. Geométricamente, la matriz aplica la misma regla de combinación a todos los vectores: por eso deforma todo el plano «de manera uniforme».</p>
+
+<p>La animación muestra la aplicación lineal del plano con matriz \(A=\begin{pmatrix}2&amp;1\\1&amp;1.5\end{pmatrix}\). Los vectores \(\mathbf e_1\) y \(\mathbf e_2\) terminan exactamente en las columnas de \(A\), y toda la cuadrícula los acompaña: un vector como \(\mathbf x=(1,1)\), que es \(\mathbf e_1+\mathbf e_2\), termina en \(T(\mathbf e_1)+T(\mathbf e_2)=(3,\,2.5)\).</p>
+
+<p style="text-align:center;"><img alt="Animación: una cuadrícula del plano con los vectores e1 en verde y e2 en rojo, y un vector x igual a (1,1) en amarillo. La cuadrícula se deforma de manera continua según la matriz A de filas (2, 1) y (1, 1.5). Las líneas siguen rectas y paralelas, el origen no se mueve, e1 termina en la primera columna (2,1), e2 en la segunda columna (1,1.5), y x termina en (3, 2.5), la suma de ambas." src="__IMG_transformacion-lineal.gif__" style="max-width:100%;" /></p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{1}\) (Laboratorio): la matriz del balance de materia</span></h5>
+<p><em>Contexto.</em> En el mezclador, con \(\mathbf x=(u_A,u_B,v_A,v_B,s_A,s_B)^T\in\mathbb R^6\), el balance de materia es la aplicación lineal \(B:\mathbb R^6\to\mathbb R^2\),</p>
+<p>\[ B(\mathbf x)=\begin{pmatrix}s_A-u_A-v_A\\ s_B-u_B-v_B\end{pmatrix}. \]</p>
+<p>Encuentra su matriz asociada en las bases canónicas.</p>
+<dl><dt>Solución</dt><dd>
+<p>Calculamos la imagen de cada vector canónico de \(\mathbb R^6\). El vector \(\mathbf e_1\) es «1 kg/s de \(A\) en la entrada \(\mathbf u\) y nada más», así que \(B(\mathbf e_1)=(-1,0)^T\). Del mismo modo,</p>
+<p>\[ \begin{gathered} B(\mathbf e_1)=\begin{pmatrix}-1\\0\end{pmatrix},\quad B(\mathbf e_2)=\begin{pmatrix}0\\-1\end{pmatrix},\quad B(\mathbf e_3)=\begin{pmatrix}-1\\0\end{pmatrix},\\ B(\mathbf e_4)=\begin{pmatrix}0\\-1\end{pmatrix},\quad B(\mathbf e_5)=\begin{pmatrix}1\\0\end{pmatrix},\quad B(\mathbf e_6)=\begin{pmatrix}0\\1\end{pmatrix}. \end{gathered} \]</p>
+<p>Colocándolas por columnas,</p>
+<p>\[ B(\mathbf x)=\begin{pmatrix}-1&amp;0&amp;-1&amp;0&amp;1&amp;0\\0&amp;-1&amp;0&amp;-1&amp;0&amp;1\end{pmatrix}\begin{pmatrix}u_A\\u_B\\v_A\\v_B\\s_A\\s_B\end{pmatrix}. \]</p>
+<p>Cada columna dice cómo contribuye una corriente al balance: las entradas restan (\(-1\)) y las salidas suman (\(+1\)), cada una en la fila de su componente. En ingeniería química esta matriz se llama a veces <em>matriz de incidencia</em> del proceso.</p>
+</dd></dl>
+</div>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{2}\) (Laboratorio): las disoluciones madre son las columnas</span></h5>
+<p><em>Contexto.</em> Tenemos dos disoluciones madre con dos solutos \(A\) y \(B\), de concentraciones (en g/L) \(\mathbf d_1=(10,0)\) y \(\mathbf d_2=(0,10)\). Si mezclamos \(\alpha\) litros de la primera y \(\beta\) litros de la segunda, obtenemos una mezcla con \((x,y)\) gramos de cada soluto. Escribe esta «receta» como una aplicación lineal \(T:\mathbb R^2\to\mathbb R^2\) e identifica su matriz.</p>
+<dl><dt>Solución</dt><dd>
+<p>La mezcla es</p>
+<p>\[ \begin{pmatrix}x\\y\end{pmatrix}=\alpha\begin{pmatrix}10\\0\end{pmatrix}+\beta\begin{pmatrix}0\\10\end{pmatrix}=\underbrace{\begin{pmatrix}10&amp;0\\0&amp;10\end{pmatrix}}_{A}\begin{pmatrix}\alpha\\\beta\end{pmatrix}. \]</p>
+<p>La aplicación \(T(\alpha,\beta)=A(\alpha,\beta)^T\) transforma volúmenes en gramos de soluto. Sus columnas son \(T(1,0)=\mathbf d_1\) y \(T(0,1)=\mathbf d_2\): la imagen de «un litro de la primera disolución y nada de la segunda» es, precisamente, la composición de la primera disolución. Con otras disoluciones madre, la matriz sería la que tiene esas disoluciones por columnas.</p>
+</dd></dl>
+</div>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{3}\): giros y simetrías del plano</span></h5>
+<p>Encuentra la matriz del giro de ángulo \(\theta\) alrededor del origen y la de la simetría respecto del eje \(x\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Al girar \(\theta\), el vector \(\mathbf e_1=(1,0)\) va a \((\cos\theta,\sin\theta)\) y \(\mathbf e_2=(0,1)\) va a \((-\sin\theta,\cos\theta)\). Al reflejar respecto del eje \(x\), \(\mathbf e_1\) no cambia y \(\mathbf e_2\) pasa a \((0,-1)\). Colocando las imágenes por columnas:</p>
+<p>\[ G_\theta=\begin{pmatrix}\cos\theta&amp;-\sin\theta\\ \sin\theta&amp;\cos\theta\end{pmatrix},\qquad S=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}. \]</p>
+<p>Por ejemplo, el giro de \(90^\circ\) es \(G_{90^\circ}(x,y)=(-y,\,x)\). Observa que \(\det G_\theta=\cos^2\theta+\sin^2\theta=1\) y \(\det S=-1\): ambas conservan las áreas, pero la simetría invierte la orientación (el Ejercicio 5.2.6 profundiza en esta idea).</p>
+</dd></dl>
+</div>
+
+<h2>Núcleo e imagen</h2>
+
+<p>Toda aplicación lineal tiene asociados dos subespacios clave. El <em>núcleo</em> reúne los vectores que la aplicación «aplasta» en el cero; la <em>imagen</em>, todos los vectores que la aplicación puede producir. Con ellos sabremos si la aplicación es inyectiva o suprayectiva.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): núcleo e imagen</span></h5>
+<p>Sea \(T:E\to F\) una aplicación lineal.</p>
+<ul>
+<li>El <strong>núcleo</strong> de \(T\) es el conjunto de vectores de \(E\) cuya imagen es el vector nulo:
+<p>\[ \operatorname{N}(T)=\{\mathbf x\in E:\ T(\mathbf x)=\mathbf 0\}. \]</p></li>
+<li>La <strong>imagen</strong> de \(T\) es el conjunto de todas las imágenes:
+<p>\[ \operatorname{Im}(T)=\{T(\mathbf x):\ \mathbf x\in E\}=\{\mathbf y\in F:\ \exists\,\mathbf x\in E,\ T(\mathbf x)=\mathbf y\}. \]</p></li>
+</ul>
+<p>Al núcleo también se le llama <em>kernel</em>, y se escribe \(\ker T\).</p>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): el núcleo y la imagen son subespacios</span></h5>
+<p>Sea \(T:E\to F\) lineal. Entonces \(\operatorname{N}(T)\) es un subespacio de \(E\) e \(\operatorname{Im}(T)\) es un subespacio de \(F\). Además, si \(\{\mathbf v_1,\dots,\mathbf v_n\}\) es un sistema generador de \(E\),</p>
+<p>\[ \operatorname{Im}(T)=\mathcal L\{T(\mathbf v_1),\dots,T(\mathbf v_n)\}. \]</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p><strong>Núcleo.</strong> \(\mathbf 0\in\operatorname{N}(T)\) porque \(T(\mathbf 0)=\mathbf 0\). Si \(\mathbf x,\mathbf y\in\operatorname{N}(T)\), entonces \(T(\alpha\mathbf x+\beta\mathbf y)=\alpha T(\mathbf x)+\beta T(\mathbf y)=\mathbf 0\), así que \(\alpha\mathbf x+\beta\mathbf y\in\operatorname{N}(T)\). Por el criterio de subespacio (Teorema 4.1.2), es un subespacio.</p>
+<p><strong>Imagen.</strong> Probamos directamente la igualdad, y como una envoltura lineal siempre es un subespacio (Teorema 4.2.2), queda probado que \(\operatorname{Im}(T)\) lo es. Cada \(T(\mathbf v_i)\) está en la imagen, y toda combinación de ellos también: \(\sum\alpha_iT(\mathbf v_i)=T\big(\sum\alpha_i\mathbf v_i\big)\). Luego \(\mathcal L\{T(\mathbf v_1),\dots,T(\mathbf v_n)\}\subset\operatorname{Im}(T)\). Recíprocamente, si \(\mathbf y=T(\mathbf x)\), escribimos \(\mathbf x=\sum\alpha_i\mathbf v_i\) (porque los \(\mathbf v_i\) generan \(E\)) y entonces \(\mathbf y=\sum\alpha_iT(\mathbf v_i)\), que está en la envoltura. \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Cuando \(T(\mathbf x)=A\mathbf x\) entre espacios \(\mathbb K^n\), tomando la base canónica como sistema generador obtenemos una traducción directa a lo que ya sabemos de matrices:</p>
+<p>\[ \operatorname{N}(T)=\operatorname{Nul}(A),\qquad \operatorname{Im}(T)=\operatorname{Col}(A). \]</p>
+<p>Es decir, <strong>el núcleo son las soluciones del sistema homogéneo \(A\mathbf x=\mathbf 0\), y la imagen es el subespacio generado por las columnas de \(A\)</strong>. En la práctica:</p>
+<ol>
+<li><strong>Núcleo:</strong> resolvemos \(A\mathbf x=\mathbf 0\) por Gauss; los parámetros libres dan una base del núcleo.</li>
+<li><strong>Imagen:</strong> transformamos una base del espacio inicial (la canónica: son las columnas de \(A\)) y nos quedamos con un subconjunto LI; por el Teorema 4.3.6, las columnas pivote de \(A\) forman una base.</li>
+</ol>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{4}\) (Laboratorio): ¿qué operaciones no tienen fugas y qué desequilibrios son posibles?</span></h5>
+<p><em>Contexto.</em> Seguimos con el balance de materia del mezclador, \(B:\mathbb R^6\to\mathbb R^2\), con \(\mathbf x=(u_A,u_B,v_A,v_B,s_A,s_B)^T\) y</p>
+<p>\[ B(\mathbf x)=\begin{pmatrix}s_A-u_A-v_A\\ s_B-u_B-v_B\end{pmatrix}. \]</p>
+<p>Responde a dos preguntas:</p>
+<ol>
+<li>¿Qué combinaciones de caudales dan un balance nulo, es decir, no tienen fugas ni errores de medida? (Núcleo.)</li>
+<li>¿Qué desequilibrios \((d_A,d_B)\) puede llegar a producir el mezclador? (Imagen.)</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<p><strong>Núcleo.</strong> \(B(\mathbf x)=\mathbf 0\) es el sistema homogéneo de 2 ecuaciones y 6 incógnitas</p>
+<p>\[ s_A=u_A+v_A,\qquad s_B=u_B+v_B. \]</p>
+<p>La matriz tiene rango 2, así que es compatible indeterminado con \(6-2=4\) parámetros libres, por ejemplo \(u_A,u_B,v_A,v_B\). Entonces</p>
+<p>\[ \mathbf x=\begin{pmatrix}u_A\\u_B\\v_A\\v_B\\u_A+v_A\\u_B+v_B\end{pmatrix}=u_A\begin{pmatrix}1\\0\\0\\0\\1\\0\end{pmatrix}+u_B\begin{pmatrix}0\\1\\0\\0\\0\\1\end{pmatrix}+v_A\begin{pmatrix}0\\0\\1\\0\\1\\0\end{pmatrix}+v_B\begin{pmatrix}0\\0\\0\\1\\0\\1\end{pmatrix}. \]</p>
+<p>Estos cuatro vectores generan el núcleo y son LI (mirando las cuatro primeras componentes, una combinación nula obliga a \(u_A=u_B=v_A=v_B=0\)). Son una base, y \(\dim\operatorname{N}(B)=4\). <em>Interpretación:</em> las operaciones sin fugas son exactamente aquellas en las que cada componente sale en la misma cantidad en la que entra; podemos elegir libremente las cuatro entradas, y las salidas quedan determinadas. El núcleo no es todo \(\mathbb R^6\): por ejemplo, \((1,1,1,1,0,0)^T\) (entra materia y no sale nada) no está en él.</p>
+<p><strong>Imagen.</strong> Es el subespacio generado por las columnas de la matriz del Ejemplo 5.2.1: \((-1,0)\), \((0,-1)\), \((-1,0)\), \((0,-1)\), \((1,0)\) y \((0,1)\). Hay muchas repetidas (salvo el signo), pero ya \((1,0)\) y \((0,1)\) son LI y generan \(\mathbb R^2\). Así que</p>
+<p>\[ \operatorname{Im}(B)=\mathbb R^2,\qquad \dim\operatorname{Im}(B)=2. \]</p>
+<p><em>Interpretación:</em> cualquier desequilibrio \((d_A,d_B)\) es posible; por ejemplo, el \((d_A,d_B)\) se produce con \(s_A=d_A\), \(s_B=d_B\) y entradas nulas. Medir solo el balance no permite saber qué ha fallado.</p>
+</dd></dl>
+</div>
+
+<p>En el ejemplo, \(\dim\operatorname{N}(B)+\dim\operatorname{Im}(B)=4+2=6=\dim\mathbb R^6\). No es casualidad.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{3}\): teorema de las dimensiones</span></h5>
+<p>Sea \(T:E\to F\) una aplicación lineal entre espacios vectoriales sobre \(\mathbb K\), con \(E\) de dimensión finita. Entonces</p>
+<p>\[ \dim\operatorname{N}(T)+\dim\operatorname{Im}(T)=\dim E. \]</p>
+<p>Si \(T(\mathbf x)=A\mathbf x\) con \(A\in\mathbb K_{m\times n}\), esto se lee \(\dim\operatorname{N}(T)=n-\rho(A)\) y \(\dim\operatorname{Im}(T)=\rho(A)\).</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Lo probamos para \(T(\mathbf x)=A\mathbf x\), con \(A\in\mathbb K_{m\times n}\) (el caso general se reduce a este eligiendo bases y usando la matriz asociada del Teorema 5.2.1, ya que tomar coordenadas es una correspondencia biyectiva y lineal). Sea \(r=\rho(A)\). Al escalonar \(A\) aparecen \(r\) columnas pivote y \(n-r\) columnas sin pivote.</p>
+<ul>
+<li>Por el Teorema 4.3.6, las \(r\) columnas pivote de \(A\) son una base de \(\operatorname{Col}(A)=\operatorname{Im}(T)\). Luego \(\dim\operatorname{Im}(T)=r\).</li>
+<li>Al resolver \(A\mathbf x=\mathbf 0\), las variables libres son las \(n-r\) que no tienen pivote. Asignando a una de ellas el valor 1 y a las demás el valor 0, obtenemos \(n-r\) soluciones que generan \(\operatorname{N}(T)\) (toda solución es combinación de ellas, con las variables libres como coeficientes) y son LI (cada una tiene un 1 en una posición donde las demás tienen 0). Luego \(\dim\operatorname{N}(T)=n-r\).</li>
+</ul>
+<p>Sumando, \(\dim\operatorname{N}(T)+\dim\operatorname{Im}(T)=(n-r)+r=n=\dim E\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>El teorema dice que la dimensión del espacio de partida se «reparte» entre lo que se pierde (el núcleo) y lo que se ve (la imagen). En el mezclador, de los 6 grados de libertad de los caudales, 4 se pierden al calcular el balance y 2 sobreviven. Y ahorra cálculos: tras obtener \(\dim\operatorname{N}(B)=4\), podíamos haber deducido sin más que \(\dim\operatorname{Im}(B)=6-4=2\) y, como \(\operatorname{Im}(B)\subset\mathbb R^2\) tiene la misma dimensión que \(\mathbb R^2\), que \(\operatorname{Im}(B)=\mathbb R^2\) (Teorema 4.3.5).</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{4}\): inyectividad y suprayectividad</span></h5>
+<p>Sea \(T:E\to F\) lineal. Entonces:</p>
+<ol>
+<li>\(T\) es inyectiva si y solo si \(\operatorname{N}(T)=\{\mathbf 0\}\).</li>
+<li>\(T\) es suprayectiva si y solo si \(\operatorname{Im}(T)=F\). Si \(F\) tiene dimensión finita, esto equivale a \(\dim\operatorname{Im}(T)=\dim F\).</li>
+<li>Si \(\dim E=\dim F\) es finita (por ejemplo, si \(T\) es un endomorfismo), entonces \(T\) es inyectiva si y solo si es suprayectiva, si y solo si es biyectiva. Para \(T(\mathbf x)=A\mathbf x\) con \(A\) cuadrada, esto ocurre si y solo si \(\det(A)\neq0\).</li>
+</ol>
+</div>
+<dl><dt>Demostración</dt><dd>
+<ol>
+<li>Si \(T\) es inyectiva y \(T(\mathbf x)=\mathbf 0=T(\mathbf 0)\), entonces \(\mathbf x=\mathbf 0\). Recíprocamente, si \(\operatorname{N}(T)=\{\mathbf 0\}\) y \(T(\mathbf x)=T(\mathbf y)\), entonces \(T(\mathbf x-\mathbf y)=T(\mathbf x)-T(\mathbf y)=\mathbf 0\), así que \(\mathbf x-\mathbf y\in\operatorname{N}(T)\), es decir, \(\mathbf x=\mathbf y\).</li>
+<li>La primera parte es la definición de suprayectiva. La segunda es el Teorema 4.3.5: un subespacio con la misma dimensión que el espacio es el espacio entero.</li>
+<li>Sea \(n=\dim E=\dim F\). Por el teorema de las dimensiones, \(\dim\operatorname{N}(T)=0\iff\dim\operatorname{Im}(T)=n\), y por los apartados 1 y 2 esto dice que \(T\) es inyectiva si y solo si es suprayectiva. Si \(A\) es cuadrada \(n\times n\), \(\dim\operatorname{Im}(T)=\rho(A)=n\) equivale a \(\det(A)\neq0\) (sección 3.4). \(\blacksquare\)</li>
+</ol>
+</dd></dl>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{5}\) (Laboratorio): ¿el balance distingue unas operaciones de otras?</span></h5>
+<p><em>Contexto.</em> En el mezclador, el balance \(B:\mathbb R^6\to\mathbb R^2\) tiene \(\dim\operatorname{N}(B)=4\) e \(\operatorname{Im}(B)=\mathbb R^2\) (Ejemplo 5.2.4). ¿Es inyectiva? ¿Es suprayectiva? Interprétalo.</p>
+<dl><dt>Solución</dt><dd>
+<p>No es inyectiva, porque \(\operatorname{N}(B)\neq\{\mathbf 0\}\): hay infinitas operaciones distintas con el mismo balance (todas las que no tienen fugas dan balance nulo). Por tanto, a partir del balance no podemos reconstruir los caudales. Sí es suprayectiva, porque \(\operatorname{Im}(B)=\mathbb R^2\): cualquier desequilibrio se puede producir con algunas corrientes de entrada y salida. Ninguna aplicación lineal de \(\mathbb R^6\) en \(\mathbb R^2\) puede ser inyectiva: por el teorema de las dimensiones, \(\dim\operatorname{N}\ge6-2=4\).</p>
+</dd></dl>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en el libro de Kuttler en LibreTexts: <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/05%3A_Transformaciones_lineales/5.02%3A_La_Matriz_de_una_Transformaci%C3%B3n_Lineal_I">la matriz de una transformación lineal</a>, <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/05%3A_Transformaciones_lineales/5.04%3A_Transformaciones_lineales_especiales_en_R%C2%B2">giros y simetrías del plano</a>, <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/05%3A_Transformaciones_lineales/5.05%3A_Uno_a_uno_y_sobre_transformaciones">transformaciones inyectivas y suprayectivas</a>, <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/05%3A_Transformaciones_lineales/5.07%3A_El_n%C3%BAcleo_y_la_imagen_de_un_mapa_lineal">el núcleo y la imagen</a> y <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/05%3A_Transformaciones_lineales/5.09%3A_La_soluci%C3%B3n_general_de_un_sistema_lineal">la solución general de un sistema lineal</a>.</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) __F1__</span></h5>
+<p>Sea \(T:\mathbb R^2\to\mathbb R^2\) la transformación que duplica la longitud de cada vector sin cambiar su dirección ni su sentido.</p>
+<ol>
+<li>Escribe una fórmula para \(T\) y demuestra que es lineal.</li>
+<li>Comprueba que \(\|T(\mathbf v)\|=2\|\mathbf v\|\).</li>
+<li>Encuentra su matriz asociada en la base canónica.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Duplicar la longitud manteniendo dirección y sentido es multiplicar por 2: \(T(\mathbf v)=2\mathbf v\), es decir, \(T(x,y)=(2x,2y)\). Es lineal: \(T(\alpha\mathbf u+\beta\mathbf v)=2\alpha\mathbf u+2\beta\mathbf v=\alpha T(\mathbf u)+\beta T(\mathbf v)\).</li>
+<li>\(\|T(\mathbf v)\|=\sqrt{(2x)^2+(2y)^2}=2\sqrt{x^2+y^2}=2\|\mathbf v\|\).</li>
+<li>\(T(\mathbf e_1)=(2,0)\) y \(T(\mathbf e_2)=(0,2)\), así que \(A=\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}=2I\). Es una <em>homotecia</em> de razón 2 centrada en el origen.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) __F2__</span></h5>
+<p>Para las aplicaciones lineales del Ejercicio 5.1.3,</p>
+<p>\[ T\begin{pmatrix}x\\y\\z\\t\end{pmatrix}=\begin{pmatrix}y-x\\z-y\\t-z\end{pmatrix},\qquad G\begin{pmatrix}a\\b\\c\end{pmatrix}=(a+2b+3c)+(a+2b)\,x+c\,x^2, \]</p>
+<p>calcula el núcleo, la imagen y sus dimensiones. Comprueba el teorema de las dimensiones en ambos casos.</p>
+<dl><dt>Pista</dt><dd><p>Para \(G\), agrupa los términos de \(G(a,b,c)\) según aparezcan \(a+2b\) o \(c\).</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p><strong>Para \(T\).</strong> \(T(x,y,z,t)=\mathbf 0\) da \(y=x\), \(z=y\), \(t=z\), es decir, \(x=y=z=t\). Así que \(\operatorname{N}(T)=\mathcal L\{(1,1,1,1)\}\) y \(\dim\operatorname{N}(T)=1\). La matriz asociada es</p>
+<p>\[ A=\begin{pmatrix}-1&amp;1&amp;0&amp;0\\0&amp;-1&amp;1&amp;0\\0&amp;0&amp;-1&amp;1\end{pmatrix}, \]</p>
+<p>que ya está escalonada con 3 pivotes: \(\rho(A)=3\), así que \(\dim\operatorname{Im}(T)=3\) e \(\operatorname{Im}(T)=\mathbb R^3\). Comprobación: \(1+3=4=\dim\mathbb R^4\).</p>
+<p><strong>Para \(G\).</strong> \(G(a,b,c)=0\) (el polinomio nulo) exige que se anulen los tres coeficientes: \(a+2b+3c=0\), \(a+2b=0\), \(c=0\). Luego \(c=0\) y \(a=-2b\): \(\operatorname{N}(G)=\mathcal L\{(-2,1,0)\}\), de dimensión 1. Para la imagen, agrupamos:</p>
+<p>\[ G(a,b,c)=(a+2b)\,(1+x)+c\,(3+x^2). \]</p>
+<p>Así que \(\operatorname{Im}(G)=\mathcal L\{1+x,\ 3+x^2\}\). Estos dos polinomios son LI (no son proporcionales), así que \(\dim\operatorname{Im}(G)=2\). Comprobación: \(1+2=3=\dim\mathbb R^3\). En particular, \(G\) no es suprayectiva: por ejemplo, el polinomio \(x\) no está en la imagen.</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) __F2__</span></h5>
+<p>Sea el endomorfismo \(T:\mathbb R^4\to\mathbb R^4\), \(T(\mathbf x)=A\mathbf x\), con</p>
+<p>\[ A=\begin{pmatrix}1&amp;2&amp;3&amp;4\\2&amp;4&amp;6&amp;8\\1&amp;0&amp;-1&amp;-2\\3&amp;6&amp;8&amp;10\end{pmatrix}. \]</p>
+<ol>
+<li>Calcula \(\mathrm{RREF}(A)\) con el método de Gauss-Jordan.</li>
+<li>¿Son las columnas de \(A\) linealmente independientes? ¿Qué columnas son combinación lineal de otras?</li>
+<li>Da una base de \(\operatorname{Im}(T)\) y su dimensión.</li>
+<li>¿Cuántas soluciones tiene \(A\mathbf x=\mathbf 0\)? Da una base de \(\operatorname{N}(T)\).</li>
+<li>¿Qué significa resolver \(A\mathbf x=\mathbf b\) en términos de \(T\)? ¿Tiene solución para todo \(\mathbf b\)? Cuando la tiene, ¿es única?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Con \(F_2\leftarrow F_2-2F_1\), \(F_3\leftarrow F_3-F_1\) y \(F_4\leftarrow F_4-3F_1\), la segunda fila se anula, la tercera queda \((0,-2,-4,-6)\) y la cuarta \((0,0,-1,-2)\). Reordenando las filas, normalizando los pivotes y haciendo ceros por encima de ellos:
+<p>\[ \mathrm{RREF}(A)=\begin{pmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;-1\\0&amp;0&amp;1&amp;2\\0&amp;0&amp;0&amp;0\end{pmatrix}. \]</p></li>
+<li>El rango es 3 y hay 4 columnas: son LD. La columna sin pivote es la cuarta, y la RREF dice cómo se escribe con las anteriores: \(\mathbf a_4=0\,\mathbf a_1-1\,\mathbf a_2+2\,\mathbf a_3\). (Compruébalo: \(-(2,4,0,6)+2(3,6,-1,8)=(4,8,-2,10)\).)</li>
+<li>Las columnas pivote de \(A\) (no de la RREF) forman una base: \(\{(1,2,1,3),\ (2,4,0,6),\ (3,6,-1,8)\}\). \(\dim\operatorname{Im}(T)=3\).</li>
+<li>Infinitas, con un parámetro libre (\(x_4=t\)): \(x_1=0\), \(x_2=t\), \(x_3=-2t\). Así que \(\operatorname{N}(T)=\mathcal L\{(0,1,-2,1)\}\), una recta por el origen de \(\mathbb R^4\). Se cumple \(1+3=4\).</li>
+<li>Resolver \(A\mathbf x=\mathbf b\) es buscar los vectores cuya imagen es \(\mathbf b\). Como \(\dim\operatorname{Im}(T)=3&lt;4\), \(T\) no es suprayectiva y hay vectores \(\mathbf b\) sin solución: por ejemplo, todo vector de la imagen cumple \(b_2=2b_1\), así que \(\mathbf b=(1,0,0,0)\) no se alcanza. Cuando hay solución \(\mathbf x_0\), no es única: todas las soluciones son \(\mathbf x_0+\mathbf v\) con \(\mathbf v\in\operatorname{N}(T)\), porque \(T\) no es inyectiva.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) __F2__</span></h5>
+<p>Sea \(T(\mathbf x)=A\mathbf x\). Indica si son verdaderas o falsas, justificando la respuesta:</p>
+<ol>
+<li>El núcleo de \(T\) coincide con el núcleo de la aplicación de matriz \(\mathrm{RREF}(A)\).</li>
+<li>La imagen de \(T\) coincide con la imagen de la aplicación de matriz \(\mathrm{RREF}(A)\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li><strong>Verdadera.</strong> Las operaciones elementales por filas no cambian las soluciones de un sistema, así que \(A\mathbf x=\mathbf 0\) y \(\mathrm{RREF}(A)\,\mathbf x=\mathbf 0\) tienen las mismas soluciones.</li>
+<li><strong>Falsa en general.</strong> Las operaciones por filas cambian las columnas. Por ejemplo, con \(A=\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\), \(\mathrm{RREF}(A)=\begin{pmatrix}1&amp;1\\0&amp;0\end{pmatrix}\); la imagen de la primera es la recta \(\mathcal L\{(1,1)\}\) y la de la segunda, el eje \(\mathcal L\{(1,0)\}\). Lo que sí coincide es la <em>dimensión</em> (el rango) y la <em>posición</em> de las columnas pivote. Por eso la base de la imagen se toma de las columnas de \(A\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) __F2__</span></h5>
+<p>Una red de tuberías tiene 4 nodos (uniones) y 6 caudales \(C_1,\dots,C_6\) (en kg/s), orientados como indica la figura: \(C_1\) entra en la red por el nodo 1 y \(C_6\) sale por el nodo 4. (El mismo esquema sirve para un circuito eléctrico, cambiando caudales por intensidades.)</p>
+<p style="text-align:center;"><img alt="Red de cuatro nodos dispuestos en un rectángulo: 1 arriba a la izquierda, 2 arriba a la derecha, 3 abajo a la izquierda y 4 abajo a la derecha. C1 entra desde fuera al nodo 1. C2 va del nodo 1 al 2, C3 del 1 al 3, C4 del 3 al 4, C5 del 2 al 4, y C6 sale del nodo 4 hacia fuera." src="__IMG_red-nodos.png__" style="max-width:100%;" /></p>
+<ol>
+<li>Escribe la aplicación lineal \(T:\mathbb R^6\to\mathbb R^4\) que a cada vector de caudales le asigna, en cada nodo, lo que entra menos lo que sale. Da su matriz.</li>
+<li>En estado estacionario, en cada nodo entra lo mismo que sale (es la primera ley de Kirchhoff de los circuitos). ¿Qué conjunto forman los vectores de caudales que cumplen esta ley? ¿Qué dimensión tiene?</li>
+<li>¿Cuántos caudales se pueden fijar libremente? Expresa los demás en función de ellos.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Nodo 1: entra \(C_1\), salen \(C_2\) y \(C_3\). Nodo 2: entra \(C_2\), sale \(C_5\). Nodo 3: entra \(C_3\), sale \(C_4\). Nodo 4: entran \(C_4\) y \(C_5\), sale \(C_6\). Así que
+<p>\[ T(\mathbf C)=\begin{pmatrix}C_1-C_2-C_3\\C_2-C_5\\C_3-C_4\\C_4+C_5-C_6\end{pmatrix}=\begin{pmatrix}1&amp;-1&amp;-1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0&amp;-1&amp;0\\0&amp;0&amp;1&amp;-1&amp;0&amp;0\\0&amp;0&amp;0&amp;1&amp;1&amp;-1\end{pmatrix}\mathbf C. \]</p></li>
+<li>Son los vectores con \(T(\mathbf C)=\mathbf 0\): forman el núcleo \(\operatorname{N}(T)\), que es un subespacio de \(\mathbb R^6\). La matriz tiene rango 4: ya está escalonada si miramos las columnas 1, 2, 3 y 4, que tienen pivote en las filas 1, 2, 3 y 4. Por el teorema de las dimensiones, \(\dim\operatorname{N}(T)=6-4=2\).</li>
+<li>Dos caudales son libres y los otros cuatro dependen de ellos. Por ejemplo, con \(C_2\) y \(C_3\) libres: \(C_5=C_2\), \(C_4=C_3\), \(C_1=C_2+C_3\) y \(C_6=C_4+C_5=C_2+C_3\). Es decir,
+<p>\[ \operatorname{N}(T)=\mathcal L\{(1,1,0,0,1,1),\ (1,0,1,1,0,1)\}. \]</p>
+Cada vector de la base es un «camino» por el que la materia atraviesa la red: por arriba (1→2→4) o por abajo (1→3→4). Y, como era de esperar, lo que entra en la red (\(C_1\)) es lo que sale (\(C_6\)).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) __F2__</span></h5>
+<p>Sea \(T:\mathbb R^2\to\mathbb R^2\), \(T(\mathbf x)=A\mathbf x\). Se puede demostrar que, para cualquier figura \(S\) del plano, \(\text{área}\,(T(S))=|\det A|\cdot\text{área}\,(S)\), y que \(T\) invierte la orientación (convierte el giro antihorario en horario) si \(\det A&lt;0\). Interpreta geométricamente los casos:</p>
+<ol>
+<li>\(\det A=1\);</li>
+<li>\(\det A=-1\);</li>
+<li>\(\det A&gt;1\);</li>
+<li>\(-1&lt;\det A&lt;1\);</li>
+<li>\(\det A&lt;-1\).</li>
+</ol>
+<p>Da un ejemplo de matriz para cada caso.</p>
+<dl><dt>Pista</dt><dd><p>Piensa en el cuadrado unidad, de lados \(\mathbf e_1\) y \(\mathbf e_2\): se transforma en el paralelogramo de lados las columnas de \(A\). Recuerda el Ejemplo 5.2.3.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Conserva las áreas y la orientación. Ejemplo: cualquier giro \(G_\theta\), o la inclinación \(\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\).</li>
+<li>Conserva las áreas, pero invierte la orientación. Ejemplo: la simetría \(S=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\).</li>
+<li>Amplía las áreas por un factor \(\det A\) y conserva la orientación. Ejemplo: la homotecia \(2I\), con \(\det=4\).</li>
+<li>Reduce las áreas por un factor \(|\det A|&lt;1\); invierte la orientación si \(\det A&lt;0\). Si \(\det A=0\), aplasta el plano sobre una recta o un punto (área nula) y \(T\) no es biyectiva. Ejemplo: \(\frac12I\), con \(\det=\frac14\).</li>
+<li>Amplía las áreas por un factor \(|\det A|&gt;1\) e invierte la orientación. Ejemplo: \(\begin{pmatrix}2&amp;0\\0&amp;-1\end{pmatrix}\), con \(\det=-2\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{7}\) __F3__</span></h5>
+<p>Sea \(T\) el endomorfismo de \(\mathbb R_{2\times2}\) dado por</p>
+<p>\[ T\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}=\begin{pmatrix}2a-2d&amp;b\\0&amp;2a-2d\end{pmatrix}. \]</p>
+<p>Calcula una base y la dimensión del núcleo y de la imagen de \(T\). ¿Es inyectiva? ¿Es suprayectiva?</p>
+<dl><dt>Pista</dt><dd><p>Escribe \(T(X)\) como combinación de matrices fijas, con coeficientes \(2a-2d\) y \(b\).</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p><strong>Núcleo.</strong> \(T(X)=0\) exige \(2a-2d=0\) y \(b=0\), con \(c\) libre. Luego \(X=\begin{pmatrix}a&amp;0\\c&amp;a\end{pmatrix}=a\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}+c\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}\), y</p>
+<p>\[ \operatorname{N}(T)=\mathcal L\left\{\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}\right\},\qquad\dim\operatorname{N}(T)=2. \]</p>
+<p><strong>Imagen.</strong> \(T(X)=(2a-2d)\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}+b\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\), y \(2a-2d\) y \(b\) pueden tomar cualquier valor. Luego</p>
+<p>\[ \operatorname{Im}(T)=\mathcal L\left\{\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\right\},\qquad\dim\operatorname{Im}(T)=2. \]</p>
+<p>Se cumple \(2+2=4=\dim\mathbb R_{2\times2}\). \(T\) no es inyectiva (núcleo no trivial) ni suprayectiva (\(\dim\operatorname{Im}T=2&lt;4\)); como es un endomorfismo, el Teorema 5.2.4 ya decía que ambas cosas debían fallar a la vez.</p>
+</dd></dl>
+</div>
