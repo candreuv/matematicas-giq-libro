@@ -76,7 +76,16 @@
 </ol>
 </div>
 
-<p>Una base es, por tanto, un sistema generador sin vectores que sobren. El siguiente resultado es la clave de todo lo demás.</p>
+<p>Una base es, por tanto, un sistema generador sin vectores que sobren. La animación lo muestra con un plano \(E\) que pasa por el origen, que es un espacio vectorial (un subespacio de \(\mathbb R^3\)). Empezamos con cuatro vectores del plano, \(\mathbf a\), \(\mathbf b\), \(\mathbf c=\frac12\mathbf a+\frac12\mathbf b\) y \(\mathbf d=\mathbf a-\mathbf b\), y los vamos quitando de uno en uno:</p>
+<ul>
+<li>\(\{\mathbf a,\mathbf b,\mathbf c,\mathbf d\}\) y \(\{\mathbf a,\mathbf b,\mathbf c\}\) generan el plano, pero son LD: sobran vectores.</li>
+<li>\(\{\mathbf a,\mathbf b\}\) sigue generando el plano y ya es LI: es una <strong>base</strong>, y \(\dim E=2\).</li>
+<li>\(\{\mathbf a\}\) sigue siendo LI, pero solo genera una recta: ya no es un sistema generador de \(E\).</li>
+</ul>
+
+<p style="text-align:center;"><img alt="Animación en tres dimensiones: un plano por el origen con cuatro vectores contenidos en él. Se quitan vectores de uno en uno y un recuadro indica en cada paso si el conjunto es sistema generador del plano y si es linealmente independiente: con cuatro y tres vectores es sistema generador y linealmente dependiente; con dos es sistema generador y linealmente independiente, es decir, una base; con uno solo es linealmente independiente pero genera únicamente una recta." src="__IMG_base_sg.gif__" style="max-width:100%;" /></p>
+
+<p>Quitar vectores puede romper la propiedad de generar; añadirlos puede romper la independencia. Una base está justo en el equilibrio: es un sistema generador <em>mínimo</em> y, a la vez, un conjunto LI <em>máximo</em>. El siguiente resultado es la clave de todo lo demás.</p>
 
 <div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{3}\): no puede haber más independientes que generadores</span></h5>
 <p>Si \(E\) está generado por \(m\) vectores, entonces todo conjunto de más de \(m\) vectores de \(E\) es linealmente dependiente.</p>

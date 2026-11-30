@@ -280,5 +280,9 @@
   {
     "archivo": "dependencia.gif",
     "ruta": "gifs/4.3/dependencia.gif"
+  },
+  {
+    "archivo": "base_sg.gif",
+    "ruta": "gifs/4.3/base_sg.gif"
   }
 ]
