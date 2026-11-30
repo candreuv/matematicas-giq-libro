@@ -1,0 +1,259 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Decidir si un conjunto de vectores es linealmente independiente o dependiente, y encontrar una relación de dependencia.</li>
+<li>Usar el rango, la forma escalonada o el determinante para estudiar la independencia lineal.</li>
+<li>Entender qué es una base, calcular la dimensión de un espacio y las coordenadas de un vector.</li>
+<li>Obtener una base del subespacio columna de una matriz a partir de sus pivotes.</li>
+<li>Decidir en el laboratorio qué disoluciones madre son imprescindibles.</li>
+</ul>
+</div>
+
+<h2>Motivación: ¿sobra alguna disolución madre?</h2>
+
+<p>En la sección 4.2 vimos que las tres disoluciones madre del laboratorio, \(\mathbf d_1=(10,0)\), \(\mathbf d_2=(0,10)\) y \(\mathbf d_3=(5,5)\), generan todo \(\mathbb R^2\). Pero \(\mathbf d_3\) es una mezcla a partes iguales de las otras dos:</p>
+<p>\[ \mathbf d_3=\tfrac12\,\mathbf d_1+\tfrac12\,\mathbf d_2. \nonumber \]</p>
+<p>Así que cualquier composición que se obtenga usando \(\mathbf d_3\) se puede obtener también sin ella: \(\mathbf d_3\) es <em>redundante</em>. Además, por culpa de esa redundancia, cada composición tiene infinitas recetas. En esta sección aprenderemos a detectar los vectores que sobran (dependencia lineal) y a quedarnos con un sistema generador mínimo (una base), en el que cada vector tiene una única receta (sus coordenadas).</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: una base que nadie ha visto nunca</span></h5>
+<p>En los espacios de este curso las bases son finitas y fáciles de escribir. Pero en 1905 el matemático alemán Georg Hamel demostró algo sorprendente: los números reales, vistos como espacio vectorial sobre los racionales (es decir, permitiendo solo coeficientes racionales), también tienen una base, aunque es infinita, y tan grande que no se puede numerar. Lo curioso es que la demostración de Hamel no construye la base: solo prueba que existe, usando un principio de la teoría de conjuntos (el axioma de elección). Hoy se sabe que es imposible escribir explícitamente una «base de Hamel» de \(\mathbb R\). Aun así, su mera existencia le bastó a Hamel para resolver un problema abierto: construir funciones que cumplen \(f(x+y)=f(x)+f(y)\) sin ser de la forma \(f(x)=cx\).</p>
+</div>
+
+<h2>Dependencia e independencia lineal</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): dependencia e independencia lineal</span></h5>
+<p>Un conjunto de vectores \(\{\mathbf v_1,\dots,\mathbf v_k\}\) de un espacio vectorial \(E\) es <strong>linealmente dependiente</strong> (LD) si existen escalares \(\alpha_1,\dots,\alpha_k\), <strong>no todos nulos</strong>, tales que</p>
+<p>\[ \alpha_1\mathbf v_1+\alpha_2\mathbf v_2+\dots+\alpha_k\mathbf v_k=\mathbf 0. \nonumber \]</p>
+<p>En caso contrario, es decir, si la única combinación lineal que da \(\mathbf 0\) es la trivial (\(\alpha_1=\dots=\alpha_k=0\)), el conjunto es <strong>linealmente independiente</strong> (LI).</p>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): dependencia y combinaciones lineales</span></h5>
+<p>Un conjunto \(\{\mathbf v_1,\dots,\mathbf v_k\}\) con \(k\ge2\) es linealmente dependiente si y solo si alguno de sus vectores es combinación lineal de los demás.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Si el conjunto es LD, hay una relación \(\alpha_1\mathbf v_1+\dots+\alpha_k\mathbf v_k=\mathbf 0\) con algún coeficiente no nulo; reordenando, podemos suponer \(\alpha_1\ne0\). Despejando,</p>
+<p>\[ \mathbf v_1=-\frac{\alpha_2}{\alpha_1}\,\mathbf v_2-\dots-\frac{\alpha_k}{\alpha_1}\,\mathbf v_k, \nonumber \]</p>
+<p>que es combinación lineal de los demás. Recíprocamente, si \(\mathbf v_1=\beta_2\mathbf v_2+\dots+\beta_k\mathbf v_k\), entonces \(1\cdot\mathbf v_1-\beta_2\mathbf v_2-\dots-\beta_k\mathbf v_k=\mathbf 0\) es una relación con el coeficiente \(1\ne0\), y el conjunto es LD. \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Algunas consecuencias inmediatas: todo conjunto que contiene al vector \(\mathbf 0\) es LD (\(1\cdot\mathbf 0=\mathbf 0\)); un único vector \(\mathbf v\ne\mathbf 0\) es LI; y dos vectores son LD si y solo si son proporcionales. Además, si un conjunto es LI, también lo es cualquier subconjunto suyo.</p>
+
+<p>En \(\mathbb K^m\) la independencia lineal se estudia con las herramientas del tema anterior. Si colocamos los vectores como columnas de una matriz \(A=(\mathbf v_1\ \cdots\ \mathbf v_k)\), por el Teorema 4.2.1 la relación \(\alpha_1\mathbf v_1+\dots+\alpha_k\mathbf v_k=\mathbf 0\) es el sistema homogéneo \(A\boldsymbol\alpha=\mathbf 0\).</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): criterio práctico de independencia</span></h5>
+<p>Sean \(\mathbf v_1,\dots,\mathbf v_k\in\mathbb K^m\) y \(A=(\mathbf v_1\ \cdots\ \mathbf v_k)\in\mathbb K_{m\times k}\). Son equivalentes:</p>
+<ol>
+<li>\(\{\mathbf v_1,\dots,\mathbf v_k\}\) es LI.</li>
+<li>El sistema \(A\boldsymbol\alpha=\mathbf 0\) solo tiene la solución trivial.</li>
+<li>\(\rho(A)=k\), es decir, todas las columnas de una forma escalonada de \(A\) tienen pivote.</li>
+</ol>
+<p>Si \(k=m\) (la matriz es cuadrada), también equivalen a \(\det(A)\ne0\). Y si \(k&gt;m\), el conjunto es siempre LD.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>(1)\(\iff\)(2) es la definición, escrita con el Teorema 4.2.1. (2)\(\iff\)(3) es Rouché-Frobenius: un sistema homogéneo siempre es compatible, y es determinado (solo la solución trivial) si y solo si el rango es igual al número de incógnitas, \(k\). Si \(k=m\), \(\rho(A)=m\) equivale a \(\det(A)\ne0\) (sección 3.4). Y si \(k&gt;m\), \(\rho(A)\le m&lt;k\), así que hay variables libres y soluciones no triviales. \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Geométricamente, tres vectores de \(\mathbb R^3\) son LI si y solo si el paralelepípedo que forman tiene volumen no nulo (recuerda que ese volumen es \(|\det(A)|\), sección 3.2). En la animación, el vector \(\mathbf w\) se va acercando al plano que generan \(\mathbf u\) y \(\mathbf v\): el volumen disminuye y, cuando \(\mathbf w\) entra en el plano, se anula. En ese momento \(\mathbf w\in\mathcal L(\mathbf u,\mathbf v)\) y los tres vectores pasan a ser LD.</p>
+
+<p style="text-align:center;"><img alt="Animación en tres dimensiones: tres vectores u, v y w forman un paralelepípedo cuyo volumen, igual al valor absoluto del determinante, se muestra en pantalla. El vector w baja hasta el plano generado por u y v; el paralelepípedo se aplasta, el volumen pasa a ser cero y los vectores pasan de linealmente independientes a linealmente dependientes." src="__IMG_dependencia.gif__" style="max-width:100%;" /></p>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{1}\): encontrar una relación de dependencia</span></h5>
+<p>Estudia si \(\mathbf v_1=(1,2,0,1)\), \(\mathbf v_2=(0,1,1,1)\) y \(\mathbf v_3=(2,5,1,3)\) son LI. Si no lo son, escribe uno de ellos como combinación lineal de los otros.</p>
+<dl><dt>Solución</dt><dd>
+<p>Escalonamos la matriz que tiene los vectores como columnas:</p>
+<p>\[ \begin{gathered} \begin{pmatrix}1&amp;0&amp;2\\2&amp;1&amp;5\\0&amp;1&amp;1\\1&amp;1&amp;3\end{pmatrix} \\ \downarrow \\ \begin{pmatrix}1&amp;0&amp;2\\0&amp;1&amp;1\\0&amp;1&amp;1\\0&amp;1&amp;1\end{pmatrix} \\ \downarrow \\ \begin{pmatrix}1&amp;0&amp;2\\0&amp;1&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}. \end{gathered} \nonumber \]</p>
+<p>El rango es 2, menor que el número de vectores (3): son <strong>LD</strong>. La última matriz ya está en forma escalonada reducida, y el sistema homogéneo queda \(\alpha_1+2\alpha_3=0\), \(\alpha_2+\alpha_3=0\). Tomando \(\alpha_3=-1\), sale \(\alpha_1=2\) y \(\alpha_2=1\):</p>
+<p>\[ 2\mathbf v_1+\mathbf v_2-\mathbf v_3=\mathbf 0,\qquad\text{es decir,}\qquad \mathbf v_3=2\mathbf v_1+\mathbf v_2. \nonumber \]</p>
+</dd></dl>
+</div>
+
+<h2>Base y dimensión</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{2}\): base</span></h5>
+<p>Un conjunto \(\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}\subseteq E\) es una <strong>base</strong> de \(E\) si es a la vez:</p>
+<ol>
+<li>un sistema generador de \(E\), y</li>
+<li>linealmente independiente.</li>
+</ol>
+</div>
+
+<p>Una base es, por tanto, un sistema generador sin vectores que sobren. El siguiente resultado es la clave de todo lo demás.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{3}\): no puede haber más independientes que generadores</span></h5>
+<p>Si \(E\) está generado por \(m\) vectores, entonces todo conjunto de más de \(m\) vectores de \(E\) es linealmente dependiente.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Sea \(E=\mathcal L(\mathbf w_1,\dots,\mathbf w_m)\) y sean \(\mathbf v_1,\dots,\mathbf v_k\in E\) con \(k&gt;m\). Cada \(\mathbf v_j\) es combinación de los generadores: \(\mathbf v_j=\sum_{i=1}^m a_{ij}\mathbf w_i\). Para unos escalares \(c_1,\dots,c_k\),</p>
+<p>\[ \sum_{j=1}^k c_j\mathbf v_j=\sum_{j=1}^k c_j\sum_{i=1}^m a_{ij}\mathbf w_i=\sum_{i=1}^m\Big(\sum_{j=1}^k a_{ij}c_j\Big)\mathbf w_i. \nonumber \]</p>
+<p>Si elegimos los \(c_j\) de modo que cada paréntesis se anule, la combinación es \(\mathbf 0\). Eso es el sistema homogéneo \(A\mathbf c=\mathbf 0\), con \(A=(a_{ij})\in\mathbb K_{m\times k}\): tiene \(m\) ecuaciones y \(k&gt;m\) incógnitas, así que \(\rho(A)\le m&lt;k\) y tiene soluciones no triviales (Rouché-Frobenius). Por tanto, los \(\mathbf v_j\) son LD. \(\blacksquare\)</p>
+</dd></dl>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{4}\): dimensión y coordenadas</span></h5>
+<p>Sea \(E\ne\{\mathbf 0\}\) un espacio vectorial finitamente generado.</p>
+<ol>
+<li>\(E\) tiene alguna base, y <strong>todas sus bases tienen el mismo número de vectores</strong>. Ese número se llama <strong>dimensión</strong> de \(E\), \(\dim E\). (Por convenio, \(\dim\{\mathbf 0\}=0\).)</li>
+<li>Si \(\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}\) es una base, cada \(\mathbf x\in E\) se escribe de <strong>forma única</strong> como \(\mathbf x=x_1\mathbf v_1+\dots+x_n\mathbf v_n\). Los escalares \(x_1,\dots,x_n\) son las <strong>coordenadas</strong> de \(\mathbf x\) en la base \(\mathcal B\), y se escribe \([\mathbf x]_{\mathcal B}=(x_1,\dots,x_n)^T\).</li>
+</ol>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p><strong>Existencia de base.</strong> Partimos de un sistema generador finito. Si es LD, por el Teorema 4.3.1 algún vector es combinación de los demás y, por el Teorema 4.2.3, podemos quitarlo sin cambiar la envoltura. Repitiendo, como el conjunto es finito, llegamos a un sistema generador LI, es decir, a una base. (Como \(E\ne\{\mathbf 0\}\), no nos quedamos sin vectores.)</p>
+<p><strong>Mismo número de vectores.</strong> Si \(\mathcal B\) y \(\mathcal B'\) son bases con \(n\) y \(n'\) vectores, \(\mathcal B\) genera \(E\) y \(\mathcal B'\) es LI, así que por el Teorema 4.3.3, \(n'\le n\). Cambiando los papeles, \(n\le n'\).</p>
+<p><strong>Coordenadas únicas.</strong> Como \(\mathcal B\) genera \(E\), cada \(\mathbf x\) se puede escribir así. Si hubiera dos expresiones, \(\sum x_i\mathbf v_i=\sum y_i\mathbf v_i\), restando, \(\sum(x_i-y_i)\mathbf v_i=\mathbf 0\), y como \(\mathcal B\) es LI, \(x_i=y_i\) para todo \(i\). \(\blacksquare\)</p>
+</dd></dl>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{2}\): bases canónicas</span></h5>
+<ul>
+<li>En \(\mathbb K^n\), la <strong>base canónica</strong> es \(\{\mathbf e_1,\dots,\mathbf e_n\}\), donde \(\mathbf e_i\) tiene un 1 en la posición \(i\) y ceros en el resto. Por tanto, \(\dim\mathbb K^n=n\). Las coordenadas de un vector en la base canónica son sus propias componentes: \((x_1,\dots,x_n)=x_1\mathbf e_1+\dots+x_n\mathbf e_n\).</li>
+<li>En \(\mathbb R_{m\times n}\), la base canónica está formada por las \(mn\) matrices \(E_{ij}\) que tienen un 1 en la posición \((i,j)\) y ceros en el resto: \(\dim\mathbb R_{m\times n}=mn\). Por ejemplo, \(\dim\mathbb R_{2\times2}=4\).</li>
+<li>En \(\mathcal P_n\), la base canónica es \(\{1,x,x^2,\dots,x^n\}\): \(\dim\mathcal P_n=n+1\).</li>
+</ul>
+<p>Intuitivamente, la dimensión es el número de «grados de libertad»: cuántos números independientes hay que dar para describir un vector del espacio.</p>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{5}\): consecuencias de conocer la dimensión</span></h5>
+<p>Sea \(E\) un espacio vectorial de dimensión \(n\).</p>
+<ol>
+<li>Todo conjunto LI de \(E\) tiene como mucho \(n\) vectores, y se puede completar hasta una base. Todo sistema generador tiene al menos \(n\) vectores, y contiene una base.</li>
+<li>Un conjunto de exactamente \(n\) vectores es base si y solo si es LI, si y solo si es sistema generador. (Basta comprobar <em>una</em> de las dos condiciones.)</li>
+<li>Si \(F\) es un subespacio de \(E\), entonces \(\dim F\le n\), y \(\dim F=n\) si y solo si \(F=E\).</li>
+</ol>
+</div>
+<dl><dt>Idea de la demostración</dt><dd>
+<p>Las cotas salen del Teorema 4.3.3. Para completar un conjunto LI: si todavía no genera \(E\), hay un vector fuera de su envoltura, y al añadirlo el conjunto sigue siendo LI (si no, ese vector sería combinación de los anteriores); el proceso termina antes de pasar de \(n\) vectores. Para reducir un sistema generador, se quitan vectores redundantes como en la demostración del Teorema 4.3.4. En el punto 2, un conjunto LI de \(n\) vectores no se puede completar con más vectores sin dejar de ser LI, así que ya genera \(E\); y un sistema generador de \(n\) vectores no puede contener una base más pequeña, así que es LI. El punto 3 se sigue de que una base de \(F\) es un conjunto LI de \(E\); si tiene \(n\) vectores, es base de \(E\) y \(F=E\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Con el punto 3 queda justificada la clasificación que vimos en la sección 4.1: los subespacios de \(\mathbb R^3\) tienen dimensión 0 (\(\{\mathbf 0\}\)), 1 (rectas por el origen), 2 (planos por el origen) o 3 (todo \(\mathbb R^3\)).</p>
+
+<h2>Subespacio columna y rango</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{3}\): subespacio columna</span></h5>
+<p>El <strong>subespacio columna</strong> de una matriz \(A\in\mathbb K_{m\times n}\) es la envoltura lineal de sus columnas \(\mathbf a_1,\dots,\mathbf a_n\):</p>
+<p>\[ \operatorname{Col}(A)=\mathcal L(\mathbf a_1,\dots,\mathbf a_n)=\{A\mathbf x:\ \mathbf x\in\mathbb K^n\}\subseteq\mathbb K^m. \nonumber \]</p>
+</div>
+
+<p>Por el Teorema 4.2.1, el sistema \(A\mathbf x=\mathbf b\) es compatible si y solo si \(\mathbf b\in\operatorname{Col}(A)\). El siguiente resultado dice cómo obtener una base de \(\operatorname{Col}(A)\) con el método de Gauss.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{6}\): base del subespacio columna</span></h5>
+<p>Sea \(A\in\mathbb K_{m\times n}\). Las columnas de \(A\) que corresponden a las columnas con pivote de una forma escalonada de \(A\) forman una base de \(\operatorname{Col}(A)\). En particular,</p>
+<p>\[ \dim\operatorname{Col}(A)=\rho(A). \nonumber \]</p>
+<p>El rango es, por tanto, el número máximo de columnas linealmente independientes de \(A\).</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Sea \(R=\mathrm{RREF}(A)\). Las operaciones elementales no cambian las soluciones de \(A\mathbf x=\mathbf 0\), así que \(A\mathbf x=\mathbf 0\iff R\mathbf x=\mathbf 0\). Por el Teorema 4.2.1, eso significa que <strong>las columnas de \(A\) y las de \(R\) cumplen exactamente las mismas relaciones lineales</strong>: \(\sum x_j\mathbf a_j=\mathbf 0\) si y solo si \(\sum x_j\mathbf r_j=\mathbf 0\).</p>
+<p>En \(R\), las columnas con pivote son vectores distintos de la base canónica, luego son LI, y cada columna sin pivote es combinación lineal de ellas (sus entradas no nulas están en las filas de los pivotes). Por la observación anterior, lo mismo ocurre con las columnas correspondientes de \(A\): las de los pivotes son LI y generan a las demás, es decir, son una base de \(\operatorname{Col}(A)\). Su número es el número de pivotes, \(\rho(A)\). \(\blacksquare\)</p>
+</dd></dl>
+
+<div class="box-warning"><h5 class="box-legend"><span>Cuidado: las columnas de la base se toman de \(A\), no de la forma escalonada</span></h5>
+<p>Las operaciones entre filas cambian el subespacio columna, aunque conservan las relaciones entre columnas. Por eso la forma escalonada solo sirve para saber <em>qué</em> columnas elegir; los vectores de la base son las columnas correspondientes de la matriz original \(A\).</p>
+</div>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{3}\) (Laboratorio): las disoluciones imprescindibles</span></h5>
+<p><em>Contexto.</em> En el laboratorio hay tres disoluciones madre con dos solutos, \(A\) y \(B\), de concentraciones (en g/L) \(\mathbf d_1=(10,0)\), \(\mathbf d_2=(0,10)\) y \(\mathbf d_3=(5,5)\). Una mezcla con \(\alpha\), \(\beta\) y \(\gamma\) litros de cada una contiene \(\alpha\,\mathbf d_1+\beta\,\mathbf d_2+\gamma\,\mathbf d_3\) gramos de cada soluto.</p>
+<ol>
+<li>¿Es \(\{\mathbf d_1,\mathbf d_2,\mathbf d_3\}\) una base de \(\mathbb R^2\)? Si no, encuentra una base contenida en él.</li>
+<li>Con 0.3 L de \(d_1\), 0.4 L de \(d_2\) y 0.3 L de \(d_3\) se obtiene la composición \((4.5,5.5)\). Calcula sus coordenadas en la base del apartado anterior e interprétalas.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>No: son 3 vectores en \(\mathbb R^2\), que tiene dimensión 2, así que son LD (Teorema 4.3.3). La relación de dependencia es \(\mathbf d_1+\mathbf d_2-2\,\mathbf d_3=\mathbf 0\), es decir, \(\mathbf d_3=\frac12\mathbf d_1+\frac12\mathbf d_2\). Escalonando la matriz \((\mathbf d_1\ \mathbf d_2\ \mathbf d_3)\),
+<p>\[ \begin{pmatrix}10&amp;0&amp;5\\0&amp;10&amp;5\end{pmatrix}\to\begin{pmatrix}1&amp;0&amp;\frac12\\0&amp;1&amp;\frac12\end{pmatrix}, \nonumber \]</p>
+los pivotes están en las dos primeras columnas, así que \(\mathcal D=\{\mathbf d_1,\mathbf d_2\}\) es una base de \(\mathbb R^2\). Como son dos vectores LI en un espacio de dimensión 2, basta con eso (Teorema 4.3.5).</li>
+<li>Buscamos \(x_1\mathbf d_1+x_2\mathbf d_2=(4.5,5.5)\): \(10x_1=4.5\) y \(10x_2=5.5\), luego
+<p>\[ [(4.5,\,5.5)]_{\mathcal D}=\begin{pmatrix}0.45\\0.55\end{pmatrix}. \nonumber \]</p>
+La misma composición se obtiene con 0.45 L de \(d_1\) y 0.55 L de \(d_2\), sin usar \(d_3\). Y, a diferencia de lo que pasaba con las tres disoluciones, ahora esa receta es <strong>única</strong>. Desde el punto de vista matemático, \(d_3\) sobra. (En la práctica puede seguir siendo útil tenerla, por ejemplo si es más barata o más estable, pero no amplía las composiciones posibles.)</li>
+</ol>
+</dd></dl>
+</div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Describa el subespacio columna de las matrices</p>
+<p>\[ A=\begin{pmatrix}1&amp;2\\0&amp;0\\0&amp;0\end{pmatrix},\qquad B=\begin{pmatrix}1&amp;0\\0&amp;2\\0&amp;0\end{pmatrix},\qquad C=\begin{pmatrix}1&amp;0\\2&amp;0\\0&amp;0\end{pmatrix}, \nonumber \]</p>
+<p>indicando su dimensión, una base, su forma geométrica en \(\mathbb R^3\) y si contiene al vector \(\mathbf b=(1,2,0)\).</p>
+<dl><dt>Solución</dt><dd>
+<ul>
+<li>\(\operatorname{Col}(A)\): la segunda columna es el doble de la primera. Dimensión 1, base \(\{(1,0,0)\}\): es el eje \(x\). \(\mathbf b\notin\operatorname{Col}(A)\), porque su segunda componente no es 0.</li>
+<li>\(\operatorname{Col}(B)\): dos columnas LI. Dimensión 2, base \(\{(1,0,0),(0,2,0)\}\): es el plano \(z=0\). \(\mathbf b\in\operatorname{Col}(B)\): \(\mathbf b=1\cdot(1,0,0)+1\cdot(0,2,0)\).</li>
+<li>\(\operatorname{Col}(C)\): la segunda columna es nula. Dimensión 1, base \(\{(1,2,0)\}\): es la recta generada por \((1,2,0)\). \(\mathbf b\in\operatorname{Col}(C)\), porque es justamente la primera columna.</li>
+</ul>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Halle una base del subespacio</p>
+<p>\[ V=\{(x,y,z,t)\in\mathbb R^4:\ x+y+z=0\}, \nonumber \]</p>
+<p>indique su dimensión, compruebe que \(\mathbf b=(1,0,-1,2)\in V\) y calcule las coordenadas de \(\mathbf b\) en la base obtenida.</p>
+<dl><dt>Solución</dt><dd>
+<p>Despejando \(x=-y-z\), los vectores de \(V\) son</p>
+<p>\[ (-y-z,\ y,\ z,\ t)=y\,(-1,1,0,0)+z\,(-1,0,1,0)+t\,(0,0,0,1). \nonumber \]</p>
+<p>Los tres vectores generan \(V\) y son LI (cada uno tiene un 1 en una posición, la 2.ª, la 3.ª o la 4.ª, en la que los demás tienen un 0). Así que \(\mathcal B=\{(-1,1,0,0),(-1,0,1,0),(0,0,0,1)\}\) es una base y \(\dim V=3\). El vector \(\mathbf b\) cumple \(1+0-1=0\), luego está en \(V\), y con \(y=0\), \(z=-1\), \(t=2\):</p>
+<p>\[ [\mathbf b]_{\mathcal B}=\begin{pmatrix}0\\-1\\2\end{pmatrix}. \nonumber \]</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Estudie si \(\mathbf u=(1,1,1)\), \(\mathbf v=(2,3,4)\) y \(\mathbf w=(4,9,16)\) son LI o LD. En caso de ser LD, encuentre una relación de dependencia.</p>
+<dl><dt>Solución</dt><dd>
+<p>Como son 3 vectores de \(\mathbb R^3\), basta calcular el determinante de la matriz que los tiene como columnas:</p>
+<p>\[ \begin{vmatrix}1&amp;2&amp;4\\1&amp;3&amp;9\\1&amp;4&amp;16\end{vmatrix}=2\ne0, \nonumber \]</p>
+<p>(por ejemplo, restando la primera fila a las otras dos y desarrollando, \(1\cdot(1\cdot12-5\cdot2)=2\)). Son <strong>LI</strong>: no hay relación de dependencia, y forman una base de \(\mathbb R^3\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>¿Para qué valores de \(a\in\mathbb R\) son linealmente independientes los vectores \(\mathbf u=(1,1,1)\), \(\mathbf v=(1,a,a^2)\) y \(\mathbf w=(1,2,4)\)? Interprete los casos en que no lo son.</p>
+<dl><dt>Solución</dt><dd>
+<p>Colocamos los vectores como filas (el determinante no cambia al trasponer) y restamos la primera fila a las otras dos:</p>
+<p>\[ \begin{vmatrix}1&amp;1&amp;1\\1&amp;a&amp;a^2\\1&amp;2&amp;4\end{vmatrix}=\begin{vmatrix}1&amp;1&amp;1\\0&amp;a-1&amp;a^2-1\\0&amp;1&amp;3\end{vmatrix}=3(a-1)-(a^2-1)=(a-1)(2-a). \nonumber \]</p>
+<p>Son LI si y solo si \(a\ne1\) y \(a\ne2\). Si \(a=1\), \(\mathbf v=\mathbf u\); si \(a=2\), \(\mathbf v=\mathbf w\): en los dos casos hay un vector repetido.</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>El conjunto \(V=\{(1,3),(3,4),(-7,-21)\}\) genera \(\mathbb R^2\). Encuentre una base de \(\mathbb R^2\) contenida en \(V\) usando el método de Gauss.</p>
+<dl><dt>Solución</dt><dd>
+<p>\[ \begin{pmatrix}1&amp;3&amp;-7\\3&amp;4&amp;-21\end{pmatrix}\to\begin{pmatrix}1&amp;3&amp;-7\\0&amp;-5&amp;0\end{pmatrix}. \nonumber \]</p>
+<p>Los pivotes están en las columnas 1 y 2, así que \(\{(1,3),(3,4)\}\) es una base (Teorema 4.3.6). El tercer vector sobra: \((-7,-21)=-7\,(1,3)\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>En una planta se separa una mezcla de benceno, tolueno y xileno. Hay tres modos de operación de la unidad de separación, representados por los vectores de las cantidades relativas (benceno, tolueno, xileno) que tratan:</p>
+<p>\[ \mathbf v_1=(1,2,1),\qquad \mathbf v_2=(2,3,1),\qquad \mathbf v_3=(3,5,2). \nonumber \]</p>
+<ol>
+<li>Determine si \(\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}\) es LI o LD.</li>
+<li>Si es LD, encuentre una relación de dependencia e interprétela.</li>
+<li>Calcule una base y la dimensión del subespacio generado. ¿Qué significan?</li>
+<li>¿Pertenece la alimentación \(\mathbf b=(4,7,3)\) a ese subespacio? En caso afirmativo, exprésela como combinación lineal de los modos.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Escalonando la matriz de columnas \(\mathbf v_1,\mathbf v_2,\mathbf v_3\):
+<p>\[ \begin{pmatrix}1&amp;2&amp;3\\2&amp;3&amp;5\\1&amp;1&amp;2\end{pmatrix}\to\begin{pmatrix}1&amp;2&amp;3\\0&amp;-1&amp;-1\\0&amp;-1&amp;-1\end{pmatrix}\to\begin{pmatrix}1&amp;0&amp;1\\0&amp;1&amp;1\\0&amp;0&amp;0\end{pmatrix}. \nonumber \]</p>
+El rango es 2 &lt; 3: el conjunto es <strong>LD</strong>.</li>
+<li>De la forma reducida, \(\alpha_1=-\alpha_3\) y \(\alpha_2=-\alpha_3\). Con \(\alpha_3=-1\): \(\mathbf v_1+\mathbf v_2-\mathbf v_3=\mathbf 0\), es decir, \(\mathbf v_3=\mathbf v_1+\mathbf v_2\). El modo 3 equivale a operar los modos 1 y 2 a la vez: no aporta información independiente al modelo.</li>
+<li>Los pivotes están en las columnas 1 y 2: \(\{\mathbf v_1,\mathbf v_2\}\) es una base y la dimensión es 2. Solo hay dos «direcciones» independientes de operación; todas las composiciones que se pueden tratar están en un plano de \(\mathbb R^3\).</li>
+<li>Resolviendo \(\alpha\mathbf v_1+\beta\mathbf v_2=\mathbf b\): \(\alpha+2\beta=4\), \(2\alpha+3\beta=7\), \(\alpha+\beta=3\), con solución \(\alpha=2\), \(\beta=1\). Así, \(\mathbf b=2\mathbf v_1+\mathbf v_2\in\mathcal L(\mathbf v_1,\mathbf v_2,\mathbf v_3)\). Con los tres modos hay infinitas expresiones, \(\mathbf b=(2-t)\,\mathbf v_1+(1-t)\,\mathbf v_2+t\,\mathbf v_3\); en la base, la expresión es única.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{7}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Sea \(A\in\mathbb R_{n\times n}\) invertible y sea \(\{\mathbf v_1,\mathbf v_2\}\subseteq\mathbb R^n\) un conjunto LI. Demuestre que \(\{A\mathbf v_1,A\mathbf v_2\}\) también es LI.</p>
+<dl><dt>Solución</dt><dd>
+<p>Supongamos \(c_1A\mathbf v_1+c_2A\mathbf v_2=\mathbf 0\). Por las propiedades del producto, \(A(c_1\mathbf v_1+c_2\mathbf v_2)=\mathbf 0\). Multiplicando por \(A^{-1}\) por la izquierda, \(c_1\mathbf v_1+c_2\mathbf v_2=\mathbf 0\), y como \(\{\mathbf v_1,\mathbf v_2\}\) es LI, \(c_1=c_2=0\). El mismo argumento sirve para cualquier número de vectores: una matriz invertible conserva la independencia lineal.</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{8}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Considere los subespacios de \(\mathbb R_{2\times2}\)</p>
+<p>\[ U=\left\{\begin{pmatrix}u&amp;-u-x\\0&amp;x\end{pmatrix}:\ u,x\in\mathbb R\right\},\qquad V=\left\{\begin{pmatrix}v&amp;0\\w&amp;-v\end{pmatrix}:\ v,w\in\mathbb R\right\}. \nonumber \]</p>
+<p>Encuentre una base y la dimensión de \(U\), de \(V\), de \(U\cap V\) y de \(U+V\). Compruebe que \(\dim(U+V)=\dim U+\dim V-\dim(U\cap V)\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Separando parámetros,</p>
+<p>\[ U=\mathcal L\left(U_1=\begin{pmatrix}1&amp;-1\\0&amp;0\end{pmatrix},\ U_2=\begin{pmatrix}0&amp;-1\\0&amp;1\end{pmatrix}\right),\quad V=\mathcal L\left(V_1=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\ V_2=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}\right). \nonumber \]</p>
+<p>En cada caso las dos matrices no son proporcionales, así que son LI: \(\dim U=\dim V=2\).</p>
+<p><strong>Intersección.</strong> Igualando un elemento de cada uno: \(u=v\), \(-u-x=0\), \(0=w\), \(x=-v\). De ahí \(w=0\), \(x=-u\) y \(v=u\), y la segunda ecuación se cumple. Los elementos comunes son \(u\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\): \(U\cap V=\mathcal L(V_1)\), de dimensión 1.</p>
+<p><strong>Suma.</strong> \(U+V=\mathcal L(U_1,U_2,V_1,V_2)\). Escribiendo cada matriz como el vector de sus 4 entradas (en la base canónica) y escalonando la matriz que las tiene como columnas, el rango es 3, con pivotes en las columnas de \(U_1\), \(U_2\) y \(V_2\) (de hecho, \(V_1=U_1-U_2\)). Así, \(\{U_1,U_2,V_2\}\) es una base de \(U+V\), y \(\dim(U+V)=3\). Se comprueba la fórmula: \(3=2+2-1\). (Las matrices de \(U+V\) son exactamente las \(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\) con \(a+b+d=0\).)</p>
+</dd></dl>
+</div>

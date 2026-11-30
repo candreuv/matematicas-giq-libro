@@ -1,0 +1,226 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Decidir si un vector es combinación lineal de otros resolviendo un sistema de ecuaciones.</li>
+<li>Entender que resolver \(A\mathbf x=\mathbf b\) es expresar \(\mathbf b\) como combinación lineal de las columnas de \(A\).</li>
+<li>Calcular la envoltura lineal de un conjunto de vectores y describirla con ecuaciones implícitas.</li>
+<li>Saber qué es un sistema generador y comprobar si un conjunto lo es.</li>
+<li>Interpretar en el laboratorio qué mezclas se pueden preparar con unas disoluciones madre.</li>
+</ul>
+</div>
+
+<h2>Motivación: ¿qué mezclas puedo preparar?</h2>
+
+<p>En la sección anterior vimos que preparar una mezcla con las disoluciones madre \(\mathbf d_1=(10,0)\), \(\mathbf d_2=(0,10)\) y \(\mathbf d_3=(5,5)\) es calcular una expresión como \(\alpha\,\mathbf d_1+\beta\,\mathbf d_2+\gamma\,\mathbf d_3\). Ahora damos la vuelta a la pregunta: dada una composición deseada, ¿se puede obtener así? Y, en general, ¿cuál es el conjunto de <em>todas</em> las composiciones que se pueden obtener? Las respuestas son los conceptos de combinación lineal y de envoltura lineal.</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: Peano pone orden</span></h5>
+<p>La primera definición moderna de espacio vectorial, con su lista de propiedades (los «axiomas»), la dio Giuseppe Peano en 1888, en un libro en el que explicaba con claridad las ideas de Grassmann. Peano los llamaba <em>sistemi lineari</em> y, además de los vectores del plano y del espacio, ya incluía entre sus ejemplos a los polinomios y a las funciones. Durante décadas su definición pasó casi desapercibida, y no se generalizó hasta los años veinte del siglo XX, con los trabajos de Stefan Banach y de la escuela de Emmy Noether. Peano es más conocido por otra lista de axiomas, la que define los números naturales, y por haber inventado el idioma <em>Latino sine flexione</em>, un latín sin declinaciones en el que llegó a escribir artículos de matemáticas.</p>
+</div>
+
+<h2>Combinación lineal</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): combinación lineal</span></h5>
+<p>Sea \(E\) un espacio vectorial sobre \(\mathbb K\) y sean \(\mathbf v_1,\dots,\mathbf v_k\in E\). Un vector \(\mathbf u\in E\) es <strong>combinación lineal</strong> de \(\mathbf v_1,\dots,\mathbf v_k\) si existen escalares \(\alpha_1,\dots,\alpha_k\in\mathbb K\) tales que</p>
+<p>\[ \mathbf u=\alpha_1\mathbf v_1+\alpha_2\mathbf v_2+\dots+\alpha_k\mathbf v_k. \nonumber \]</p>
+<p>Los escalares \(\alpha_i\) se llaman <strong>coeficientes</strong> de la combinación.</p>
+</div>
+
+<p>Para saber si un vector es combinación lineal de otros, igualamos componente a componente y obtenemos un <strong>sistema de ecuaciones lineales</strong> cuyas incógnitas son los coeficientes.</p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{1}\) (Laboratorio): ¿se puede preparar esta mezcla?</span></h5>
+<p><em>Contexto.</em> En el laboratorio hay tres disoluciones madre con dos solutos, \(A\) y \(B\), de concentraciones (en g/L) \(\mathbf d_1=(10,0)\), \(\mathbf d_2=(0,10)\) y \(\mathbf d_3=(5,5)\). Si mezclamos \(\alpha\), \(\beta\) y \(\gamma\) litros de cada una, la mezcla contiene \(\alpha\,\mathbf d_1+\beta\,\mathbf d_2+\gamma\,\mathbf d_3\) gramos de cada soluto.</p>
+<p>¿Se puede obtener una mezcla con 8 g de \(A\) y 2 g de \(B\)? ¿De cuántas formas?</p>
+<dl><dt>Solución</dt><dd>
+<p>Buscamos \(\alpha,\beta,\gamma\) con \(\alpha\,\mathbf d_1+\beta\,\mathbf d_2+\gamma\,\mathbf d_3=(8,2)\). Componente a componente:</p>
+<p>\[ \begin{aligned} 10\alpha+5\gamma&amp;=8,\\ 10\beta+5\gamma&amp;=2. \end{aligned} \nonumber \]</p>
+<p>La matriz de coeficientes ya está escalonada y tiene rango 2, igual que la ampliada, con 3 incógnitas: es un sistema <strong>compatible indeterminado</strong>, con un parámetro libre. Tomando \(\gamma\) como parámetro,</p>
+<p>\[ \alpha=\frac{8-5\gamma}{10},\qquad \beta=\frac{2-5\gamma}{10},\qquad \gamma\in\mathbb R. \nonumber \]</p>
+<p>Por ejemplo, con \(\gamma=0\) obtenemos \(\alpha=0.8\) L y \(\beta=0.2\) L. Sí, \((8,2)\) es combinación lineal de las disoluciones madre, y de infinitas formas. Pero en el laboratorio los volúmenes no pueden ser negativos: hace falta \(\beta\ge0\), es decir, \(\gamma\le0.4\) L. Las recetas químicamente válidas son las de \(0\le\gamma\le0.4\).</p>
+</dd></dl>
+</div>
+
+<p>El ejemplo anterior esconde una idea fundamental. Si escribimos los vectores \(\mathbf d_i\) como columnas de una matriz \(A\), la combinación lineal \(\alpha\,\mathbf d_1+\beta\,\mathbf d_2+\gamma\,\mathbf d_3\) es exactamente el producto \(A\,(\alpha,\beta,\gamma)^T\).</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): sistemas y combinaciones lineales</span></h5>
+<p>Sea \(A\in\mathbb R_{m\times n}\) con columnas \(\mathbf a_1,\dots,\mathbf a_n\). Para todo \(\mathbf x=(x_1,\dots,x_n)^T\),</p>
+<p>\[ A\mathbf x=x_1\mathbf a_1+x_2\mathbf a_2+\dots+x_n\mathbf a_n. \nonumber \]</p>
+<p>Por tanto, el sistema \(A\mathbf x=\mathbf b\) es compatible si y solo si \(\mathbf b\) es combinación lineal de las columnas de \(A\), y sus soluciones son los coeficientes de esas combinaciones.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>La entrada \(i\) de \(A\mathbf x\) es \(a_{i1}x_1+\dots+a_{in}x_n\) (fila \(i\) por la columna \(\mathbf x\)). La entrada \(i\) de \(x_1\mathbf a_1+\dots+x_n\mathbf a_n\) es \(x_1a_{i1}+\dots+x_na_{in}\), que es lo mismo. La segunda parte es una reformulación: \(A\mathbf x=\mathbf b\) tiene solución si y solo si existen \(x_1,\dots,x_n\) con \(x_1\mathbf a_1+\dots+x_n\mathbf a_n=\mathbf b\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Este teorema da una segunda forma de leer cualquier sistema lineal: no como «varias ecuaciones a la vez», sino como la pregunta <em>«¿cómo combino las columnas para obtener \(\mathbf b\)?»</em>. Por Rouché-Frobenius (sección 3.3), la respuesta depende de los rangos: \(\mathbf b\) es combinación lineal de las columnas de \(A\) si y solo si \(\rho(A)=\rho(A\,|\,\mathbf b)\).</p>
+
+<h2>Envoltura lineal</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{2}\): envoltura lineal</span></h5>
+<p>Sea \(S=\{\mathbf v_1,\dots,\mathbf v_k\}\) un conjunto de vectores de un espacio vectorial \(E\). La <strong>envoltura lineal</strong> (o subespacio generado) de \(S\) es el conjunto de todas sus combinaciones lineales:</p>
+<p>\[ \mathcal L(S)=\mathcal L(\mathbf v_1,\dots,\mathbf v_k)=\{\alpha_1\mathbf v_1+\dots+\alpha_k\mathbf v_k:\ \alpha_1,\dots,\alpha_k\in\mathbb K\}. \nonumber \]</p>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): la envoltura lineal es un subespacio</span></h5>
+<p>\(\mathcal L(S)\) es un subespacio vectorial de \(E\) que contiene a \(S\). Además, es el <strong>menor</strong> subespacio que contiene a \(S\): cualquier subespacio \(F\) con \(S\subseteq F\) cumple \(\mathcal L(S)\subseteq F\).</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Cada \(\mathbf v_i\) está en \(\mathcal L(S)\) (coeficiente 1 para \(\mathbf v_i\) y 0 para los demás), así que \(S\subseteq\mathcal L(S)\). Si \(\mathbf u=\sum\alpha_i\mathbf v_i\) y \(\mathbf w=\sum\beta_i\mathbf v_i\) están en \(\mathcal L(S)\), entonces</p>
+<p>\[ \lambda\mathbf u+\mu\mathbf w=\sum_{i=1}^k(\lambda\alpha_i+\mu\beta_i)\,\mathbf v_i\in\mathcal L(S), \nonumber \]</p>
+<p>y por el criterio de subespacio (Teorema 4.1.2), \(\mathcal L(S)\) es un subespacio. Por último, si \(F\) es un subespacio que contiene a todos los \(\mathbf v_i\), contiene también todas sus combinaciones lineales (aplicando el criterio repetidas veces), es decir, \(\mathcal L(S)\subseteq F\). \(\blacksquare\)</p>
+</dd></dl>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{2}\): la envoltura de dos vectores de \(\mathbb R^3\)</span></h5>
+<p>Calcula \(\mathcal L(\mathbf v_1,\mathbf v_2)\) con \(\mathbf v_1=(1,1,1)\) y \(\mathbf v_2=(1,0,1)\). ¿Están \((5,6,5)\) y \((1,0,2)\) en ella?</p>
+<dl><dt>Solución</dt><dd>
+<p>Por definición,</p>
+<p>\[ \mathcal L(\mathbf v_1,\mathbf v_2)=\{\alpha(1,1,1)+\beta(1,0,1)\}=\{(\alpha+\beta,\ \alpha,\ \alpha+\beta):\ \alpha,\beta\in\mathbb R\}. \nonumber \]</p>
+<p>Todos sus vectores tienen la primera y la tercera componentes iguales, y la primera y la segunda pueden tomar cualquier valor (\(a=\alpha+\beta\), \(b=\alpha\)). Por tanto,</p>
+<p>\[ \mathcal L(\mathbf v_1,\mathbf v_2)=\{(x,y,z)\in\mathbb R^3:\ x=z\}, \nonumber \]</p>
+<p>un plano que pasa por el origen. El vector \((5,6,5)\) está en él: resolviendo \(\alpha+\beta=5\), \(\alpha=6\), obtenemos \((5,6,5)=6\,\mathbf v_1-\mathbf v_2\). En cambio, \((1,0,2)\) no está, porque \(1\ne2\).</p>
+</dd></dl>
+</div>
+
+<p>La ecuación \(x=z\) del ejemplo es una <strong>ecuación implícita</strong> de la envoltura: describe el subespacio por las condiciones que cumplen sus vectores, en lugar de por sus generadores (descripción <strong>paramétrica</strong>). En general, para obtener las ecuaciones implícitas de \(\mathcal L(\mathbf v_1,\dots,\mathbf v_k)\) se escalona la matriz ampliada \((\mathbf v_1\ \cdots\ \mathbf v_k\,|\,\mathbf x)\) con un vector genérico \(\mathbf x\), y se exige que el sistema sea compatible: cada fila que se anula en la parte de los \(\mathbf v_i\) da una ecuación.</p>
+
+<p>La animación muestra cómo, al variar los coeficientes \(\alpha\) y \(\beta\), la combinación \(\alpha\mathbf u+\beta\mathbf v\) de dos vectores de \(\mathbb R^3\) recorre un plano por el origen. Un vector de ese plano es combinación lineal de \(\mathbf u\) y \(\mathbf v\); uno de fuera no lo es.</p>
+
+<p style="text-align:center;"><img alt="Animación en tres dimensiones: dos vectores u y v que salen del origen; su combinación alfa por u más beta por v va cambiando y su extremo barre un plano que pasa por el origen. Después aparece un vector w contenido en el plano, que sí es combinación lineal, y un vector z fuera del plano, que no lo es." src="__IMG_envoltura.gif__" style="max-width:100%;" /></p>
+
+<h2>Sistemas generadores</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{3}\): sistema generador</span></h5>
+<p>Un conjunto \(S\subseteq E\) es un <strong>sistema generador</strong> de \(E\) si \(\mathcal L(S)=E\), es decir, si todo vector de \(E\) es combinación lineal de vectores de \(S\). Si \(E\) tiene un sistema generador finito, se dice que es <strong>finitamente generado</strong>.</p>
+</div>
+
+<p>Por ejemplo, \(\{(1,0),(0,1)\}\) genera \(\mathbb R^2\), porque \((x,y)=x(1,0)+y(0,1)\), y \(\{1,x,x^2\}\) genera \(\mathcal P_2\). Todo conjunto \(S\) es un sistema generador de su envoltura \(\mathcal L(S)\). En el Ejemplo 4.2.2, en cambio, \(\{\mathbf v_1,\mathbf v_2\}\) no genera \(\mathbb R^3\), porque \((1,0,2)\) queda fuera.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{3}\): operaciones que no cambian la envoltura</span></h5>
+<p>Sea \(S=\{\mathbf v_1,\dots,\mathbf v_k\}\). La envoltura \(\mathcal L(S)\) no cambia si:</p>
+<ol>
+<li>se cambia el orden de los vectores;</li>
+<li>se multiplica un vector por un escalar no nulo;</li>
+<li>se sustituye un vector \(\mathbf v_i\) por \(\mathbf v_i+\lambda\mathbf v_j\), con \(j\ne i\);</li>
+<li>se añade o se quita un vector que sea combinación lineal de los demás.</li>
+</ol>
+<p>En consecuencia, si \(S\) genera \(E\) y \(S\subseteq T\subseteq E\), entonces \(T\) también genera \(E\).</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>En los cuatro casos, cada vector del conjunto nuevo es combinación lineal de los del antiguo, y viceversa. Por ejemplo, en el tercero, \(\mathbf v_i+\lambda\mathbf v_j\) es combinación de \(\mathbf v_i\) y \(\mathbf v_j\), y recíprocamente \(\mathbf v_i=(\mathbf v_i+\lambda\mathbf v_j)-\lambda\mathbf v_j\). En el cuarto, si \(\mathbf w=\sum\beta_i\mathbf v_i\), cualquier combinación \(\sum\alpha_i\mathbf v_i+\gamma\mathbf w=\sum(\alpha_i+\gamma\beta_i)\mathbf v_i\) es ya una combinación de los \(\mathbf v_i\).</p>
+<p>Si cada vector de un conjunto \(S'\) es combinación lineal de los de \(S\), entonces \(S'\subseteq\mathcal L(S)\) y, por el Teorema 4.2.2, \(\mathcal L(S')\subseteq\mathcal L(S)\). Aplicándolo en los dos sentidos, \(\mathcal L(S')=\mathcal L(S)\). Para la consecuencia: \(E=\mathcal L(S)\subseteq\mathcal L(T)\subseteq E\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Las tres primeras operaciones son exactamente las <strong>operaciones elementales</strong> del método de Gauss, aplicadas a vectores. Por eso el método de Gauss no cambia el subespacio que generan las filas de una matriz, y la cuarta operación nos dice qué vectores «sobran» en un sistema generador: los que son combinación lineal de los demás. Encontrar el sistema generador más pequeño posible es el objetivo de la sección 4.3.</p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{3}\) (Laboratorio): todas las composiciones posibles</span></h5>
+<p><em>Contexto.</em> Las disoluciones madre del laboratorio tienen concentraciones (en g/L de los solutos \(A\) y \(B\)) \(\mathbf d_1=(10,0)\), \(\mathbf d_2=(0,10)\) y \(\mathbf d_3=(5,5)\). Mezclando \(\alpha\), \(\beta\) y \(\gamma\) litros obtenemos \(\alpha\,\mathbf d_1+\beta\,\mathbf d_2+\gamma\,\mathbf d_3\) gramos de cada soluto.</p>
+<ol>
+<li>Demuestra que \(\{\mathbf d_1,\mathbf d_2,\mathbf d_3\}\) es un sistema generador de \(\mathbb R^2\) y da una receta para una composición cualquiera \((x,y)\).</li>
+<li>¿Qué composiciones se pueden preparar en la práctica, con volúmenes no negativos?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Hay que ver que el sistema
+<p>\[ \begin{aligned} 10\alpha+5\gamma&amp;=x,\\ 10\beta+5\gamma&amp;=y \end{aligned} \nonumber \]</p>
+es compatible para cualquier \((x,y)\). La matriz de coeficientes tiene rango 2, y la ampliada también (solo tiene 2 filas), así que lo es siempre: \(\mathcal L(\mathbf d_1,\mathbf d_2,\mathbf d_3)=\mathbb R^2\). Fijando \(\gamma\) como parámetro, una receta es
+<p>\[ \alpha=\frac{x-5\gamma}{10},\qquad \beta=\frac{y-5\gamma}{10},\qquad \gamma\in\mathbb R. \nonumber \]</p></li>
+<li>Con \(\gamma=0\), la receta \(\alpha=x/10\), \(\beta=y/10\) tiene volúmenes no negativos siempre que \(x\ge0\) e \(y\ge0\). Y no se puede hacer mejor: con volúmenes no negativos, las masas de soluto nunca son negativas. Se pueden preparar exactamente las composiciones del primer cuadrante, \(x,y\ge0\), como cabía esperar.</li>
+</ol>
+<p>Moraleja: el álgebra lineal dice qué es posible si los coeficientes pueden ser cualesquiera (aquí, todo \(\mathbb R^2\)); las restricciones físicas, como \(\alpha,\beta,\gamma\ge0\), recortan después ese conjunto.</p>
+</dd></dl>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en el libro de Kuttler en LibreTexts: <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/09%3A_Espacios_vectoriales/9.02%3A_Conjuntos_de_expansi%C3%B3n" target="_blank" rel="noopener">conjuntos generadores (de expansión)</a> y, para el caso de \(\mathbb R^n\), <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/04%3A_R/4.10%3A_Abarcando%2C_Independencia_Lineal_y_Base_en_R" target="_blank" rel="noopener">envoltura, independencia lineal y base en \(\mathbb R^n\)</a>.</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Considera las matrices</p>
+<p>\[ M_1=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix},\quad M_2=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\quad M_3=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}. \nonumber \]</p>
+<ol>
+<li>¿Pertenecen \(P=\begin{pmatrix}3&amp;3\\1&amp;1\end{pmatrix}\) y \(Q=\begin{pmatrix}4&amp;3\\1&amp;-2\end{pmatrix}\) a \(\mathcal L(M_1,M_2,M_3)\)?</li>
+<li>¿Es \(\{M_1,M_2,M_3\}\) un sistema generador de \(\mathbb R_{2\times2}\)?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Una combinación lineal cualquiera es
+<p>\[ \alpha M_1+\beta M_2+\gamma M_3=\begin{pmatrix}\alpha+\gamma&amp;\alpha+\beta\\ \beta&amp;\alpha-\gamma\end{pmatrix}. \nonumber \]</p>
+Para \(P\): \(\beta=1\), \(\alpha+\beta=3\Rightarrow\alpha=2\), \(\alpha+\gamma=3\Rightarrow\gamma=1\), y la última entrada, \(\alpha-\gamma=1\), se cumple. Así, \(P=2M_1+M_2+M_3\in\mathcal L(M_1,M_2,M_3)\). Para \(Q\): igual que antes \(\beta=1\), \(\alpha=2\) y \(\gamma=2\), pero entonces \(\alpha-\gamma=0\ne-2\). El sistema es incompatible y \(Q\notin\mathcal L(M_1,M_2,M_3)\).</li>
+<li>No, porque \(Q\in\mathbb R_{2\times2}\) no es combinación lineal de las tres matrices. (En la sección 4.3 veremos que tres matrices nunca pueden generar \(\mathbb R_{2\times2}\), que tiene dimensión 4.)</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Sean \(\mathbf u=(1,2,1)\), \(\mathbf v=(1,3,2)\), \(\mathbf w=(1,1,0)\) y \(\mathbf z=(1,0,0)\).</p>
+<ol>
+<li>Compruebe que \(\mathbf w\in\mathcal L(\mathbf u,\mathbf v)\) y que \(\mathbf z\notin\mathcal L(\mathbf u,\mathbf v)\).</li>
+<li>Obtenga una ecuación implícita de \(\mathcal L(\mathbf u,\mathbf v)\). ¿Qué forma geométrica tiene? ¿Es \(\{\mathbf u,\mathbf v\}\) un sistema generador de \(\mathbb R^3\)?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>De \(\alpha\mathbf u+\beta\mathbf v=\mathbf w\) sale el sistema \(\alpha+\beta=1\), \(2\alpha+3\beta=1\), \(\alpha+2\beta=0\). De la primera y la tercera, \(\beta=-1\) y \(\alpha=2\), y la segunda se cumple: \(\mathbf w=2\mathbf u-\mathbf v\). Para \(\mathbf z\), la primera y la tercera ecuaciones (\(\alpha+\beta=1\), \(\alpha+2\beta=0\)) dan otra vez \(\alpha=2\), \(\beta=-1\), pero la segunda exige \(2\alpha+3\beta=0\), y sale \(1\ne0\): incompatible.</li>
+<li>Escalonamos la ampliada con un vector genérico \((x,y,z)\):
+<p>\[ \left(\begin{array}{cc|c}1&amp;1&amp;x\\2&amp;3&amp;y\\1&amp;2&amp;z\end{array}\right)\to\left(\begin{array}{cc|c}1&amp;1&amp;x\\0&amp;1&amp;y-2x\\0&amp;1&amp;z-x\end{array}\right)\to\left(\begin{array}{cc|c}1&amp;1&amp;x\\0&amp;1&amp;y-2x\\0&amp;0&amp;x-y+z\end{array}\right). \nonumber \]</p>
+El sistema es compatible si y solo si \(x-y+z=0\). Así, \(\mathcal L(\mathbf u,\mathbf v)\) es el plano \(x-y+z=0\), que pasa por el origen (se comprueba que \(\mathbf w\) lo cumple y \(\mathbf z\) no). No genera \(\mathbb R^3\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Con \(\mathbf u=(1,2,1)\), \(\mathbf v=(1,3,2)\), \(\mathbf x=(1,1,0)\) e \(\mathbf y=(3,8,5)\), demuestre que \(\mathcal L(\mathbf u,\mathbf v)=\mathcal L(\mathbf x,\mathbf y)\).</p>
+<dl><dt>Pista</dt><dd><p>Use el Teorema 4.2.3: basta ver que cada vector de un conjunto es combinación lineal de los del otro.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>Por el ejercicio anterior, \(\mathbf x=2\mathbf u-\mathbf v\), y se comprueba que \(\mathbf y=\mathbf u+2\mathbf v=(1+2,\ 2+6,\ 1+4)\). Así \(\mathbf x,\mathbf y\in\mathcal L(\mathbf u,\mathbf v)\) y, por el Teorema 4.2.2, \(\mathcal L(\mathbf x,\mathbf y)\subseteq\mathcal L(\mathbf u,\mathbf v)\). Recíprocamente, resolviendo el sistema formado por las dos relaciones, \(\mathbf u=\frac{2\mathbf x+\mathbf y}{5}\) y \(\mathbf v=\frac{2\mathbf y-\mathbf x}{5}\), luego \(\mathcal L(\mathbf u,\mathbf v)\subseteq\mathcal L(\mathbf x,\mathbf y)\). Las dos envolturas son el mismo plano \(x-y+z=0\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Obtenga un sistema generador de los siguientes subespacios:</p>
+<ol>
+<li>\(F=\{(x,y,z)\in\mathbb R^3:\ x+z=0\}\).</li>
+<li>\(G=\left\{\begin{pmatrix}a+b&amp;a-b\\0&amp;3b\end{pmatrix}:\ a,b\in\mathbb R\right\}\subseteq\mathbb R_{2\times2}\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Despejando \(x=-z\), los vectores de \(F\) son \((-z,y,z)=y\,(0,1,0)+z\,(-1,0,1)\). Un sistema generador es \(\{(0,1,0),(-1,0,1)\}\).</li>
+<li>Separando los parámetros,
+<p>\[ \begin{pmatrix}a+b&amp;a-b\\0&amp;3b\end{pmatrix}=a\begin{pmatrix}1&amp;1\\0&amp;0\end{pmatrix}+b\begin{pmatrix}1&amp;-1\\0&amp;3\end{pmatrix}, \nonumber \]</p>
+así que esas dos matrices generan \(G\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>En una planta química se usan tres corrientes base con los componentes \(A\), \(B\) y \(C\). Cada corriente se representa por el vector de sus proporciones \((A,B,C)\):</p>
+<p>\[ \mathbf v_1=(1,0,2),\qquad \mathbf v_2=(0,1,1),\qquad \mathbf v_3=(2,1,3). \nonumber \]</p>
+<ol>
+<li>Sea \(S=\mathcal L(\mathbf v_1,\mathbf v_2,\mathbf v_3)\). ¿Qué significa, en este contexto, que \(S\) sea un subespacio?</li>
+<li>¿Pertenece la mezcla deseada \(\mathbf m=(3,2,5)\) a \(S\)? ¿Qué significa?</li>
+<li>Demuestre que \(\{\mathbf v_1,\mathbf v_2,\mathbf v_3\}\) es un sistema generador de \(\mathbb R^3\) y obtenga la receta \((\alpha,\beta,\gamma)\) de una mezcla cualquiera \((x,y,z)\). ¿Se puede preparar cualquier mezcla en la práctica?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(S\) es el conjunto de todas las composiciones que se obtienen combinando las corrientes base. Que sea un subespacio significa que juntar dos de esas mezclas, o tomar más o menos cantidad de una de ellas, da otra mezcla del mismo conjunto.</li>
+<li>Resolvemos \(\alpha\mathbf v_1+\beta\mathbf v_2+\gamma\mathbf v_3=\mathbf m\):
+<p>\[ \begin{aligned} \alpha+2\gamma&amp;=3,\\ \beta+\gamma&amp;=2,\\ 2\alpha+\beta+3\gamma&amp;=5. \end{aligned} \nonumber \]</p>
+La solución es \(\alpha=0\), \(\beta=\frac12\), \(\gamma=\frac32\): sí, \(\mathbf m\in S\). La mezcla se prepara con media parte de la corriente 2 y una parte y media de la corriente 3, sin usar la 1.</li>
+<li>El determinante de la matriz con columnas \(\mathbf v_1,\mathbf v_2,\mathbf v_3\) es
+<p>\[ \begin{vmatrix}1&amp;0&amp;2\\0&amp;1&amp;1\\2&amp;1&amp;3\end{vmatrix}=1\cdot(3-1)-0+2\cdot(0-2)=-2\ne0, \nonumber \]</p>
+así que el sistema tiene solución única para cualquier \((x,y,z)\) y los tres vectores generan \(\mathbb R^3\). Resolviendo (por ejemplo, con la inversa),
+<p>\[ \alpha=-x-y+z,\qquad \beta=-x+\frac{y+z}{2},\qquad \gamma=x+\frac{y-z}{2}. \nonumber \]</p>
+Matemáticamente se alcanza cualquier composición, pero en la práctica hacen falta \(\alpha,\beta,\gamma\ge0\). Por ejemplo, \((1,0,0)\) exigiría \(\alpha=-1\): no se puede preparar.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Sean \(A\) y \(B\) dos subconjuntos no vacíos de un espacio vectorial \(E\). Demuestre que:</p>
+<ol>
+<li>Si \(A\cap B\ne\emptyset\), entonces \(\mathcal L(A\cap B)\subseteq\mathcal L(A)\cap\mathcal L(B)\). ¿Se da siempre la igualdad?</li>
+<li>Si \(B\subseteq\mathcal L(A)\) y \(A\subseteq\mathcal L(B)\), entonces \(\mathcal L(A)=\mathcal L(B)\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(A\cap B\subseteq A\subseteq\mathcal L(A)\), y \(\mathcal L(A)\) es un subespacio; por el Teorema 4.2.2, \(\mathcal L(A\cap B)\subseteq\mathcal L(A)\). Igualmente, \(\mathcal L(A\cap B)\subseteq\mathcal L(B)\), y por tanto está en la intersección. La igualdad no se da siempre: en \(\mathbb R^2\), con \(A=\{(1,0),(0,1)\}\) y \(B=\{(1,0),(1,1)\}\), \(A\cap B=\{(1,0)\}\) genera el eje \(x\), mientras que \(\mathcal L(A)\cap\mathcal L(B)=\mathbb R^2\).</li>
+<li>Como \(B\subseteq\mathcal L(A)\) y \(\mathcal L(A)\) es un subespacio, el Teorema 4.2.2 da \(\mathcal L(B)\subseteq\mathcal L(A)\). Por simetría, \(\mathcal L(A)\subseteq\mathcal L(B)\).</li>
+</ol>
+</dd></dl>
+</div>

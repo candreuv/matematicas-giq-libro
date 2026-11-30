@@ -13,7 +13,7 @@
 <p>En la sección 3.1 vimos que, si mezclamos \(\mathbf v=(v_1,v_2,v_3)^T\) litros de tres disoluciones madre, la masa de cada soluto es \(\mathbf m=C\mathbf v\). En el laboratorio, sin embargo, el problema real es el <strong>inverso</strong>: conocemos la composición que queremos, \(\mathbf m\), y buscamos los volúmenes \(\mathbf v\). Es decir, hay que resolver \(C\mathbf v=\mathbf m\), un <strong>sistema de ecuaciones lineales</strong>. En esta sección aprenderemos a resolverlo de forma sistemática y a saber de antemano si tiene una solución, infinitas o ninguna.</p>
 
 <div class="box-note"><h5 class="box-legend"><span>¿Por qué los sistemas lineales están en todas partes?</span></h5>
-<p>Los sistemas de ecuaciones lineales son un problema <strong>resuelto por completo</strong>. Ya en China, hace más de dos mil años, el libro <em>Los nueve capítulos sobre el arte matemático</em> resolvía sistemas con un método de eliminación sobre tablas de números. Carl Friedrich Gauss lo convirtió en un procedimiento sistemático a principios del siglo XIX, cuando calculaba las órbitas de los asteroides Ceres y Palas. Más tarde, a finales de ese siglo, el teorema de Rouché-Frobenius cerró la teoría.</p>
+<p>Los sistemas de ecuaciones lineales son un problema <strong>resuelto por completo</strong>. El método de eliminación, con más de dos mil años de historia (como cuenta el recuadro siguiente) y sistematizado por Gauss, y el teorema de Rouché-Frobenius, de finales del siglo XIX, cierran la teoría.</p>
 <p>Gracias a ese trabajo, hoy sabemos exactamente cuándo un sistema lineal tiene solución, cuántas tiene y cómo encontrarlas todas. Además, el método funciona igual con 3 incógnitas que con millones, y un ordenador lo aplica en segundos.</p>
 <p>Con los sistemas <strong>no lineales</strong> no ocurre nada parecido. Pueden tener cualquier número de soluciones aisladas, y no hay un método general que las encuentre todas. Por eso en ingeniería se intenta siempre <strong>aproximar un problema no lineal por uno lineal</strong>: se cambia una curva por su recta tangente, o una superficie por su plano tangente (lo veremos con la derivada y la diferencial en los Temas 12 y 13).</p>
 <p>Así se trabaja en la práctica:</p>
@@ -23,6 +23,10 @@
 <li>Las simulaciones de fluidos o de transferencia de calor acaban siendo enormes sistemas lineales.</li>
 </ul>
 <p>En una frase: si un problema se puede llevar a un sistema lineal, está prácticamente resuelto.</p>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: el método de Gauss tiene 2000 años</span></h5>
+<p>El método que llamamos «de Gauss» aparece ya en el capítulo octavo del libro chino <em>Los nueve capítulos sobre el arte matemático</em>, compilado entre los siglos II a. C. y I d. C. Sus autores colocaban los coeficientes de cada ecuación en columnas con varillas de contar sobre un tablero (es decir, escribían la matriz ampliada) y hacían ceros restando columnas, incluso manejando números negativos, que en Europa no se aceptaron hasta muchos siglos después. Gauss sistematizó el método hacia 1810 para ajustar por mínimos cuadrados la órbita del asteroide Palas, y el nombre de «eliminación gaussiana» se le asignó ya en el siglo XX. La variante de Gauss-Jordan no se debe al matemático Camille Jordan, sino al geodesta alemán Wilhelm Jordan (1888), que la usaba en sus cálculos topográficos.</p>
 </div>
 
 <h2>Sistemas lineales y su forma matricial</h2>

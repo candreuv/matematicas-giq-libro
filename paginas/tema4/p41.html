@@ -1,0 +1,246 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Entender qué es un espacio vectorial y reconocer los ejemplos más habituales: \(\mathbb R^n\), las matrices y los polinomios.</li>
+<li>Comprobar si un conjunto con unas operaciones es un espacio vectorial, o encontrar un contraejemplo.</li>
+<li>Decidir si un subconjunto es un subespacio vectorial con el criterio de las combinaciones lineales.</li>
+<li>Saber que las soluciones de un sistema homogéneo forman un subespacio, y las de uno no homogéneo no.</li>
+<li>Reconocer los subespacios de \(\mathbb R^2\) y \(\mathbb R^3\) y su forma geométrica.</li>
+</ul>
+</div>
+
+<h2>Motivación: mezclar es sumar y reescalar</h2>
+
+<p>Volvemos al laboratorio de mezclas. Tenemos tres disoluciones madre con dos solutos, \(A\) y \(B\), cuyas concentraciones (en g/L) escribimos como vectores:</p>
+<p>\[ \mathbf d_1=\begin{pmatrix}10\\0\end{pmatrix},\qquad \mathbf d_2=\begin{pmatrix}0\\10\end{pmatrix},\qquad \mathbf d_3=\begin{pmatrix}5\\5\end{pmatrix}. \]</p>
+<p>Si preparamos un litro de mezcla con un 30 % de \(d_1\), un 40 % de \(d_2\) y un 30 % de \(d_3\), su composición es</p>
+<p>\[ \mathbf x=0.3\,\mathbf d_1+0.4\,\mathbf d_2+0.3\,\mathbf d_3=\begin{pmatrix}3\\0\end{pmatrix}+\begin{pmatrix}0\\4\end{pmatrix}+\begin{pmatrix}1.5\\1.5\end{pmatrix}=\begin{pmatrix}4.5\\5.5\end{pmatrix}. \]</p>
+<p>Para preparar mezclas solo necesitamos dos operaciones: <strong>sumar</strong> vectores y <strong>multiplicarlos por un número</strong>. Todos los problemas que se pueden plantear únicamente con estas dos operaciones forman el <strong>álgebra lineal</strong>, y el objeto en el que «viven» se llama <strong>espacio vectorial</strong>. En este tema contestaremos a dos preguntas sobre el laboratorio:</p>
+<ul>
+<li>¿Qué mezclas se pueden preparar con unas disoluciones madre dadas? (Combinaciones lineales y envoltura lineal, sección 4.2.)</li>
+<li>¿Son necesarias todas las disoluciones madre? ¿Cuántas hacen falta como mínimo? (Independencia lineal, base y dimensión, sección 4.3.)</li>
+</ul>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: Grassmann, el profesor que se adelantó a su tiempo</span></h5>
+<p>Las ideas de este tema las publicó en 1844 Hermann Grassmann, un profesor de instituto de Stettin (hoy Szczecin, Polonia), en un libro titulado <em>Die lineale Ausdehnungslehre</em> («La teoría lineal de la extensión»). Allí aparecían ya las combinaciones lineales, la independencia lineal y la dimensión, en espacios de cualquier número de dimensiones. Pero el libro estaba escrito de forma tan filosófica que casi nadie lo entendió, y Grassmann nunca consiguió una plaza en la universidad. Decepcionado, se dedicó a la lingüística: tradujo el <em>Rig-Veda</em> del sánscrito y descubrió una ley fonética que todavía lleva su nombre. El reconocimiento como matemático le llegó casi al final de su vida, cuando Hermann Hankel, Felix Klein y, más tarde, Giuseppe Peano rescataron su obra.</p>
+</div>
+
+<h2>Espacios vectoriales</h2>
+
+<p>Escribiremos \(\mathbb K\) para referirnos indistintamente a \(\mathbb R\) o a \(\mathbb C\); sus elementos se llaman <strong>escalares</strong>. Un <strong>vector</strong> de \(\mathbb K^n\) es una lista ordenada \(\mathbf v=(v_1,\dots,v_n)\) de \(n\) escalares, que escribiremos en fila o en columna según convenga (la traspuesta pasa de una forma a la otra).</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): espacio vectorial</span></h5>
+<p>Un <strong>espacio vectorial</strong> sobre \(\mathbb K\) es un conjunto no vacío \(E\) con dos operaciones:</p>
+<ul>
+<li>una <strong>suma</strong> \(E\times E\to E\), que a cada par \(\mathbf u,\mathbf v\in E\) le asocia \(\mathbf u+\mathbf v\in E\), y</li>
+<li>un <strong>producto por escalares</strong> \(\mathbb K\times E\to E\), que a cada \(\alpha\in\mathbb K\) y \(\mathbf u\in E\) le asocia \(\alpha\mathbf u\in E\),</li>
+</ul>
+<p>que cumplen las siguientes propiedades para todos \(\mathbf u,\mathbf v,\mathbf w\in E\) y \(\alpha,\beta\in\mathbb K\):</p>
+<ol>
+<li>Conmutativa: \(\mathbf u+\mathbf v=\mathbf v+\mathbf u\).</li>
+<li>Asociativa: \(\mathbf u+(\mathbf v+\mathbf w)=(\mathbf u+\mathbf v)+\mathbf w\).</li>
+<li>Elemento neutro: existe \(\mathbf 0\in E\) con \(\mathbf u+\mathbf 0=\mathbf u\).</li>
+<li>Elemento opuesto: para cada \(\mathbf u\) existe \(-\mathbf u\in E\) con \(\mathbf u+(-\mathbf u)=\mathbf 0\).</li>
+<li>\(\alpha(\beta\mathbf u)=(\alpha\beta)\mathbf u\).</li>
+<li>\(1\,\mathbf u=\mathbf u\).</li>
+<li>\(\alpha(\mathbf u+\mathbf v)=\alpha\mathbf u+\alpha\mathbf v\).</li>
+<li>\((\alpha+\beta)\mathbf u=\alpha\mathbf u+\beta\mathbf u\).</li>
+</ol>
+<p>A los elementos de \(E\) los llamamos <strong>vectores</strong>, aunque sean matrices, polinomios o funciones.</p>
+</div>
+
+<p>Lo esencial de la definición es que las dos operaciones son <strong>cerradas</strong>: al sumar dos elementos de \(E\), o al multiplicar uno por un escalar, el resultado no se «sale» de \(E\). Cuando las operaciones son las habituales (la suma y el producto de toda la vida, entrada a entrada), las ocho propiedades se heredan de las de los números, y lo único que hay que comprobar es que las operaciones son cerradas.</p>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{1}\): los espacios vectoriales más habituales</span></h5>
+<p>Con la suma y el producto por escalares habituales, son espacios vectoriales sobre \(\mathbb R\):</p>
+<ul>
+<li>\(\mathbb R^n\). Si \(\mathbf u,\mathbf v\in\mathbb R^n\) y \(\alpha\in\mathbb R\), entonces \(\mathbf u+\mathbf v=(u_1+v_1,\dots,u_n+v_n)\) y \(\alpha\mathbf u=(\alpha u_1,\dots,\alpha u_n)\) tienen \(n\) entradas reales, así que están en \(\mathbb R^n\).</li>
+<li>\(\mathbb R_{m\times n}\), las matrices reales de tamaño \(m\times n\) (sección 3.1).</li>
+<li>\(\mathcal P_n\), los polinomios de grado menor o igual que \(n\) con coeficientes reales: la suma de dos polinomios de grado \(\le n\), o el producto de uno por un número, sigue siendo un polinomio de grado \(\le n\).</li>
+<li>El <strong>espacio nulo</strong> \(\{\mathbf 0\}\), porque \(\mathbf 0+\mathbf 0=\mathbf 0\) y \(\alpha\mathbf 0=\mathbf 0\).</li>
+</ul>
+</div>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{2}\): un conjunto que no es espacio vectorial</span></h5>
+<p>¿Es \(E=\{(1,2),(3,-1),(5,0)\}\) un espacio vectorial sobre \(\mathbb R\)?</p>
+<dl><dt>Solución</dt><dd>
+<p>No. Basta un <strong>contraejemplo</strong>: \((1,2)+(3,-1)=(4,1)\notin E\), así que la suma no es cerrada. (También \(5\cdot(1,2)=(10,10)\notin E\), y \(E\) ni siquiera contiene al vector \(\mathbf 0\).)</p>
+</dd></dl>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): propiedades básicas</span></h5>
+<p>En cualquier espacio vectorial \(E\), para todo \(\mathbf u\in E\) y todo \(\alpha\in\mathbb K\):</p>
+<ol>
+<li>\(0\,\mathbf u=\mathbf 0\) y \(\alpha\,\mathbf 0=\mathbf 0\).</li>
+<li>\((-1)\,\mathbf u=-\mathbf u\).</li>
+<li>En particular, todo espacio vectorial contiene al vector \(\mathbf 0\).</li>
+</ol>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Por la propiedad 8, \(0\,\mathbf u=(0+0)\,\mathbf u=0\,\mathbf u+0\,\mathbf u\). Sumando a los dos lados el opuesto de \(0\,\mathbf u\) queda \(\mathbf 0=0\,\mathbf u\). Del mismo modo, con la propiedad 7, \(\alpha\mathbf 0=\alpha(\mathbf 0+\mathbf 0)=\alpha\mathbf 0+\alpha\mathbf 0\), y por tanto \(\alpha\mathbf 0=\mathbf 0\). Para la segunda, \(\mathbf u+(-1)\mathbf u=1\,\mathbf u+(-1)\,\mathbf u=(1-1)\,\mathbf u=0\,\mathbf u=\mathbf 0\), así que \((-1)\,\mathbf u\) es el opuesto de \(\mathbf u\). La tercera se sigue de la primera: si \(\mathbf u\in E\), entonces \(\mathbf 0=0\,\mathbf u\in E\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>La tercera propiedad da una prueba muy rápida para descartar candidatos: <strong>si un conjunto no contiene al vector \(\mathbf 0\), no es un espacio vectorial</strong>.</p>
+
+<h2>Subespacios vectoriales</h2>
+
+<p>En ingeniería casi nunca trabajamos con todo \(\mathbb R^n\): las magnitudes suelen tener que cumplir restricciones (un balance de materia, una proporción fija entre componentes…). Los subconjuntos que, aun con restricciones, siguen siendo espacios vectoriales son los subespacios.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{2}\): subespacio vectorial</span></h5>
+<p>Sea \(E\) un espacio vectorial sobre \(\mathbb K\). Un subconjunto no vacío \(F\subseteq E\) es un <strong>subespacio vectorial</strong> de \(E\) si, con las mismas operaciones de \(E\), es también un espacio vectorial.</p>
+</div>
+
+<p>Como las ocho propiedades se heredan de \(E\), basta comprobar que las operaciones son cerradas en \(F\). Las dos condiciones se pueden juntar en una sola.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): criterio de subespacio</span></h5>
+<p>Un subconjunto no vacío \(F\subseteq E\) es un subespacio vectorial si y solo si</p>
+<p>\[ \alpha\mathbf u+\beta\mathbf v\in F\quad\text{para todos }\mathbf u,\mathbf v\in F\text{ y }\alpha,\beta\in\mathbb K. \]</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Si \(F\) es subespacio, la suma y el producto por escalares son cerrados en \(F\), así que \(\alpha\mathbf u\in F\), \(\beta\mathbf v\in F\) y su suma también. Recíprocamente, si se cumple la condición, tomando \(\alpha=\beta=1\) la suma es cerrada, y tomando \(\beta=0\) el producto por escalares también. Además, como \(F\) no es vacío, contiene algún \(\mathbf u\), y entonces \(\mathbf 0=0\,\mathbf u\in F\) y \(-\mathbf u=(-1)\,\mathbf u\in F\). El resto de propiedades se cumplen en \(F\) porque se cumplen en \(E\). \(\blacksquare\)</p>
+</dd></dl>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{3}\): un subespacio de matrices</span></h5>
+<p>¿Es \(F=\left\{\begin{pmatrix}0&amp;a\\-a&amp;b\end{pmatrix}:\ a,b\in\mathbb R\right\}\) un subespacio de \(\mathbb R_{2\times2}\)?</p>
+<dl><dt>Solución</dt><dd>
+<p>Tomamos dos matrices cualesquiera de \(F\) y dos escalares cualesquiera \(\alpha,\beta\):</p>
+<p>\[ \alpha\begin{pmatrix}0&amp;a\\-a&amp;b\end{pmatrix}+\beta\begin{pmatrix}0&amp;c\\-c&amp;d\end{pmatrix}=\begin{pmatrix}0&amp;\alpha a+\beta c\\-(\alpha a+\beta c)&amp;\alpha b+\beta d\end{pmatrix}. \]</p>
+<p>El resultado tiene la misma forma (un 0 arriba a la izquierda y dos entradas opuestas fuera de la diagonal), así que está en \(F\). Por el criterio, \(F\) es un subespacio de \(\mathbb R_{2\times2}\). Como hemos tomado elementos <em>cualesquiera</em>, esta es una demostración por <strong>generalización</strong>; para probar que algo <em>no</em> es subespacio, en cambio, basta un contraejemplo.</p>
+</dd></dl>
+</div>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{4}\): rectas y planos</span></h5>
+<p>¿Cuáles de estos subconjuntos de \(\mathbb R^3\) son subespacios?</p>
+<p>\[ F=\{(x,y,z):\ x-2y+z=0\},\qquad G=\{(x,y,z):\ x-2y+z=1\}. \]</p>
+<dl><dt>Solución</dt><dd>
+<p>Si \(\mathbf u,\mathbf v\in F\), es decir, \(u_1-2u_2+u_3=0\) y \(v_1-2v_2+v_3=0\), entonces para \(\alpha\mathbf u+\beta\mathbf v\):</p>
+<p>\[ (\alpha u_1+\beta v_1)-2(\alpha u_2+\beta v_2)+(\alpha u_3+\beta v_3)=\alpha\cdot0+\beta\cdot0=0. \]</p>
+<p>Así que \(F\) es un subespacio: es un <strong>plano que pasa por el origen</strong>. En cambio, \(G\) no lo es, porque \((0,0,0)\notin G\) (\(0\ne1\)): es un plano paralelo a \(F\) que no pasa por el origen.</p>
+</dd></dl>
+</div>
+
+<p>El ejemplo anterior es un caso particular de un resultado que conecta este tema con el anterior.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{3}\): soluciones de un sistema homogéneo</span></h5>
+<p>Sea \(A\in\mathbb R_{m\times n}\). El conjunto de soluciones del sistema homogéneo \(A\mathbf x=\mathbf 0\),</p>
+<p>\[ \operatorname{Nul}(A)=\{\mathbf x\in\mathbb R^n:\ A\mathbf x=\mathbf 0\}, \]</p>
+<p>es un subespacio de \(\mathbb R^n\), llamado <strong>núcleo</strong> o espacio nulo de \(A\). En cambio, si \(\mathbf b\ne\mathbf 0\), las soluciones de \(A\mathbf x=\mathbf b\) no forman un subespacio.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>\(\operatorname{Nul}(A)\) no es vacío, porque \(A\mathbf 0=\mathbf 0\). Si \(A\mathbf u=\mathbf 0\) y \(A\mathbf v=\mathbf 0\), por las propiedades del producto de matrices,</p>
+<p>\[ A(\alpha\mathbf u+\beta\mathbf v)=\alpha A\mathbf u+\beta A\mathbf v=\alpha\mathbf 0+\beta\mathbf 0=\mathbf 0, \]</p>
+<p>y el criterio de subespacio se cumple. Si \(\mathbf b\ne\mathbf 0\), el vector \(\mathbf 0\) no es solución (\(A\mathbf 0=\mathbf 0\ne\mathbf b\)), así que el conjunto de soluciones no contiene a \(\mathbf 0\) y no puede ser subespacio. \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Por eso los subespacios de \(\mathbb R^n\) se describen a menudo con <strong>ecuaciones implícitas homogéneas</strong>, como \(x-2y+z=0\). Geométricamente, en \(\mathbb R^2\) los únicos subespacios son \(\{\mathbf 0\}\), las rectas que pasan por el origen y el propio \(\mathbb R^2\); en \(\mathbb R^3\), \(\{\mathbf 0\}\), las rectas y los planos que pasan por el origen, y \(\mathbb R^3\). (Lo justificaremos con la noción de dimensión en la sección 4.3.)</p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{5}\) (Laboratorio): restricciones que forman un subespacio y restricciones que no</span></h5>
+<p><em>Contexto.</em> En el laboratorio se preparan mezclas de dos solutos, \(A\) y \(B\). Representamos cada mezcla por el vector \(\mathbf m=(m_A,m_B)\) de sus masas (en g), y consideramos las mezclas como elementos de \(\mathbb R^2\): sumar dos mezclas es juntarlas y multiplicar por un número es preparar más o menos cantidad.</p>
+<p>Decide si estos conjuntos de mezclas son subespacios de \(\mathbb R^2\) e interpreta el resultado:</p>
+<ol>
+<li>\(S_1\): las mezclas con la misma masa de \(A\) que de \(B\), \(m_A=m_B\) (por ejemplo, las que se preparan solo con \(d_3\)).</li>
+<li>\(S_2\): las mezclas con 10 g de soluto en total, \(m_A+m_B=10\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(S_1=\{(m_A,m_B):\ m_A-m_B=0\}\) es el conjunto de soluciones de una ecuación lineal homogénea, así que es un subespacio (una recta por el origen). Tiene sentido químico: si juntamos dos mezclas «a partes iguales», o preparamos el triple de una de ellas, seguimos teniendo partes iguales.</li>
+<li>\(S_2\) no es subespacio: \((0,0)\notin S_2\). También falla la suma: juntando dos mezclas de \(S_2\) obtenemos 20 g de soluto, no 10. Una restricción con término independiente no nulo (una cantidad total fija) no es compatible con «sumar y reescalar».</li>
+</ol>
+<p>Moraleja: las restricciones <strong>homogéneas</strong> (proporciones, balances sin término independiente) dan subespacios; las que fijan una cantidad, no.</p>
+</dd></dl>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en el libro de Kuttler en LibreTexts: <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/09%3A_Espacios_vectoriales/9.01%3A_Consideraciones_algebraicas" target="_blank" rel="noopener">espacios vectoriales</a>, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/09%3A_Espacios_vectoriales/9.04%3A_Subespacios_y_Bases" target="_blank" rel="noopener">subespacios</a> y <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/09%3A_Espacios_vectoriales/9.05%3A_Sumas_e_intersecciones" target="_blank" rel="noopener">sumas e intersecciones de subespacios</a>.</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) __F1__</span></h5>
+<p>Decide si son espacios vectoriales sobre \(\mathbb R\), con las operaciones habituales:</p>
+<ol>
+<li>\(\mathbb C\), los números complejos (multiplicados por escalares reales).</li>
+<li>\(\mathbb R^n_+=\{\mathbf x\in\mathbb R^n:\ x_i&gt;0\ \text{para todo } i\}\), los vectores con todas sus entradas positivas.</li>
+</ol>
+<dl><dt>Pista</dt><dd><p>Para el segundo, piensa en el vector \(\mathbf 0\) o en multiplicar por \(-1\).</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Sí. La suma de dos complejos es un complejo y el producto de un real por un complejo, \(\alpha(a+bi)=\alpha a+\alpha b\,i\), también. Las ocho propiedades se heredan de las de los números complejos. (De hecho, \(\mathbb C\) se comporta como \(\mathbb R^2\), identificando \(a+bi\) con \((a,b)\).)</li>
+<li>No. Por ejemplo, \(\mathbf 0\notin\mathbb R^n_+\), o bien \((-1)\cdot(1,\dots,1)=(-1,\dots,-1)\notin\mathbb R^n_+\): el producto por escalares no es cerrado.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) __F1__</span></h5>
+<p>Conteste a las siguientes cuestiones, con un dibujo en cada caso:</p>
+<ol>
+<li>¿Qué dos tipos de subespacios hay en \(\mathbb R\)?</li>
+<li>¿Qué tres tipos de subespacios hay en \(\mathbb R^2\)?</li>
+<li>¿Qué cuatro tipos de subespacios hay en \(\mathbb R^3\)?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(\{0\}\) y el propio \(\mathbb R\).</li>
+<li>\(\{\mathbf 0\}\), las rectas que pasan por el origen y \(\mathbb R^2\).</li>
+<li>\(\{\mathbf 0\}\), las rectas por el origen, los planos por el origen y \(\mathbb R^3\).</li>
+</ol>
+<p>Una recta o un plano que no pasa por el origen nunca es subespacio, porque no contiene a \(\mathbf 0\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) __F2__</span></h5>
+<p>Decide si los siguientes conjuntos son subespacios vectoriales:</p>
+<ol>
+<li>\(F=\{(x,y,z)\in\mathbb R^3:\ 3x+4y+z-2=0\}\), en \(\mathbb R^3\). ¿Qué forma geométrica tiene \(F\)?</li>
+<li>\(G=\left\{\begin{pmatrix}a&amp;a+1\\0&amp;0\end{pmatrix}:\ a\in\mathbb R\right\}\), en \(\mathbb R_{2\times2}\).</li>
+<li>\(H=\{a x^2+(b-a):\ a,b\in\mathbb R\}\), en \(\mathcal P_2\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>No: \((0,0,0)\) no cumple la ecuación (\(-2\ne0\)). \(F\) es un plano que no pasa por el origen.</li>
+<li>No: la matriz nula no está en \(G\), porque haría falta \(a=0\) y \(a+1=0\) a la vez.</li>
+<li>Sí. Dados \(p=ax^2+(b-a)\) y \(q=cx^2+(d-c)\) en \(H\),
+<p>\[ \alpha p+\beta q=(\alpha a+\beta c)\,x^2+\big((\alpha b+\beta d)-(\alpha a+\beta c)\big), \nonumber \]</p>
+que es de la forma \(a'x^2+(b'-a')\) con \(a'=\alpha a+\beta c\) y \(b'=\alpha b+\beta d\). De hecho, como \(a\) y \(b-a\) pueden tomar cualquier valor, \(H\) es el conjunto de todos los polinomios de la forma \(px^2+q\): los de \(\mathcal P_2\) sin término en \(x\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) __F2__</span></h5>
+<p>Demuestre que ni el conjunto de matrices invertibles ni el de matrices no invertibles (singulares) son subespacios de \(\mathbb R_{n\times n}\).</p>
+<dl><dt>Solución</dt><dd>
+<p>La matriz nula no es invertible, así que el conjunto de matrices invertibles no contiene a \(\mathbf 0\) y no es subespacio. Las matrices singulares sí contienen a la nula, pero su suma no es cerrada. Para \(n=2\):</p>
+<p>\[ \begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}+\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}=I_2, \nonumber \]</p>
+<p>y las dos primeras son singulares (determinante 0) mientras que \(I_2\) es invertible. En general vale lo mismo con \(\mathrm{diag}(1,0,\dots,0)\) y \(\mathrm{diag}(0,1,\dots,1)\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) __F2__</span></h5>
+<p>Un mezclador recibe dos corrientes de entrada y produce una de salida, con dos componentes \(A\) y \(B\). Describimos el estado del mezclador con el vector de los seis caudales másicos \(\mathbf x=(u_A,u_B,v_A,v_B,s_A,s_B)\in\mathbb R^6\), donde \(\mathbf u\) y \(\mathbf v\) son las entradas y \(\mathbf s\) la salida. En estado estacionario y sin reacción se cumplen los balances \(s_A=u_A+v_A\) y \(s_B=u_B+v_B\).</p>
+<ol>
+<li>Demuestre que el conjunto \(B\) de los vectores \(\mathbf x\) que cumplen los balances es un subespacio de \(\mathbb R^6\).</li>
+<li>Si además se exige que la salida tenga un caudal total de 100 kg/h, ¿sigue siendo un subespacio? Interprete el resultado.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Los balances se escriben como el sistema homogéneo
+<p>\[ \begin{aligned} -u_A-v_A+s_A&amp;=0,\\ -u_B-v_B+s_B&amp;=0, \end{aligned} \nonumber \]</p>
+así que \(B\) es el núcleo de una matriz \(2\times6\) y, por el Teorema 4.1.3, es un subespacio de \(\mathbb R^6\). Interpretación: si dos estados cumplen los balances, su suma y cualquier múltiplo también los cumplen (las leyes de conservación son lineales y homogéneas).</li>
+<li>No: la condición \(s_A+s_B=100\) no es homogénea y el vector \(\mathbf 0\) no la cumple. El conjunto de estados posibles es entonces una «copia desplazada» del subespacio, que no pasa por el origen.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) __F3__</span></h5>
+<p>Sean \(F\) y \(G\) dos subespacios de un espacio vectorial \(E\). Demuestre que:</p>
+<ol>
+<li>La intersección \(F\cap G\) es un subespacio de \(E\).</li>
+<li>La suma \(F+G=\{\mathbf x+\mathbf y:\ \mathbf x\in F,\ \mathbf y\in G\}\) es un subespacio de \(E\).</li>
+<li>La unión \(F\cup G\), en general, no lo es. (Busque un contraejemplo en \(\mathbb R^2\).)</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(\mathbf 0\in F\) y \(\mathbf 0\in G\), así que \(F\cap G\) no es vacío. Si \(\mathbf u,\mathbf v\in F\cap G\), entonces \(\alpha\mathbf u+\beta\mathbf v\in F\) (porque \(F\) es subespacio) y \(\alpha\mathbf u+\beta\mathbf v\in G\) (porque \(G\) lo es), luego está en \(F\cap G\).</li>
+<li>\(\mathbf 0=\mathbf 0+\mathbf 0\in F+G\). Si \(\mathbf w_1=\mathbf x_1+\mathbf y_1\) y \(\mathbf w_2=\mathbf x_2+\mathbf y_2\) con \(\mathbf x_i\in F\) e \(\mathbf y_i\in G\), entonces
+<p>\[ \alpha\mathbf w_1+\beta\mathbf w_2=\underbrace{(\alpha\mathbf x_1+\beta\mathbf x_2)}_{\in F}+\underbrace{(\alpha\mathbf y_1+\beta\mathbf y_2)}_{\in G}\in F+G. \nonumber \]</p></li>
+<li>En \(\mathbb R^2\), sean \(F\) el eje \(x\) y \(G\) el eje \(y\). Entonces \((1,0)\in F\) y \((0,1)\in G\), pero \((1,0)+(0,1)=(1,1)\) no está en ninguno de los dos ejes. La suma \(F+G\) es el menor subespacio que contiene a la unión (aquí, todo \(\mathbb R^2\)).</li>
+</ol>
+</dd></dl>
+</div>
