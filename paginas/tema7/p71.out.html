@@ -79,7 +79,7 @@
 <p>\[ \langle\mathbf x,\mathbf y\rangle=\sum_{i=1}^n\sum_{j=1}^n\alpha_i\beta_j\langle\mathbf v_i,\mathbf v_j\rangle=\boldsymbol\alpha^T\,G\,\boldsymbol\beta, \nonumber \]</p>
 <p>donde \(\boldsymbol\alpha\), \(\boldsymbol\beta\) son las coordenadas y \(G\) es la <strong>matriz de Gram</strong> de la base, con entradas \(g_{ij}=\langle\mathbf v_i,\mathbf v_j\rangle\):</p>
 <p>\[ G=\begin{pmatrix}\langle\mathbf v_1,\mathbf v_1\rangle&amp;\cdots&amp;\langle\mathbf v_1,\mathbf v_n\rangle\\ \vdots&amp;\ddots&amp;\vdots\\ \langle\mathbf v_n,\mathbf v_1\rangle&amp;\cdots&amp;\langle\mathbf v_n,\mathbf v_n\rangle\end{pmatrix}. \nonumber \]</p>
-<p>Así, <strong>un producto escalar queda determinado por los productos de los vectores de una base</strong>, igual que una aplicación lineal quedaba determinada por las imágenes de una base. Para el producto estándar y la base canónica, \(G=I\). Por la simetría, \(G\) es simétrica (\(g_{ij}=g_{ji}\)). Y, recíprocamente:</p>
+<p>Así, <strong>un producto escalar queda determinado por los productos de los vectores de una base</strong>, igual que una aplicación lineal quedaba determinada por las imágenes de una base. Para el producto estándar y la base canónica, \(G=I\). Por la simetría, \(G\) es simétrica (\(g_{ij}=g_{ji}\)). (En un espacio complejo, \(\langle\mathbf x,\mathbf y\rangle=\boldsymbol\alpha^TG\,\overline{\boldsymbol\beta}\), y \(G\) es <em>hermítica</em>: \(g_{ji}=\overline{g_{ij}}\), con la diagonal real.) Y, recíprocamente:</p>
 
 <div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): productos escalares en \(\mathbb R^n\)</span></h5>
 <p>Sea \(A\in\mathbb R_{n\times n}\). La operación \(\langle\mathbf x,\mathbf y\rangle_A=\mathbf x^TA\,\mathbf y\) es un producto escalar en \(\mathbb R^n\) si y solo si \(A\) es simétrica y <strong>definida positiva</strong>, es decir, \(\mathbf x^TA\mathbf x&gt;0\) para todo \(\mathbf x\neq\mathbf 0\). Para una matriz simétrica, esto equivale a que todos sus autovalores sean positivos.</p>
@@ -157,6 +157,10 @@ Es un polinomio de segundo grado en \(t\) que nunca es negativo, así que no pue
 <li>\(\cos\alpha=0\) (\(\alpha=\pi/2\)): perpendiculares u <strong>ortogonales</strong>;</li>
 <li>\(\cos\alpha=-1\) (\(\alpha=\pi\)): misma dirección y sentido opuesto.</li>
 </ul>
+
+<p>En la animación, \(\mathbf v\) gira alrededor del origen con longitud fija. Su «sombra» sobre la recta de \(\mathbf u\) (la proyección ortogonal, que estudiaremos en la sección 7.2) es verde cuando el ángulo es agudo y el producto escalar es positivo; desaparece a \(90^\circ\), cuando el producto es nulo, y es roja cuando el ángulo es obtuso y el producto es negativo.</p>
+
+<p style="text-align:center;"><img alt="Animación: un vector fijo u y un vector v de longitud fija que gira alrededor del origen. Se dibuja la sombra de v sobre la recta de u, en verde cuando el ángulo es agudo y en rojo cuando es obtuso, y un recuadro muestra en cada instante el ángulo, su coseno y el producto escalar. A 0 grados el producto es máximo; a 90 grados es nulo y no hay sombra; a 180 grados es mínimo y negativo." src="__IMG_angulo.gif__" style="max-width:100%;" /></p>
 
 <div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{5}\) (Laboratorio): ¿qué disoluciones tienen proporciones más parecidas?</span></h5>
 <p><em>Contexto.</em> Tenemos dos parejas de disoluciones de los solutos \(A\) y \(B\) (en gramos): \(\mathbf u=(3,4)\), \(\mathbf v=(6,8)\) y \(\mathbf x=(10,5)\), \(\mathbf y=(8,9)\). ¿Qué pareja tiene proporciones de solutos más parecidas?</p>
@@ -251,5 +255,46 @@ Son casi «paralelos»: en \([0,1]\), las dos funciones son casi proporcionales.
 <p>Con la simetría sin conjugar, el producto sería lineal en los dos argumentos, y entonces, para \(\mathbf x\neq\mathbf 0\),</p>
 <p>\[ \langle i\mathbf x,i\mathbf x\rangle=i\cdot i\,\langle\mathbf x,\mathbf x\rangle=-\langle\mathbf x,\mathbf x\rangle. \nonumber \]</p>
 <p>Si \(\langle\mathbf x,\mathbf x\rangle&gt;0\), el vector \(i\mathbf x\) tendría \(\langle i\mathbf x,i\mathbf x\rangle&lt;0\), en contra de la condición 4. Por eso en \(\mathbb C\) se exige \(\langle\mathbf x,\mathbf y\rangle=\overline{\langle\mathbf y,\mathbf x\rangle}\): entonces \(\langle i\mathbf x,i\mathbf x\rangle=i\,\overline{i}\,\langle\mathbf x,\mathbf x\rangle=\langle\mathbf x,\mathbf x\rangle\), y la norma tiene sentido.</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{8}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Calcula los siguientes productos escalares estándar:</p>
+<ol>
+<li>\(\langle(1,2,3),\ (1,0,-1)\rangle\) en \(\mathbb R^3\).</li>
+<li>\(\langle(1,1,4,0),\ (0,4,-1,2)\rangle\) en \(\mathbb R^4\).</li>
+<li>\(\langle(1,\ 5-8i),\ (-i,\ 1)\rangle\) en \(\mathbb C^2\), y también \(\langle(-i,\ 1),\ (1,\ 5-8i)\rangle\).</li>
+<li>\(\left\langle\begin{pmatrix}1&amp;2\\i&amp;i\end{pmatrix},\ \begin{pmatrix}0&amp;2i\\2&amp;1\end{pmatrix}^T\right\rangle\) en \(\mathbb C_{2\times2}\), con el producto \(\langle A,B\rangle=\sum_{i,j}a_{ij}\overline{b_{ij}}\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(1+0-3=-2\).</li>
+<li>\(0+4-4+0=0\): los vectores son ortogonales.</li>
+<li>\(1\cdot\overline{(-i)}+(5-8i)\cdot\overline1=i+5-8i=5-7i\). Cambiando el orden se obtiene el conjugado: \(\langle(-i,1),(1,5-8i)\rangle=-i\cdot1+1\cdot(5+8i)=5+7i\).</li>
+<li>La traspuesta es \(\begin{pmatrix}0&amp;2\\2i&amp;1\end{pmatrix}\). Entonces \(\langle A,B\rangle=1\cdot0+2\cdot\overline2+i\cdot\overline{2i}+i\cdot\overline1=4+i(-2i)+i=6+i\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{9}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<ol>
+<li>¿Qué forma tiene la matriz de Gram de un producto escalar respecto de una base ortogonal? ¿Y respecto de una base ortonormal?</li>
+<li>Si \(\mathcal A\) y \(\mathcal B\) son dos bases distintas, las matrices de Gram \(G_{\mathcal A}\) y \(G_{\mathcal B}\) de un mismo producto escalar son, en general, distintas. ¿Da el mismo resultado \(\langle\mathbf x,\mathbf y\rangle\) calculado con cada una? ¿Qué hay que tener en cuenta? ¿Cómo se relacionan \(G_{\mathcal A}\) y \(G_{\mathcal B}\)?</li>
+<li>Compruébalo en \(\mathbb R^2\) con el producto estándar, la base canónica y la base \(\mathcal B=\{(1,1),(1,-1)\}\), calculando \(\|(3,1)\|^2\) de las dos formas.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Si la base es ortogonal, \(g_{ij}=\langle\mathbf v_i,\mathbf v_j\rangle=0\) para \(i\neq j\): \(G\) es diagonal, con los cuadrados de las normas \(\|\mathbf v_i\|^2\) en la diagonal. Si es ortonormal, \(G=I\), y el producto escalar se calcula como el estándar, con las coordenadas.</li>
+<li>El producto escalar es el mismo, pero cada matriz de Gram debe usarse con las coordenadas en <em>su</em> base: \(\langle\mathbf x,\mathbf y\rangle=[\mathbf x]_{\mathcal A}^TG_{\mathcal A}[\mathbf y]_{\mathcal A}=[\mathbf x]_{\mathcal B}^TG_{\mathcal B}[\mathbf y]_{\mathcal B}\). Si \(M=(\mathrm{Id})_{\mathcal B\mathcal A}\), entonces \([\mathbf x]_{\mathcal A}=M[\mathbf x]_{\mathcal B}\), y sustituyendo, \(\langle\mathbf x,\mathbf y\rangle=[\mathbf x]_{\mathcal B}^T\,M^TG_{\mathcal A}M\,[\mathbf y]_{\mathcal B}\). Por tanto, \(G_{\mathcal B}=M^TG_{\mathcal A}M\).</li>
+<li>En la base canónica, \(G=I\) y \(\|(3,1)\|^2=9+1=10\). La base \(\mathcal B\) es ortogonal, con \(G_{\mathcal B}=\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}\), y \((3,1)=2(1,1)+1(1,-1)\), así que \([\mathbf x]_{\mathcal B}=(2,1)\) y \([\mathbf x]_{\mathcal B}^TG_{\mathcal B}[\mathbf x]_{\mathcal B}=2\cdot4+2\cdot1=10\). Coincide. (Usar \(G_{\mathcal B}\) con las coordenadas canónicas daría \(20\), un resultado erróneo.)</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{10}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>En \(\mathbb C_{n\times n}\) se define el producto escalar estándar entre matrices \(\langle A,B\rangle=\sum_{i,j}a_{ij}\,\overline{b_{ij}}\). Demuestra que \(\langle A,B\rangle=\operatorname{tr}(B^*A)\), donde \(B^*=\overline{B}^T\) es la traspuesta conjugada.</p>
+<dl><dt>Pista</dt><dd><p>Calcula la entrada \((j,j)\) de \(B^*A\) y suma en \(j\).</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>La entrada \((j,k)\) de \(B^*\) es \(\overline{b_{kj}}\). Por tanto, la entrada \((j,j)\) de \(B^*A\) es \(\sum_{i}(B^*)_{ji}\,a_{ij}=\sum_i\overline{b_{ij}}\,a_{ij}\), que es el producto de la columna \(j\) de \(A\) por la columna \(j\) de \(B\) conjugada. Sumando las entradas de la diagonal, \(\operatorname{tr}(B^*A)=\sum_j\sum_ia_{ij}\overline{b_{ij}}=\langle A,B\rangle\). En el caso real, \(\langle A,B\rangle=\operatorname{tr}(B^TA)\).</p>
 </dd></dl>
 </div>

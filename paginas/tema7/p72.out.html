@@ -73,6 +73,10 @@ Los números \(\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\ma
 
 <p>Así, en una base ortogonal <strong>las coordenadas se calculan con productos escalares, sin resolver ningún sistema</strong>: cada coordenada solo depende de su vector de la base. Esta es la gran ventaja práctica de las bases ortogonales.</p>
 
+<p>La animación compara las dos situaciones con el vector \(\mathbf u=(1,3)\). Con la base ortogonal \(\{(2,1),(-1,2)\}\), las dos «sombras» de \(\mathbf u\) (sus proyecciones sobre cada vector de la base) suman exactamente \(\mathbf u\): los coeficientes de Fourier, \(1\) y \(1\), son sus coordenadas. Con la base no ortogonal \(\{(2,0),(1,1.5)\}\), las sombras se solapan y su suma se pasa de largo: en una base no ortogonal, las proyecciones <em>no</em> dan las coordenadas.</p>
+
+<p style="text-align:center;"><img alt="Animación en dos partes con el vector u=(1,3). Primero, con una base ortogonal w1=(2,1), w2=(-1,2), se dibujan las proyecciones de u sobre cada vector y se suman: el resultado es exactamente u. Después, con una base no ortogonal w1=(2,0), w2=(1,1.5), se repite el proceso, pero la suma de las proyecciones cae lejos de u." src="__IMG_fourier.gif__" style="max-width:100%;" /></p>
+
 <div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{1}\) (Laboratorio): coordenadas en una base ortogonal de disoluciones</span></h5>
 <p><em>Contexto.</em> Disponemos de dos disoluciones madre: \(\mathbf v_1=(2,0)\), con 2 g/L de soluto \(A\) y nada de \(B\), y \(\mathbf v_2=(0,3)\), con 3 g/L de \(B\) y nada de \(A\). ¿Forman una base de \(\mathbb R^2\)? ¿Cuántos litros de cada una hacen falta para preparar una mezcla con \(\mathbf u=(8,9)\) gramos de \(A\) y \(B\)?</p>
 <dl><dt>Solución</dt><dd>
@@ -103,9 +107,9 @@ Los números \(\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\ma
 <p>Esto completa la inducción. Con \(k=n\), los \(\mathbf x_i\) son \(n\) vectores ortogonales no nulos que generan el espacio: una base ortogonal. \(\blacksquare\)</p>
 </dd></dl>
 
-<p>Cada paso quita al nuevo vector su «sombra» sobre el subespacio que ya tenemos, y se queda con lo que apunta en una dirección nueva y perpendicular. La animación lo muestra en \(\mathbb R^3\) con la base del ejemplo siguiente.</p>
+<p>Cada paso quita al nuevo vector su «sombra» sobre el subespacio que ya tenemos, y se queda con lo que apunta en una dirección nueva y perpendicular. La animación lo muestra en \(\mathbb R^3\) con una base cuyos vectores forman ángulos pequeños, de entre \(25^\circ\) y \(42^\circ\): muy lejos de ser perpendiculares.</p>
 
-<p style="text-align:center;"><img alt="Animación en tres dimensiones del método de Gram-Schmidt. Aparecen tres vectores v1, v2 y v3 que no son perpendiculares. Paso 1: u1 es v1. Paso 2: se dibuja la proyección de v2 sobre u1 y se resta, y queda u2, perpendicular a u1. Paso 3: se dibuja el plano generado por u1 y u2, la proyección de v3 sobre ese plano, y al restarla queda u3, perpendicular al plano. Al final se muestran los tres vectores u1, u2 y u3 perpendiculares entre sí, con los ángulos rectos marcados." src="__IMG_gram-schmidt.gif__" style="max-width:100%;" /></p>
+<p style="text-align:center;"><img alt="Animación en tres dimensiones del método de Gram-Schmidt. Aparecen tres vectores v1, v2 y v3 que forman ángulos pequeños entre sí, de 25, 42 y 36 grados. Paso 1: u1 es v1. Paso 2: se dibuja la proyección de v2 sobre u1 y se resta, y queda u2, perpendicular a u1. Paso 3: se dibuja el plano generado por u1 y u2, la proyección de v3 sobre ese plano, y al restarla queda u3, perpendicular al plano. Al final se muestran los tres vectores u1, u2 y u3 perpendiculares entre sí, con los ángulos rectos marcados." src="__IMG_gram-schmidt.gif__" style="max-width:100%;" /></p>
 
 <div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{2}\) (Laboratorio): disoluciones madre «independientes» de tres componentes</span></h5>
 <p><em>Contexto.</em> Trabajamos con disoluciones de tres componentes \(A\), \(B\) y \(C\), y disponemos de tres disoluciones madre, cada una con dos de los componentes:</p>
@@ -225,5 +229,13 @@ Así, \((\lambda-\mu)\langle\mathbf u,\mathbf v\rangle=0\) y, como \(\lambda\neq
 <li>Por el Ejercicio 7.2.6, \(\langle A\mathbf x,A\mathbf y\rangle=\langle\mathbf x,\mathbf y\rangle\). Con \(\mathbf x=\mathbf y\), \(\|A\mathbf x\|=\|\mathbf x\|\); y como el coseno del ángulo se calcula con productos escalares y normas, también se conserva.</li>
 <li>La primera columna \((a,c)\) es unitaria, así que \(a=\cos\phi\), \(c=\sin\phi\) para algún \(\phi\). La segunda es unitaria y perpendicular a la primera, así que es \(\pm(-\sin\phi,\cos\phi)\) (las dos únicas posibilidades en el plano). Con el signo \(+\), \(\det A=1\); con el \(-\), \(\det A=-1\). Así, si \(\det A=1\), \(A\) es el giro de ángulo \(\phi\). (Las de determinante \(-1\) son simetrías respecto de una recta.)</li>
 </ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{8}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Una matriz \(A\in\mathbb C_{n\times n}\) es <strong>unitaria</strong> si su inversa es su traspuesta conjugada: \(A^{-1}=A^*=\overline{A}^T\). (Es la versión compleja de las matrices ortogonales.) Demuestra que los autovalores de una matriz unitaria son números complejos de módulo 1.</p>
+<dl><dt>Pista</dt><dd><p>Con el producto estándar de \(\mathbb C^n\), \(\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x\). Calcula \(\|A\mathbf x\|^2\) para un autovector \(\mathbf x\).</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>Para todo \(\mathbf x\), \(\|A\mathbf x\|^2=(A\mathbf x)^*(A\mathbf x)=\mathbf x^*A^*A\mathbf x=\mathbf x^*\mathbf x=\|\mathbf x\|^2\): \(A\) conserva las normas. Si \(A\mathbf x=\lambda\mathbf x\) con \(\mathbf x\neq\mathbf 0\), entonces \(\|\mathbf x\|^2=\|\lambda\mathbf x\|^2=|\lambda|^2\|\mathbf x\|^2\), y como \(\|\mathbf x\|\neq0\), \(|\lambda|=1\). Por ejemplo, el giro de \(90^\circ\) (que es ortogonal, y por tanto unitario) tiene autovalores \(\pm i\), de módulo 1.</p>
 </dd></dl>
 </div>
