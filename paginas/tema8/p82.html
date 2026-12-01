@@ -1,0 +1,142 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Ajustar una recta \(y=C+Dt\) a unos datos por mínimos cuadrados.</li>
+<li>Conocer las fórmulas de la pendiente y la ordenada en el origen, y sus propiedades.</li>
+<li>Ajustar modelos que son lineales en sus parámetros, como parábolas o leyes de potencias.</li>
+<li>Linealizar modelos exponenciales tomando logaritmos, y conocer sus limitaciones.</li>
+<li>Construir una recta de calibrado y obtener los parámetros de Arrhenius a partir de datos experimentales.</li>
+</ul>
+</div>
+
+<h2>Motivación: casi todos los modelos tienen más de un parámetro</h2>
+
+<p>En la sección anterior ajustamos el modelo \(v=kC\), con un solo parámetro. Pero lo habitual es que una ley tenga varios: una recta con ordenada en el origen, \(y=C+Dt\); una parábola, \(y=C+Dt+Et^2\), o leyes como la de Arrhenius, \(k=A\,e^{-E_a/(RT)}\), que a primera vista ni siquiera es lineal. En esta sección aplicamos las ecuaciones normales a estos casos. La idea clave es que lo que importa no es que el modelo sea una recta en la variable, sino que sea <strong>lineal en los parámetros</strong>: entonces cada medida da una ecuación lineal y estamos de nuevo ante un sistema \(A\mathbf x=\mathbf b\).</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: por qué se llama «regresión»</span></h5>
+<p>Al ajuste de rectas por mínimos cuadrados se le llama a menudo <em>regresión lineal</em>, un nombre que no tiene nada que ver con el método. Se lo debemos a Francis Galton, primo de Darwin, que en 1886 estudió la estatura de padres e hijos. Al ajustar una recta a sus datos observó que los hijos de padres muy altos solían ser altos, pero menos que sus padres, y que los de padres muy bajos eran bajos, pero menos: las estaturas «regresaban» hacia la media. Galton llamó a este fenómeno «regresión hacia la mediocridad», y la palabra acabó designando el propio ajuste. Su discípulo Karl Pearson desarrolló después la teoría estadística de la correlación.</p>
+</div>
+
+<h2>Ajuste de una recta</h2>
+
+<p>Queremos ajustar \(y=C+Dt\) a \(m\) datos \((t_1,y_1),\dots,(t_m,y_m)\). Cada dato da una ecuación \(C+Dt_i=y_i\), así que el sistema es</p>
+<p>\[ \underbrace{\begin{pmatrix}1&amp;t_1\\1&amp;t_2\\\vdots&amp;\vdots\\1&amp;t_m\end{pmatrix}}_{A}\begin{pmatrix}C\\D\end{pmatrix}=\underbrace{\begin{pmatrix}y_1\\y_2\\\vdots\\y_m\end{pmatrix}}_{\mathbf b}. \]</p>
+<p>Las columnas de \(A\) son el vector \(\mathbf 1=(1,\dots,1)\) y el vector de los \(t_i\), que son LI en cuanto haya dos valores de \(t\) distintos. Calculando los productos:</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): recta de mínimos cuadrados</span></h5>
+<p>Si no todos los \(t_i\) son iguales, la recta de mínimos cuadrados \(y=C^*+D^*t\) es la solución única de</p>
+<p>\[ \begin{pmatrix}m&amp;\sum t_i\\\sum t_i&amp;\sum t_i^2\end{pmatrix}\begin{pmatrix}C\\D\end{pmatrix}=\begin{pmatrix}\sum y_i\\\sum t_iy_i\end{pmatrix}. \]</p>
+<p>Llamando \(\bar t\) e \(\bar y\) a las medias de los \(t_i\) y de los \(y_i\), la solución es</p>
+<p>\[ D^*=\frac{\sum_i(t_i-\bar t)(y_i-\bar y)}{\sum_i(t_i-\bar t)^2},\qquad C^*=\bar y-D^*\,\bar t. \]</p>
+<p>En particular, la recta pasa por el punto medio \((\bar t,\bar y)\), y la suma de los residuos es cero.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Las entradas de \(A^TA\) son los productos escalares de las columnas: \(\mathbf 1\cdot\mathbf 1=m\), \(\mathbf 1\cdot\mathbf t=\sum t_i\) y \(\mathbf t\cdot\mathbf t=\sum t_i^2\); y las de \(A^T\mathbf b\), \(\mathbf 1\cdot\mathbf b=\sum y_i\) y \(\mathbf t\cdot\mathbf b=\sum t_iy_i\). Esto da el sistema.</p>
+<p>Dividiendo la primera ecuación entre \(m\), \(C+D\bar t=\bar y\): la recta pasa por \((\bar t,\bar y)\). Equivalentemente, la primera ecuación normal dice que \(\mathbf 1^T\mathbf r=\sum r_i=0\). Sustituyendo \(C=\bar y-D\bar t\) en la segunda, \(\sum t_i(y_i-\bar y)=D\sum t_i(t_i-\bar t)\). Como \(\sum\bar t(y_i-\bar y)=0\) y \(\sum\bar t(t_i-\bar t)=0\), podemos restar \(\bar t\) dentro de cada suma y se obtiene la fórmula de \(D^*\). El denominador no es cero porque no todos los \(t_i\) son iguales. \(\blacksquare\)</p>
+</dd></dl>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{1}\): una recta para tres puntos</span></h5>
+<p>Ajusta la recta \(y=C+Dt\) a los datos \((-1,7)\), \((1,7)\) y \((2,21)\), y calcula los residuos.</p>
+<dl><dt>Solución</dt><dd>
+<p>\[ A=\begin{pmatrix}1&amp;-1\\1&amp;1\\1&amp;2\end{pmatrix},\quad A^TA=\begin{pmatrix}3&amp;2\\2&amp;6\end{pmatrix},\quad A^T\mathbf b=\begin{pmatrix}35\\42\end{pmatrix}. \]</p>
+<p>Resolviendo \(3C+2D=35\), \(2C+6D=42\): \(D^*=4\) y \(C^*=9\). La recta es \(y=9+4t\). Sus predicciones son \((5,13,17)\), y los residuos, \(\mathbf r=(2,-6,4)\), con \(\|\mathbf r\|^2=56\). Comprobación: \(A^T\mathbf r=(2-6+4,\ -2-6+8)=(0,0)\). Es el ejemplo de la animación de la sección 8.1: \((5,13,17)\) es la proyección de \(\mathbf b=(7,7,21)\) sobre el plano \(\operatorname{Col}(A)\).</p>
+</dd></dl>
+</div>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{2}\) (Laboratorio): una recta de calibrado</span></h5>
+<p><em>Contexto.</em> Para medir la concentración de un colorante con un espectrofotómetro se usa la ley de Beer-Lambert: la absorbancia es proporcional a la concentración, \(\mathcal A=\varepsilon\ell c\). Como el aparato y la cubeta dan una pequeña señal incluso sin colorante, se ajusta una recta con ordenada en el origen, \(\mathcal A=C+Dc\). Se preparan cinco patrones:</p>
+<table class="mt-responsive-table" style="margin:auto;">
+<thead><tr><th>\(c\) (mmol/L)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><td>\(\mathcal A\)</td><td>0.02</td><td>0.21</td><td>0.40</td><td>0.62</td><td>0.79</td></tr></tbody>
+</table>
+<p>Obtén la recta de calibrado y estima la concentración de una muestra problema cuya absorbancia es \(0.50\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Con \(m=5\), \(\sum c_i=10\), \(\sum c_i^2=30\), \(\sum\mathcal A_i=2.04\) y \(\sum c_i\mathcal A_i=0.21+0.80+1.86+3.16=6.03\), las ecuaciones normales son</p>
+<p>\[ \begin{pmatrix}5&amp;10\\10&amp;30\end{pmatrix}\begin{pmatrix}C\\D\end{pmatrix}=\begin{pmatrix}2.04\\6.03\end{pmatrix}\ \Longrightarrow\ D^*=0.195,\quad C^*=0.018. \]</p>
+<p>(Con las fórmulas del teorema: \(\bar c=2\), \(\bar{\mathcal A}=0.408\), \(\sum(c_i-\bar c)(\mathcal A_i-\bar{\mathcal A})=1.95\) y \(\sum(c_i-\bar c)^2=10\), así que \(D^*=1.95/10=0.195\) y \(C^*=0.408-0.195\cdot2=0.018\).) La recta de calibrado es</p>
+<p>\[ \mathcal A=0.018+0.195\,c. \]</p>
+<p>Los residuos, \((0.002,\ -0.003,\ -0.008,\ 0.017,\ -0.008)\), son de unas milésimas: el ajuste es muy bueno. Para la muestra problema, \(0.50=0.018+0.195\,c\), así que \(c\approx2.47\) mmol/L. La pendiente, \(0.195\) L/mmol, es el producto \(\varepsilon\ell\).</p>
+</dd></dl>
+</div>
+
+<h2>Modelos lineales en los parámetros y linealización</h2>
+
+<p>El método funciona igual para cualquier modelo de la forma \(y=x_1f_1(t)+x_2f_2(t)+\dots+x_nf_n(t)\), con funciones \(f_j\) conocidas: la columna \(j\) de \(A\) contiene los valores de \(f_j\) en los datos. Por ejemplo:</p>
+<ul>
+<li>una parábola \(y=C+Dt+Et^2\) tiene columnas \(\mathbf 1\), \(\mathbf t\), \(\mathbf t^2\);</li>
+<li>la caída libre \(y=kt^2\) tiene una sola columna, \(\mathbf t^2\) (Ejercicio 8.1.1);</li>
+<li>\(y=a+b\ln t\) tiene columnas \(\mathbf 1\) y \(\ln\mathbf t\).</li>
+</ul>
+
+<p>Otros modelos no son lineales en los parámetros, pero se pueden <strong>linealizar</strong> con un cambio de variables. El caso más importante es el exponencial: si \(y=a\,e^{bt}\), tomando logaritmos, \(\ln y=\ln a+b\,t\), que es una recta en las variables \(t\) y \(\ln y\), con parámetros \(\ln a\) y \(b\).</p>
+
+<div class="box-warning"><h5 class="box-legend"><span>Cuidado: linealizar cambia lo que se minimiza</span></h5>
+<p>Al ajustar \(\ln y\) en lugar de \(y\), minimizamos los errores en escala logarítmica, que son aproximadamente errores <em>relativos</em>. Suele ser razonable cuando los datos abarcan varios órdenes de magnitud (como las constantes de velocidad a distintas temperaturas), pero el resultado no es exactamente el mismo que si minimizáramos los errores en \(y\). Para eso hacen falta métodos de ajuste no lineal, que se estudian en cursos posteriores.</p>
+</div>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{3}\) (Laboratorio): la energía de activación con la ecuación de Arrhenius</span></h5>
+<p><em>Contexto.</em> La constante de velocidad de una reacción depende de la temperatura según la ecuación de Arrhenius, \(k=A\,e^{-E_a/(RT)}\), donde \(A\) es el factor preexponencial, \(E_a\) la energía de activación y \(R=8.314\) J/(mol·K). Se han medido:</p>
+<table class="mt-responsive-table" style="margin:auto;">
+<thead><tr><th>\(T\) (K)</th><th>300</th><th>320</th><th>340</th><th>360</th></tr></thead>
+<tbody><tr><td>\(k\) (s<sup>-1</sup>)</td><td>0.00042</td><td>0.00143</td><td>0.00433</td><td>0.01190</td></tr></tbody>
+</table>
+<p>Estima \(E_a\) y \(A\) por mínimos cuadrados.</p>
+<dl><dt>Solución</dt><dd>
+<p>Tomando logaritmos, \(\ln k=\ln A-\frac{E_a}{R}\cdot\frac1T\): es una recta \(y=C+Dx\) con \(y=\ln k\), \(x=\frac{1000}{T}\) (en K<sup>-1</sup>, multiplicada por 1000 para trabajar con números cómodos), \(C=\ln A\) y \(D=-\frac{E_a}{1000R}\). Los datos transformados son</p>
+<table class="mt-responsive-table" style="margin:auto;">
+<thead><tr><th>\(x=1000/T\)</th><th>3.3333</th><th>3.1250</th><th>2.9412</th><th>2.7778</th></tr></thead>
+<tbody><tr><td>\(y=\ln k\)</td><td>\(-7.7753\)</td><td>\(-6.5501\)</td><td>\(-5.4422\)</td><td>\(-4.4312\)</td></tr></tbody>
+</table>
+<p>Con \(\sum x_i=12.1773\), \(\sum x_i^2=37.2433\), \(\sum y_i=-24.1987\) y \(\sum x_iy_i=-74.7019\), las ecuaciones normales son</p>
+<p>\[ \begin{pmatrix}4&amp;12.1773\\12.1773&amp;37.2433\end{pmatrix}\begin{pmatrix}C\\D\end{pmatrix}=\begin{pmatrix}-24.1987\\-74.7019\end{pmatrix}, \]</p>
+<p>cuya solución es \(D^*\approx-6.016\) y \(C^*\approx12.27\). Por tanto,</p>
+<p>\[ E_a=-1000\,R\,D^*\approx1000\cdot8.314\cdot6.016\approx50.0\ \text{kJ/mol},\qquad A=e^{C^*}\approx2.1\cdot10^5\ \text{s}^{-1}. \]</p>
+<p>En la gráfica de la derecha se ven los datos y la recta ajustada en las variables \((1000/T,\ \ln k)\): la representación de Arrhenius.</p>
+</dd></dl>
+</div>
+
+<p style="text-align:center;"><img alt="Dos gráficas. A la izquierda, la recta de calibrado: cinco puntos de concentración y absorbancia casi alineados y la recta ajustada A=0.018+0.195c, con la muestra problema de absorbancia 0.50 marcada en c=2.47. A la derecha, la representación de Arrhenius: cuatro puntos de logaritmo de k frente a 1000/T sobre una recta de pendiente negativa, -6.016, que da una energía de activación de 50 kJ/mol." src="__IMG_ajustes.png__" style="max-width:100%;" /></p>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Las rectas de calibrado son una herramienta básica del laboratorio químico. Puedes ver muchos más detalles (incluida la estimación de la incertidumbre de la pendiente y la ordenada) en el capítulo <a target="_blank" rel="noopener" href="/Bookshelves/Quimica/Qu%C3%ADmica_Anal%C3%ADtica/Qu%C3%ADmica_Anal%C3%ADtica_2.1_(Harvey)/05%3A_Estandarizaci%C3%B3n_de_m%C3%A9todos_anal%C3%ADticos/5.04%3A_Regresi%C3%B3n_lineal_y_curvas_de_calibraci%C3%B3n">regresión lineal y curvas de calibración</a> de <em>Química Analítica</em> (Harvey) en LibreTexts, y una visión estadística en <a target="_blank" rel="noopener" href="/Bookshelves/Estadisticas/Estadisticas_Introductorias/Libro%3A_Estad%C3%ADsticas_Introductorias_(Shafer_y_Zhang)/10%3A_Correlaci%C3%B3n_y_Regresi%C3%B3n/10.04%3A_La_l%C3%ADnea_de_regresi%C3%B3n_de_m%C3%ADnimos_cuadrados">la línea de regresión de mínimos cuadrados</a> (Shafer y Zhang).</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) __F1__</span></h5>
+<p>Para los tiempos \(t=0,1,2\) se han registrado los datos \(\mathbf y=(5,13,17)\). Ajusta la recta \(y=C+Dt\) por mínimos cuadrados. ¿Cuál es el error cuadrático mínimo? ¿Qué interpretación tiene?</p>
+<dl><dt>Solución</dt><dd>
+<p>\(A=\begin{pmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{pmatrix}\), \(A^TA=\begin{pmatrix}3&amp;3\\3&amp;5\end{pmatrix}\) y \(A^T\mathbf y=(35,47)\). Resolviendo \(3C+3D=35\), \(3C+5D=47\): \(D^*=6\) y \(C^*=\frac{17}3\approx5.67\). La recta es \(y=\frac{17}3+6t\), con predicciones \((5.67,\ 11.67,\ 17.67)\) y residuos \(\mathbf r=(-\frac23,\ \frac43,\ -\frac23)\). El error es \(\|\mathbf r\|^2=\frac49+\frac{16}9+\frac49=\frac83\approx2.67\): es la menor suma de cuadrados de errores que puede conseguir una recta. Como no es cero, los tres puntos no están alineados. Fíjate en que los residuos suman 0.</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) __F1__</span></h5>
+<p>Ajusta una recta a los datos \((0,1)\), \((1,3)\), \((2,5)\) y \((3,7)\). ¿Qué observas en el residuo? Explícalo con la geometría del método.</p>
+<dl><dt>Solución</dt><dd>
+<p>\(A^TA=\begin{pmatrix}4&amp;6\\6&amp;14\end{pmatrix}\), \(A^T\mathbf y=(16,34)\), y la solución es \(C^*=1\), \(D^*=2\): \(y=1+2t\). El residuo es nulo, porque los cuatro puntos están exactamente sobre esa recta. Geométricamente, \(\mathbf y=(1,3,5,7)\) ya está en \(\operatorname{Col}(A)\), así que su proyección es él mismo y el sistema \(A\mathbf x=\mathbf y\) es compatible.</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) __F2__</span></h5>
+<p>Ajusta la parábola \(y=C+Dt+Et^2\) a los datos \((-1,2)\), \((0,1)\), \((1,2)\) y \((2,5)\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Las columnas de \(A\) son \(\mathbf 1=(1,1,1,1)\), \(\mathbf t=(-1,0,1,2)\) y \(\mathbf t^2=(1,0,1,4)\). Entonces</p>
+<p>\[ A^TA=\begin{pmatrix}4&amp;2&amp;6\\2&amp;6&amp;8\\6&amp;8&amp;18\end{pmatrix},\qquad A^T\mathbf y=\begin{pmatrix}10\\10\\24\end{pmatrix}. \]</p>
+<p>Resolviendo, \(C^*=1\), \(D^*=0\) y \(E^*=1\): \(y=1+t^2\). Los cuatro puntos están exactamente sobre esta parábola, así que el residuo es nulo. (Una recta no podría pasar por ellos: compruébalo calculando el residuo de la recta de mínimos cuadrados.)</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) __F2__</span></h5>
+<p>La concentración de un reactivo en una reacción de primer orden decae como \(C(t)=C_0\,e^{-kt}\). Se han medido \(C=1.00\), \(0.61\), \(0.37\) y \(0.22\) mol/L en \(t=0\), \(5\), \(10\) y \(15\) min. Estima \(k\) y \(C_0\) linealizando el modelo.</p>
+<dl><dt>Solución</dt><dd>
+<p>Tomando logaritmos, \(\ln C=\ln C_0-kt\): una recta con \(y=\ln C\), pendiente \(D=-k\) y ordenada \(\ln C_0\). Los datos transformados son \(y\approx(0,\ -0.494,\ -0.994,\ -1.514)\). Con \(\sum t=30\), \(\sum t^2=350\), \(\sum y\approx-3.003\) y \(\sum ty\approx-35.13\):</p>
+<p>\[ \begin{pmatrix}4&amp;30\\30&amp;350\end{pmatrix}\begin{pmatrix}C\\D\end{pmatrix}=\begin{pmatrix}-3.003\\-35.13\end{pmatrix}\ \Longrightarrow\ D^*\approx-0.1008,\quad C^*\approx0.0057. \]</p>
+<p>Así, \(k\approx0.101\) min<sup>-1</sup> y \(C_0=e^{C^*}\approx1.006\) mol/L. (El tiempo de vida media es \(\ln2/k\approx6.9\) min.)</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) __F3__</span></h5>
+<p>Para la recta de mínimos cuadrados, demuestra que la pendiente se puede escribir como</p>
+<p>\[ D^*=\frac{\langle\mathbf t-\bar t\,\mathbf 1,\ \mathbf y-\bar y\,\mathbf 1\rangle}{\|\mathbf t-\bar t\,\mathbf 1\|^2}, \]</p>
+<p>e interprétalo como una proyección. ¿Qué ocurre si se trasladan los tiempos para que su media sea cero?</p>
+<dl><dt>Solución</dt><dd>
+<p>Es la fórmula del Teorema 8.2.1 escrita con productos escalares. Si centramos los datos (\(\tilde t_i=t_i-\bar t\), \(\tilde y_i=y_i-\bar y\)), la pendiente es el coeficiente de Fourier de \(\tilde{\mathbf y}\) respecto de \(\tilde{\mathbf t}\): la recta centrada pasa por el origen y es la proyección de \(\tilde{\mathbf y}\) sobre \(\tilde{\mathbf t}\), como en el Ejercicio 8.1.3. Si los tiempos tienen media cero, la columna \(\mathbf t\) es ortogonal a \(\mathbf 1\) (\(\langle\mathbf t,\mathbf 1\rangle=\sum t_i=0\)), \(A^TA\) es diagonal y las ecuaciones normales se separan: \(C^*=\bar y\) y \(D^*=\frac{\langle\mathbf t,\mathbf y\rangle}{\|\mathbf t\|^2}\). Es la ventaja de trabajar con una base ortogonal de \(\operatorname{Col}(A)\).</p>
+</dd></dl>
+</div>

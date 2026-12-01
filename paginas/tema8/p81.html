@@ -1,0 +1,151 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Entender por qué los datos experimentales dan lugar a sistemas lineales incompatibles.</li>
+<li>Plantear el problema de mínimos cuadrados como la búsqueda del vector de \(\operatorname{Col}(A)\) más cercano a los datos.</li>
+<li>Deducir y resolver el sistema de ecuaciones normales \(A^TA\mathbf x=A^T\mathbf b\).</li>
+<li>Calcular el residuo y el error cuadrático, e interpretarlos.</li>
+<li>Estimar una constante cinética a partir de medidas experimentales.</li>
+</ul>
+</div>
+
+<h2>Motivación: los datos nunca caen sobre la recta</h2>
+
+<p>Para describir los fenómenos físicos y químicos se construyen <strong>modelos matemáticos</strong>, o leyes, que relacionan unas magnitudes con otras. Muchos son <strong>lineales</strong>: una magnitud es proporcional a otra, o depende de ella según una recta \(y=mx+n\). Pero cuando medimos en el laboratorio para comprobar el modelo o para calcular sus constantes, <em>los datos no siguen la ley exactamente</em>, por los errores de medida y por pequeñas perturbaciones que el modelo no recoge.</p>
+
+<p>Por ejemplo, en una reacción de primer orden la velocidad es proporcional a la concentración de reactivo, \(v=k\,C\), donde \(k\) es la constante de velocidad (con \(v=0\) cuando \(C=0\)). En un experimento se obtienen estas medidas:</p>
+
+<table class="mt-responsive-table" style="margin:auto;">
+<thead><tr><th>Concentración \(C\) (mol/L)</th><th>Velocidad \(v\) (mol/(L·s))</th></tr></thead>
+<tbody>
+<tr><td style="text-align:center;">1.0</td><td style="text-align:center;">2.1</td></tr>
+<tr><td style="text-align:center;">2.0</td><td style="text-align:center;">4.1</td></tr>
+<tr><td style="text-align:center;">3.0</td><td style="text-align:center;">6.0</td></tr>
+<tr><td style="text-align:center;">4.0</td><td style="text-align:center;">7.9</td></tr>
+</tbody>
+</table>
+
+<p>Si el modelo fuera exacto, cada medida daría una ecuación para \(k\):</p>
+<p>\[ \left\{\begin{aligned} 1\cdot k&amp;=2.1\\ 2\cdot k&amp;=4.1\\ 3\cdot k&amp;=6.0\\ 4\cdot k&amp;=7.9 \end{aligned}\right.\qquad\Longleftrightarrow\qquad \underbrace{\begin{pmatrix}1\\2\\3\\4\end{pmatrix}}_{A}\underbrace{\begin{pmatrix}k\end{pmatrix}}_{\mathbf x}=\underbrace{\begin{pmatrix}2.1\\4.1\\6.0\\7.9\end{pmatrix}}_{\mathbf b}. \]</p>
+<p>Este sistema es <strong>incompatible</strong>: la primera ecuación pide \(k=2.1\) y la segunda, \(k=2.05\). Con datos reales, en cuanto hay más medidas que incógnitas, lo normal es que el sistema no tenga solución. No podemos acertar todas las ecuaciones a la vez, así que buscamos el valor de \(k\) que <em>mejor</em> se ajuste a todas ellas. En este tema veremos que la respuesta es una aplicación directa de lo que aprendimos en el Tema 7: la proyección ortogonal.</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: Gauss, Legendre y el planeta perdido</span></h5>
+<p>El 1 de enero de 1801, el astrónomo Giuseppe Piazzi descubrió Ceres, el primer asteroide conocido. Lo siguió durante 40 días, hasta que el objeto se perdió en el resplandor del Sol, y con tan pocos datos nadie sabía dónde buscarlo de nuevo. Carl Friedrich Gauss, con 24 años, calculó su órbita ajustando las observaciones con un método que había ideado años antes, y a finales de 1801 Ceres apareció exactamente donde él había predicho. Gauss no publicó el método hasta 1809. Para entonces, Adrien-Marie Legendre ya lo había publicado en 1805 con el nombre de <em>méthode des moindres carrés</em>, «método de los mínimos cuadrados», y la disputa sobre quién lo había inventado amargó a ambos durante años. Hoy se reconoce que los dos llegaron a él por su cuenta.</p>
+</div>
+
+<h2>El problema de mínimos cuadrados</h2>
+
+<p>Veamos el problema con los ojos del álgebra lineal. Para cualquier \(\mathbf x\), el vector \(A\mathbf x\) es una combinación lineal de las columnas de \(A\), es decir, un vector de \(\operatorname{Col}(A)\). Que el sistema \(A\mathbf x=\mathbf b\) sea incompatible significa que el vector de datos \(\mathbf b\) <em>no está</em> en \(\operatorname{Col}(A)\). En el ejemplo, \(\operatorname{Col}(A)\) es una recta de \(\mathbb R^4\) (la generada por \((1,2,3,4)\)), y \(\mathbf b\) no está sobre ella.</p>
+
+<p>Como no podemos conseguir \(A\mathbf x=\mathbf b\), buscamos el \(A\mathbf x\) más parecido a \(\mathbf b\), es decir, el que hace más pequeño el vector de <strong>residuos</strong></p>
+<p>\[ \mathbf r=\underbrace{\mathbf b}_{\text{observado}}-\underbrace{A\mathbf x}_{\text{predicho}}. \]</p>
+<p>Cada componente \(r_i\) es la diferencia entre la medida \(i\) y lo que predice el modelo. Para medir el tamaño de \(\mathbf r\) usamos su norma (al cuadrado, para evitar raíces):</p>
+<p>\[ \|\mathbf r\|^2=\|\mathbf b-A\mathbf x\|^2=r_1^2+r_2^2+\dots+r_m^2, \]</p>
+<p>que es la suma de los cuadrados de los errores. De ahí el nombre del método.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): solución por mínimos cuadrados</span></h5>
+<p>Sean \(A\in\mathbb R_{m\times n}\) y \(\mathbf b\in\mathbb R^m\). Una <strong>solución por mínimos cuadrados</strong> del sistema \(A\mathbf x=\mathbf b\) es un vector \(\mathbf x^*\in\mathbb R^n\) que hace mínima la suma de los cuadrados de los residuos:</p>
+<p>\[ \|\mathbf b-A\mathbf x^*\|\le\|\mathbf b-A\mathbf x\|\qquad\text{para todo }\mathbf x\in\mathbb R^n. \]</p>
+</div>
+
+<p>La animación muestra el ajuste en el ejemplo de la reacción. Para cada valor de \(k\) se dibuja la recta \(v=kC\), los residuos (segmentos verticales entre cada dato y la recta) y sus cuadrados. A la derecha se ve la suma de las áreas de los cuadrados en función de \(k\): es una parábola, y el mejor ajuste está en su mínimo.</p>
+
+<p style="text-align:center;"><img alt="Animación con dos paneles. A la izquierda, cuatro datos de concentración y velocidad y una recta por el origen cuya pendiente k va cambiando. Para cada dato se dibuja el residuo, un segmento vertical hasta la recta, y un cuadrado con ese lado. A la derecha, la suma de las áreas de los cuadrados frente a k, que forma una parábola. Cuando k se acerca a 1.997, los cuadrados se hacen muy pequeños y el punto de la parábola llega a su mínimo." src="__IMG_residuos.gif__" style="max-width:100%;" /></p>
+
+<h2>Las ecuaciones normales</h2>
+
+<p>Ya sabemos resolver este problema. En el Teorema 7.3.3 vimos que el vector de un subespacio más cercano a \(\mathbf b\) es la proyección ortogonal de \(\mathbf b\) sobre él, y que lo caracteriza que el residuo sea perpendicular al subespacio. Aquí el subespacio es \(\operatorname{Col}(A)\), y ser perpendicular a todas las columnas de \(A\) significa \(A^T\mathbf r=\mathbf 0\).</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): ecuaciones normales</span></h5>
+<p>Sean \(A\in\mathbb R_{m\times n}\) y \(\mathbf b\in\mathbb R^m\).</p>
+<ol>
+<li>\(\mathbf x^*\) es solución por mínimos cuadrados de \(A\mathbf x=\mathbf b\) si y solo si es solución del <strong>sistema de ecuaciones normales</strong>
+<p>\[ A^TA\,\mathbf x=A^T\mathbf b. \]</p>
+Este sistema siempre es compatible, y \(A\mathbf x^*=\mathbf p_{\operatorname{Col}(A)}(\mathbf b)\) es la proyección ortogonal de \(\mathbf b\) sobre \(\operatorname{Col}(A)\).</li>
+<li>La solución es única si y solo si las columnas de \(A\) son linealmente independientes. En ese caso, \(A^TA\) es invertible y
+<p>\[ \mathbf x^*=(A^TA)^{-1}A^T\mathbf b. \]</p></li>
+</ol>
+</div>
+<dl><dt>Demostración</dt><dd>
+<ol>
+<li>Sea \(F=\operatorname{Col}(A)\) y \(\mathbf p=\mathbf p_F(\mathbf b)\). Por el Teorema 7.3.3, \(\|\mathbf b-A\mathbf x\|\) es mínimo si y solo si \(A\mathbf x=\mathbf p\), y existe algún \(\mathbf x\) que lo cumple porque \(\mathbf p\in F=\operatorname{Col}(A)\). Además, por el Teorema 7.3.2, \(A\mathbf x=\mathbf p\) si y solo si \(\mathbf b-A\mathbf x\in F^\perp\) (la descomposición \(\mathbf b=\mathbf p+(\mathbf b-\mathbf p)\) es única). Y \(\mathbf b-A\mathbf x\in F^\perp\) significa que es ortogonal a todas las columnas \(\mathbf a_j\) de \(A\): \(\mathbf a_j^T(\mathbf b-A\mathbf x)=0\) para todo \(j\), es decir, \(A^T(\mathbf b-A\mathbf x)=\mathbf 0\), que es \(A^TA\mathbf x=A^T\mathbf b\).</li>
+<li>Si \(A^TA\mathbf x=\mathbf 0\), multiplicando por \(\mathbf x^T\), \(0=\mathbf x^TA^TA\mathbf x=\|A\mathbf x\|^2\), así que \(A\mathbf x=\mathbf 0\). Recíprocamente, \(A\mathbf x=\mathbf 0\) implica \(A^TA\mathbf x=\mathbf 0\). Por tanto, \(\operatorname{Nul}(A^TA)=\operatorname{Nul}(A)\). Las columnas de \(A\) son LI si y solo si \(\operatorname{Nul}(A)=\{\mathbf 0\}\), si y solo si la matriz cuadrada \(A^TA\) (de tamaño \(n\times n\)) es invertible, si y solo si las ecuaciones normales tienen solución única. \(\blacksquare\)</li>
+</ol>
+</dd></dl>
+
+<p>Así, el método se reduce a una receta sencilla:</p>
+<ol>
+<li>Escribir cada medida como una ecuación lineal en los parámetros del modelo: \(A\mathbf x=\mathbf b\).</li>
+<li>Calcular \(A^TA\) (cuadrada, de tamaño el número de parámetros) y \(A^T\mathbf b\).</li>
+<li>Resolver \(A^TA\mathbf x=A^T\mathbf b\).</li>
+<li>Calcular el residuo \(\mathbf r=\mathbf b-A\mathbf x^*\) y el error \(\|\mathbf r\|^2\) para valorar el ajuste.</li>
+</ol>
+<p>Si \(\mathbf b\in\operatorname{Col}(A)\) (los datos cumplen exactamente el modelo), el residuo es nulo y la solución por mínimos cuadrados es la solución exacta del sistema.</p>
+
+<p>La animación muestra la idea geométrica en el «espacio de los datos», con tres medidas (\(\mathbb R^3\)) y un modelo de dos parámetros: \(\operatorname{Col}(A)\) es un plano, y el vector de datos \(\mathbf b\) queda fuera de él. La mejor aproximación \(A\mathbf x^*\) es la proyección de \(\mathbf b\) sobre el plano, y el residuo \(\mathbf r\) es el segmento perpendicular.</p>
+
+<p style="text-align:center;"><img alt="Animación en tres dimensiones. Un plano gris representa el subespacio columna de A, formado por todas las predicciones posibles del modelo. El vector de datos b=(7,7,21) sale fuera del plano. Su proyección ortogonal sobre el plano es A x estrella = (5,13,17), y el residuo r=(2,-6,4) es perpendicular al plano, con una marca de ángulo recto. Un recuadro explica que A transpuesta por r es cero, que son las ecuaciones normales." src="__IMG_proyeccion-datos.gif__" style="max-width:100%;" /></p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{1}\) (Laboratorio): la constante de velocidad de una reacción de primer orden</span></h5>
+<p><em>Contexto.</em> En una reacción de primer orden, \(v=kC\). Con las cuatro medidas de concentración y velocidad de la tabla de la motivación, estima la constante \(k\) por mínimos cuadrados, calcula los residuos y el error cuadrático, y comprueba que el residuo es ortogonal a \(\operatorname{Col}(A)\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Con \(A=(1,2,3,4)^T\) y \(\mathbf b=(2.1,\ 4.1,\ 6.0,\ 7.9)^T\):</p>
+<p>\[ A^TA=1^2+2^2+3^2+4^2=30,\qquad A^T\mathbf b=2.1+8.2+18.0+31.6=59.9. \]</p>
+<p>La ecuación normal es \(30\,k=59.9\), así que</p>
+<p>\[ k^*=\frac{59.9}{30}\approx1.997\ \text{s}^{-1},\qquad v\approx1.997\,C. \]</p>
+<p>Las predicciones son \(A k^*\approx(1.997,\ 3.993,\ 5.990,\ 7.987)\), y los residuos,</p>
+<p>\[ \mathbf r=\mathbf b-Ak^*\approx(0.103,\ 0.107,\ 0.010,\ -0.087), \]</p>
+<p>con \(\|\mathbf r\|^2\approx0.030\): errores de una décima como mucho, pequeños frente a las velocidades medidas. Comprobación de la ortogonalidad: \(A^T\mathbf r\approx0.103+0.213+0.030-0.347\approx0\).</p>
+<p><em>Interpretación.</em> La mayor parte de las constantes químicas de los modelos lineales (constantes de velocidad, absortividades, coeficientes de transferencia...) se obtienen así a partir de medidas experimentales.</p>
+</dd></dl>
+</div>
+
+<div class="box-warning"><h5 class="box-legend"><span>Cuidado: \(A^TA\) no es \(AA^T\), y no hay que «despejar» \(\mathbf x\) a lo loco</span></h5>
+<p>\(A\) no es cuadrada (hay más medidas que parámetros), así que no tiene inversa y no podemos escribir \(\mathbf x=A^{-1}\mathbf b\). La matriz \(A^TA\) sí es cuadrada, de tamaño pequeño (el número de parámetros), y es la que hay que invertir. La matriz \(AA^T\) es enorme (de tamaño el número de medidas) y nunca es invertible si hay más medidas que parámetros: no sirve aquí.</p>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en LibreTexts: <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/%C3%81lgebra_Lineal_Interactiva_(Margalit_y_Rabinoff)/06%3A_Ortogonalidad/6.5%3A_El_M%C3%A9todo_de_los_M%C3%ADnimos_Cuadrados">el método de los mínimos cuadrados</a>, en <em>Álgebra lineal interactiva</em> (Margalit y Rabinoff), y <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Comprensi%C3%B3n_del_%C3%A1lgebra_lineal_(Austin)/06%3A_Ortogonalidad_y_m%C3%ADnimos_cuadrados/6.05%3A_M%C3%ADnimos_cuadrados_ortogonales">mínimos cuadrados y ortogonalidad</a>, en <em>Comprensión del álgebra lineal</em> (Austin).</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) __F1__</span></h5>
+<p>Un objeto se deja caer desde cierta altura y se registra la distancia recorrida \(y\) cada segundo:</p>
+<table class="mt-responsive-table" style="margin:auto;">
+<thead><tr><th>\(t\) (s)</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+<tbody><tr><td>\(y\) (m)</td><td>4.85</td><td>19.55</td><td>44.04</td><td>78.35</td></tr></tbody>
+</table>
+<p>Ajusta por mínimos cuadrados el modelo \(y=k\,t^2\), redondeando \(k\) a dos decimales. ¿Qué constante física se obtiene al multiplicar \(k\) por 2?</p>
+<dl><dt>Pista</dt><dd><p>El modelo es lineal en el parámetro \(k\), aunque no lo sea en \(t\): la columna de \(A\) está formada por los valores de \(t^2\).</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>\(A=(1,4,9,16)^T\) y \(\mathbf b=(4.85,\ 19.55,\ 44.04,\ 78.35)^T\). Entonces \(A^TA=1+16+81+256=354\) y \(A^T\mathbf b=4.85+78.20+396.36+1253.60=1733.01\), así que</p>
+<p>\[ k^*=\frac{1733.01}{354}\approx4.90\ \text{m/s}^2. \]</p>
+<p>Como en caída libre \(y=\frac12gt^2\), \(2k^*\approx9.79\ \text{m/s}^2\) es una estimación de la aceleración de la gravedad, \(g\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) __F2__</span></h5>
+<p>Demuestra que, si las columnas de \(A\) son LI, la matriz \(P=A(A^TA)^{-1}A^T\) es la matriz de la proyección ortogonal sobre \(\operatorname{Col}(A)\), y comprueba que \(P^2=P\) y \(P^T=P\). Calcúlala para \(A=(1,2,3,4)^T\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Por el Teorema 8.1.1, \(\mathbf p_{\operatorname{Col}(A)}(\mathbf b)=A\mathbf x^*=A(A^TA)^{-1}A^T\mathbf b=P\mathbf b\). Además,</p>
+<p>\[ P^2=A(A^TA)^{-1}\underbrace{A^TA(A^TA)^{-1}}_{I}A^T=P,\qquad P^T=A\big((A^TA)^{-1}\big)^TA^T=P, \]</p>
+<p>porque \(A^TA\) es simétrica y, por tanto, también su inversa (son las propiedades del Ejercicio 7.3.7). Para \(A=(1,2,3,4)^T\), \(A^TA=30\) y \(P=\frac1{30}AA^T\), la matriz \(4\times4\) de entradas \(p_{ij}=\frac{ij}{30}\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) __F2__</span></h5>
+<p>Para el modelo de proporcionalidad \(y=kx\) con datos \((x_1,y_1),\dots,(x_m,y_m)\), demuestra que la solución por mínimos cuadrados es</p>
+<p>\[ k^*=\frac{\sum_{i}x_iy_i}{\sum_ix_i^2}=\frac{\langle\mathbf x,\mathbf y\rangle}{\langle\mathbf x,\mathbf x\rangle}, \]</p>
+<p>e interpreta la fórmula como el coeficiente de Fourier de \(\mathbf y\) respecto de \(\mathbf x\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Aquí \(A=\mathbf x\) (una sola columna), \(A^TA=\mathbf x^T\mathbf x=\sum x_i^2\) y \(A^T\mathbf y=\sum x_iy_i\). La ecuación normal es \(\big(\sum x_i^2\big)k=\sum x_iy_i\), que da la fórmula (si algún \(x_i\neq0\)). Es exactamente el coeficiente de la proyección de \(\mathbf y\) sobre \(\mathbf x\), \(\mathbf p_{\mathbf x}(\mathbf y)=\frac{\langle\mathbf y,\mathbf x\rangle}{\langle\mathbf x,\mathbf x\rangle}\mathbf x\) (sección 7.2): ajustar una recta por el origen es proyectar el vector de datos sobre el vector de las \(x\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) __F3__</span></h5>
+<p>Demuestra, sin usar la proyección ortogonal, que si \(A^TA\mathbf x^*=A^T\mathbf b\), entonces \(\|\mathbf b-A\mathbf x\|^2\ge\|\mathbf b-A\mathbf x^*\|^2\) para todo \(\mathbf x\).</p>
+<dl><dt>Pista</dt><dd><p>Escribe \(\mathbf b-A\mathbf x=(\mathbf b-A\mathbf x^*)+A(\mathbf x^*-\mathbf x)\) y desarrolla el cuadrado de la norma.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>Con \(\mathbf r^*=\mathbf b-A\mathbf x^*\) y \(\mathbf d=\mathbf x^*-\mathbf x\),</p>
+<p>\[ \|\mathbf b-A\mathbf x\|^2=\|\mathbf r^*+A\mathbf d\|^2=\|\mathbf r^*\|^2+2\,\mathbf d^TA^T\mathbf r^*+\|A\mathbf d\|^2. \]</p>
+<p>Por las ecuaciones normales, \(A^T\mathbf r^*=A^T\mathbf b-A^TA\mathbf x^*=\mathbf 0\), así que el término cruzado se anula y \(\|\mathbf b-A\mathbf x\|^2=\|\mathbf r^*\|^2+\|A\mathbf d\|^2\ge\|\mathbf r^*\|^2\). Es el teorema de Pitágoras escrito con matrices.</p>
+</dd></dl>
+</div>
