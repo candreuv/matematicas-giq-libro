@@ -48,7 +48,7 @@
 <li><strong>Volver a la base canónica:</strong> \(\lambda_1\alpha_1\mathbf v_1+\dots+\lambda_n\alpha_n\mathbf v_n=P\,D\,P^{-1}\mathbf x\).</li>
 </ol>
 <p>Como el resultado es \(A\mathbf x\) para todo \(\mathbf x\), concluimos que</p>
-<p>\[ A=P\,D\,P^{-1},\qquad\text{o, equivalentemente,}\qquad AP=PD. \]</p>
+<p>\[ A=P\,D\,P^{-1}, \]</p><p>o, equivalentemente, \(AP=PD\).</p>
 <p>La segunda forma se lee columna a columna: la columna \(i\) de \(AP\) es \(A\mathbf v_i\), y la de \(PD\) es \(\lambda_i\mathbf v_i\). Es decir, \(AP=PD\) es simplemente la lista de las \(n\) igualdades \(A\mathbf v_i=\lambda_i\mathbf v_i\) escritas de golpe.</p>
 
 <div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): matrices semejantes y matriz diagonalizable</span></h5>
@@ -78,7 +78,7 @@
 
 <div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{4}\): relación entre las multiplicidades</span></h5>
 <p>Para todo autovalor \(\lambda\) de \(A\in\mathbb K_{n\times n}\),</p>
-<p>\[ 1\le\mathrm{MG}(\lambda)\le\mathrm{MA}(\lambda),\qquad \mathrm{MG}(\lambda)=n-\rho(A-\lambda I). \]</p>
+<p>\[ 1\le\mathrm{MG}(\lambda)\le\mathrm{MA}(\lambda), \]</p><p>\[ \mathrm{MG}(\lambda)=n-\rho(A-\lambda I). \]</p>
 <p>En particular, si \(\mathrm{MA}(\lambda)=1\), entonces \(\mathrm{MG}(\lambda)=1\).</p>
 </div>
 <dl><dt>Demostración</dt><dd>
@@ -114,7 +114,7 @@
 <dl><dt>Solución</dt><dd>
 <p>Ambas son triangulares, con autovalores \(2\) (doble) y \(3\) (simple). La diferencia está en \(\mathrm{MG}(2)\).</p>
 <p>Para \(A\): \(A-2I=\begin{pmatrix}0&amp;0&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;1\end{pmatrix}\) tiene rango 1, así que \(\mathrm{MG}(2)=3-1=2=\mathrm{MA}(2)\). Es diagonalizable. \(E(2)\) es \(z=0\): base \(\{(1,0,0),(0,1,0)\}\). Para \(\lambda=3\), \(A-3I=\begin{pmatrix}-1&amp;0&amp;0\\0&amp;-1&amp;1\\0&amp;0&amp;0\end{pmatrix}\) da \(x=0\), \(y=z\): \(E(3)=\mathcal L\{(0,1,1)\}\). Así,</p>
-<p>\[ P=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;1\\0&amp;0&amp;1\end{pmatrix},\qquad D=\begin{pmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3\end{pmatrix},\qquad A=PDP^{-1}. \]</p>
+<p>\[ P=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;1\\0&amp;0&amp;1\end{pmatrix},\qquad D=\begin{pmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3\end{pmatrix}, \]</p><p>y \(A=PDP^{-1}\).</p>
 <p>Para \(B\): \(B-2I=\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix}\) tiene rango 2, así que \(\mathrm{MG}(2)=1&lt;2=\mathrm{MA}(2)\). \(B\) <strong>no es diagonalizable</strong>: solo tiene dos direcciones propias independientes, \((1,0,0)\) y \((0,0,1)\), que no bastan para una base de \(\mathbb R^3\).</p>
 </dd></dl>
 </div>
@@ -123,7 +123,7 @@
 <p><em>Contexto.</em> El proceso de mezcla y filtrado de los Ejemplos 5.3.2 y 6.1.4 tiene matriz \(M=\begin{pmatrix}14&amp;2\\12.5&amp;10\end{pmatrix}\), con autovalores \(\lambda_1\approx17.385\), \(\lambda_2\approx6.615\) y autovectores \(\mathbf v_1=(1,\ 1.693)\), \(\mathbf v_2=(1,\ -3.693)\). Diagonaliza \(M\) y usa la diagonalización para calcular, en tres pasos, el resultado del proceso para la receta \(\mathbf x=(10,6)^T\). Interpreta cada paso.</p>
 <dl><dt>Solución</dt><dd>
 <p>\(M\) tiene dos autovalores distintos, así que es diagonalizable:</p>
-<p>\[ P=\begin{pmatrix}1&amp;1\\1.693&amp;-3.693\end{pmatrix},\qquad D=\begin{pmatrix}17.385&amp;0\\0&amp;6.615\end{pmatrix},\qquad P^{-1}\approx\begin{pmatrix}0.6857&amp;0.1857\\0.3143&amp;-0.1857\end{pmatrix}. \]</p>
+<p>\[ \begin{gathered} P=\begin{pmatrix}1&amp;1\\1.693&amp;-3.693\end{pmatrix},\qquad D=\begin{pmatrix}17.385&amp;0\\0&amp;6.615\end{pmatrix},\\ P^{-1}\approx\begin{pmatrix}0.6857&amp;0.1857\\0.3143&amp;-0.1857\end{pmatrix}. \end{gathered} \]</p>
 <ol>
 <li><strong>Coordenadas en la base propia.</strong>
 <p>\[ P^{-1}\mathbf x\approx\begin{pmatrix}0.6857\cdot10+0.1857\cdot6\\0.3143\cdot10-0.1857\cdot6\end{pmatrix}=\begin{pmatrix}7.971\\2.029\end{pmatrix}. \]</p>
@@ -132,7 +132,7 @@ Es decir, \(\mathbf x\approx7.971\,\mathbf v_1+2.029\,\mathbf v_2\): la receta e
 <p>\[ DP^{-1}\mathbf x\approx\begin{pmatrix}17.385\cdot7.971\\6.615\cdot2.029\end{pmatrix}=\begin{pmatrix}138.58\\13.42\end{pmatrix}. \]</p>
 El proceso multiplica la parte de \(\mathbf v_1\) por \(17.385\) y la parte de \(\mathbf v_2\) por \(6.615\), cada una por su lado.</li>
 <li><strong>Vuelta a gramos de soluto.</strong>
-<p>\[ PDP^{-1}\mathbf x\approx138.58\begin{pmatrix}1\\1.693\end{pmatrix}+13.42\begin{pmatrix}1\\-3.693\end{pmatrix}=\begin{pmatrix}152\\185\end{pmatrix}. \]</p></li>
+<p>\[ \begin{aligned} PDP^{-1}\mathbf x&\approx138.58\begin{pmatrix}1\\1.693\end{pmatrix}+13.42\begin{pmatrix}1\\-3.693\end{pmatrix}\\ &=\begin{pmatrix}152\\185\end{pmatrix}. \end{aligned} \]</p></li>
 </ol>
 <p>Comprobación directa: \(M\mathbf x=(14\cdot10+2\cdot6,\ 12.5\cdot10+10\cdot6)=(152,\ 185)\). Para una sola aplicación del proceso, los tres productos son más trabajo que uno; la ventaja aparecerá en la sección 6.3, cuando el proceso se repita muchas veces.</p>
 </dd></dl>
@@ -170,7 +170,7 @@ El proceso multiplica la parte de \(\mathbf v_1\) por \(17.385\) y la parte de \
 <p>Describe todas las matrices \(P\) que diagonalizan \(A=\begin{pmatrix}4&amp;0\\1&amp;2\end{pmatrix}\). ¿Qué matrices \(P\) diagonalizan \(A^{-1}\)?</p>
 <dl><dt>Solución</dt><dd>
 <p>\(A\) es triangular, con autovalores \(4\) y \(2\). \(A-4I=\begin{pmatrix}0&amp;0\\1&amp;-2\end{pmatrix}\) da \(x=2y\): \(E(4)=\mathcal L\{(2,1)\}\). \(A-2I=\begin{pmatrix}2&amp;0\\1&amp;0\end{pmatrix}\) da \(x=0\): \(E(2)=\mathcal L\{(0,1)\}\). Las matrices que diagonalizan \(A\) son</p>
-<p>\[ P=\begin{pmatrix}2s&amp;0\\s&amp;t\end{pmatrix}\ \ \Big(D=\begin{pmatrix}4&amp;0\\0&amp;2\end{pmatrix}\Big)\quad\text{o}\quad P=\begin{pmatrix}0&amp;2s\\t&amp;s\end{pmatrix}\ \ \Big(D=\begin{pmatrix}2&amp;0\\0&amp;4\end{pmatrix}\Big), \]</p>
+<p>\[ P=\begin{pmatrix}2s&amp;0\\s&amp;t\end{pmatrix}\ \text{ con }\ D=\begin{pmatrix}4&amp;0\\0&amp;2\end{pmatrix}, \]</p><p>o bien, cambiando el orden,</p><p>\[ P=\begin{pmatrix}0&amp;2s\\t&amp;s\end{pmatrix}\ \text{ con }\ D=\begin{pmatrix}2&amp;0\\0&amp;4\end{pmatrix}, \]</p>
 <p>con \(s,t\neq0\). Como \(A^{-1}\) tiene los mismos autovectores (Teorema 6.1.2), las mismas matrices \(P\) la diagonalizan, con \(D^{-1}\) en lugar de \(D\): \(A^{-1}=PD^{-1}P^{-1}\).</p>
 </dd></dl>
 </div>
@@ -188,7 +188,7 @@ El proceso multiplica la parte de \(\mathbf v_1\) por \(17.385\) y la parte de \
 <ol>
 <li>\(d_A(\lambda)=(1-\lambda)^3\big[(1-\lambda)^2-1\big]=(1-\lambda)^3\,\lambda\,(\lambda-2)\). Autovalores: \(1\) (triple), \(0\) y \(2\). Como \(0\) es autovalor, \(A\) no es invertible.</li>
 <li>\(A-I\) tiene solo dos filas no nulas, \((0,0,0,0,1)\) y \((0,0,0,1,0)\): rango 2, así que \(\mathrm{MG}(1)=5-2=3=\mathrm{MA}(1)\), con \(E(1)=\mathcal L\{\mathbf e_1,\mathbf e_2,\mathbf e_3\}\). \(E(0)\): \(x_1=x_2=x_3=0\), \(x_4+x_5=0\), así que \(E(0)=\mathcal L\{(0,0,0,1,-1)\}\). \(E(2)\): \(x_1=x_2=x_3=0\), \(x_4=x_5\), así que \(E(2)=\mathcal L\{(0,0,0,1,1)\}\). Todas las multiplicidades coinciden: es diagonalizable.</li>
-<li>\[ P=\begin{pmatrix}1&amp;0&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0&amp;0\\0&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;-1&amp;1\end{pmatrix},\qquad D=\begin{pmatrix}1&amp;&amp;&amp;&amp;\\&amp;1&amp;&amp;&amp;\\&amp;&amp;1&amp;&amp;\\&amp;&amp;&amp;0&amp;\\&amp;&amp;&amp;&amp;2\end{pmatrix}. \]</li>
+<li>\[ \begin{gathered} P=\begin{pmatrix}1&amp;0&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0&amp;0\\0&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;-1&amp;1\end{pmatrix},\\ D=\begin{pmatrix}1&amp;&amp;&amp;&amp;\\&amp;1&amp;&amp;&amp;\\&amp;&amp;1&amp;&amp;\\&amp;&amp;&amp;0&amp;\\&amp;&amp;&amp;&amp;2\end{pmatrix}. \end{gathered} \]</li>
 </ol>
 </dd></dl>
 </div>

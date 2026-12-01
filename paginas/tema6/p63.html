@@ -28,7 +28,7 @@
 </div>
 <dl><dt>Demostración</dt><dd>
 <p>En el producto de \(k\) copias de \(PDP^{-1}\), cada \(P^{-1}\) queda junto a la \(P\) de la copia siguiente, y se anulan:</p>
-<p>\[ A^k=(PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})=PD\,(P^{-1}P)\,D\,(P^{-1}P)\cdots D\,P^{-1}=PD^kP^{-1}. \]</p>
+<p>\[ \begin{aligned} A^k&=(PDP^{-1})(PDP^{-1})\cdots(PDP^{-1})\\ &=PD\,(P^{-1}P)\,D\,(P^{-1}P)\cdots D\,P^{-1}\\ &=PD^kP^{-1}. \end{aligned} \]</p>
 <p>La segunda fórmula se obtiene aplicando \(A^k\) a \(\mathbf x\) y usando que \(A^k\mathbf v_i=\lambda_i^k\mathbf v_i\) (Teorema 6.1.2). \(\blacksquare\)</p>
 </dd></dl>
 
@@ -46,7 +46,7 @@
 <p>Solo hay que elevar los autovalores a la quinta:</p>
 <p>\[ D^5\approx\begin{pmatrix}1\,588\,159&amp;0\\0&amp;12\,665\end{pmatrix}. \]</p>
 <p>Por el Teorema 6.3.1,</p>
-<p>\[ \begin{aligned} M^5\mathbf x&amp;\approx7.971\cdot1\,588\,159\,\mathbf v_1+2.029\cdot12\,665\,\mathbf v_2\\ &amp;\approx12\,659\,417\begin{pmatrix}1\\1.693\end{pmatrix}+25\,695\begin{pmatrix}1\\-3.693\end{pmatrix}\approx\begin{pmatrix}12\,685\,112\\21\,332\,225\end{pmatrix}. \end{aligned} \]</p>
+<p>\[ \begin{aligned} M^5\mathbf x&amp;\approx7.971\cdot1\,588\,159\,\mathbf v_1+2.029\cdot12\,665\,\mathbf v_2\\ &amp;\approx12\,659\,417\begin{pmatrix}1\\1.693\end{pmatrix}+25\,695\begin{pmatrix}1\\-3.693\end{pmatrix}\\ &amp;\approx\begin{pmatrix}12\,685\,112\\21\,332\,225\end{pmatrix}. \end{aligned} \]</p>
 <p>(Es el mismo resultado que multiplicar \(M\) cinco veces, pero con un solo producto de matrices en lugar de cinco.)</p>
 <p><em>Análisis a largo plazo.</em> Los dos autovalores son mayores que 1, así que las cantidades crecen sin límite: el proceso repetido es <strong>inestable</strong>. Además, como \(\lambda_1\) es mucho mayor que \(\lambda_2\), la parte de \(\mathbf v_1\) domina enseguida: tras cinco pasos, la proporción de solutos es \(21\,332\,225/12\,685\,112\approx1.682\), ya muy cerca de la del autovector dominante, \(1.693\). Repetir el proceso «olvida» la receta inicial y lleva cualquier mezcla a la proporción del autovector dominante.</p>
 </dd></dl>
