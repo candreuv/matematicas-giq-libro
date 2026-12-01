@@ -1,0 +1,234 @@
+<p>Fórmulas y resultados de consulta rápida, ordenados por temas. Cada apartado enlaza con el tema en el que se estudia y las secciones indicadas entre paréntesis contienen las demostraciones y los ejemplos.</p>
+
+<h2>Bloque 0: Introducción</h2>
+
+<h3>Tema 1. <a href="/@go/page/175319">Conjuntos y lógica</a></h3>
+<ul>
+<li>\(A\cup B=\{x:\ x\in A\ \text{o}\ x\in B\}\), \(A\cap B=\{x:\ x\in A\ \text{y}\ x\in B\}\), \(A-B=\{x\in A:\ x\notin B\}\) (1.1).</li>
+<li>Leyes de De Morgan: \((A\cup B)^c=A^c\cap B^c\), \((A\cap B)^c=A^c\cup B^c\).</li>
+<li>Cardinales: \(|A\cup B|=|A|+|B|-|A\cap B|\), \(|A\times B|=|A|\,|B|\), \(|\mathcal P(A)|=2^{|A|}\).</li>
+<li>Inducción (1.2): si \(P(1)\) es cierta y \(P(n)\Rightarrow P(n+1)\), entonces \(P(n)\) es cierta para todo \(n\in\mathbb N\).</li>
+<li>Contrarrecíproco: \((p\Rightarrow q)\iff(\neg q\Rightarrow\neg p)\).</li>
+</ul>
+<p>Sumas notables:</p>
+<p>\[ \sum_{k=1}^{n}k=\frac{n(n+1)}2,\qquad\sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}6, \]</p>
+<p>\[ \sum_{k=1}^{n}k^3=\Big(\frac{n(n+1)}2\Big)^2. \]</p>
+
+<h3>Tema 2. <a href="/@go/page/175320">Números complejos</a></h3>
+<ul>
+<li>\(i^2=-1\); \(z=a+bi\), \(\operatorname{Re}z=a\), \(\operatorname{Im}z=b\), \(\bar z=a-bi\) (2.1, 2.2).</li>
+<li>Módulo y argumento: \(|z|=\sqrt{a^2+b^2}\), \(\tan\theta=\frac ba\) (eligiendo el cuadrante de \((a,b)\)).</li>
+<li>Formas: \(z=a+bi=r(\cos\theta+i\operatorname{sen}\theta)=re^{i\theta}\), con \(a=r\cos\theta\), \(b=r\operatorname{sen}\theta\).</li>
+<li>Fórmula de Euler: \(e^{i\theta}=\cos\theta+i\operatorname{sen}\theta\); \(e^{i\pi}+1=0\).</li>
+<li>\(z\bar z=|z|^2\), \(\ \frac1z=\frac{\bar z}{|z|^2}\), \(\ |zw|=|z|\,|w|\), \(\ |z+w|\le|z|+|w|\).</li>
+<li>Producto y cociente: \(r_1e^{i\theta_1}\cdot r_2e^{i\theta_2}=r_1r_2\,e^{i(\theta_1+\theta_2)}\), \(\ \frac{r_1e^{i\theta_1}}{r_2e^{i\theta_2}}=\frac{r_1}{r_2}e^{i(\theta_1-\theta_2)}\).</li>
+<li>De Moivre (2.3): \((re^{i\theta})^n=r^ne^{in\theta}\).</li>
+<li>Raíces \(n\)-ésimas de \(z=re^{i\theta}\): \(\ w_k=\sqrt[n]r\,e^{i(\theta+2k\pi)/n}\), \(k=0,1,\dots,n-1\).</li>
+<li>Logaritmo principal: \(\operatorname{Ln}z=\ln|z|+i\operatorname{Arg}z\); potencia compleja \(z^w=e^{w\operatorname{Ln}z}\).</li>
+<li>\(\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2\), \(\ \operatorname{sen}\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}\).</li>
+</ul>
+
+<h2>Bloque I: Álgebra lineal</h2>
+
+<h3>Tema 3. <a href="/@go/page/175321">Matrices, determinantes y sistemas</a></h3>
+<ul>
+<li>Producto: \((AB)_{ij}=\sum_kA_{ik}B_{kj}\); en general \(AB\ne BA\) (3.1).</li>
+<li>\((A+B)^T=A^T+B^T\), \(\ (AB)^T=B^TA^T\), \(\ (AB)^{-1}=B^{-1}A^{-1}\), \(\ (A^T)^{-1}=(A^{-1})^T\).</li>
+<li>Orden 2: \(\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc\) y \(\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}\) (3.2, 3.4).</li>
+<li>Laplace por la fila \(i\): \(\det A=\sum_j a_{ij}A_{ij}\), con \(A_{ij}=(-1)^{i+j}M_{ij}\).</li>
+<li>\(\det(AB)=\det A\det B\), \(\ \det A^T=\det A\), \(\ \det(\lambda A)=\lambda^n\det A\), \(\ \det A^{-1}=\frac1{\det A}\); el determinante de una matriz triangular es el producto de la diagonal.</li>
+<li>Inversa: \(A^{-1}=\frac1{\det A}\operatorname{adj}(A)^T\); o bien \((A\,|\,I)\sim(I\,|\,A^{-1})\) por Gauss-Jordan.</li>
+<li>Rouché-Frobenius (3.3): \(\operatorname{rg}A\neq\operatorname{rg}(A|b)\Rightarrow\) SI; \(\operatorname{rg}A=\operatorname{rg}(A|b)=n\Rightarrow\) SCD; \(\operatorname{rg}A=\operatorname{rg}(A|b)&lt;n\Rightarrow\) SCI con \(n-\operatorname{rg}A\) grados de libertad.</li>
+<li>Cramer: \(x_j=\frac{\det A_j}{\det A}\), donde \(A_j\) es \(A\) con la columna \(j\) sustituida por \(b\).</li>
+<li>\(A\) (\(n\times n\)) invertible \(\iff\det A\neq0\iff\operatorname{rg}A=n\iff Ax=0\) solo tiene la solución trivial.</li>
+</ul>
+
+<h3>Tema 4. <a href="/@go/page/175322">Espacios vectoriales</a></h3>
+<ul>
+<li>Criterio de subespacio (4.1): \(F\neq\emptyset\) y \(\alpha u+\beta v\in F\) para todo \(u,v\in F\) y escalares \(\alpha,\beta\).</li>
+<li>\(v_1,\dots,v_k\) LI \(\iff\operatorname{rg}(v_1\,\cdots\,v_k)=k\); \(\ n\) vectores de \(\mathbb R^n\) forman base \(\iff\det(v_1\,\cdots\,v_n)\neq0\) (4.3).</li>
+<li>\(\dim\langle v_1,\dots,v_k\rangle=\operatorname{rg}(v_1\,\cdots\,v_k)\); \(\ \dim\operatorname{Col}(A)=\operatorname{rg}A\).</li>
+<li>Subespacio con \(m\) ecuaciones implícitas independientes en \(\mathbb R^n\): dimensión \(n-m\).</li>
+<li>Fórmula de Grassmann: \(\dim(F+G)=\dim F+\dim G-\dim(F\cap G)\).</li>
+<li>Dimensiones: \(\dim\mathbb R^n=n\), \(\dim\mathbb R_{m\times n}=mn\), \(\dim\mathcal P_n=n+1\).</li>
+</ul>
+
+<h3>Tema 5. <a href="/@go/page/175323">Aplicaciones lineales</a></h3>
+<ul>
+<li>Linealidad (5.1): \(f(\alpha u+\beta v)=\alpha f(u)+\beta f(v)\); en particular \(f(0)=0\).</li>
+<li>Matriz asociada (5.2): columnas \(=\) coordenadas de \(f(e_1),\dots,f(e_n)\); \(f(x)=Ax\).</li>
+<li>\(\operatorname{Ker}f=\operatorname{Nul}A\), \(\ \operatorname{Im}f=\operatorname{Col}A\), \(\ \dim\operatorname{Im}f=\operatorname{rg}A\).</li>
+<li>Teorema de las dimensiones: \(\dim V=\dim\operatorname{Ker}f+\dim\operatorname{Im}f\).</li>
+<li>\(f\) inyectiva \(\iff\operatorname{Ker}f=\{0\}\); \(\ f\) suprayectiva \(\iff\operatorname{rg}A=\dim W\).</li>
+<li>Cambio de base (5.3): \([x]_{B'}=P_{B\to B'}[x]_B\), con \(P_{B'\to B}=P_{B\to B'}^{-1}\).</li>
+<li>Matriz en otra base: \(A'=P^{-1}AP\), donde las columnas de \(P\) son los vectores de la nueva base.</li>
+<li>Operaciones: \(M(f+g)=M(f)+M(g)\), \(\ M(\lambda f)=\lambda M(f)\), \(\ M(g\circ f)=M(g)M(f)\), \(\ M(f^{-1})=M(f)^{-1}\).</li>
+</ul>
+
+<h3>Tema 6. <a href="/@go/page/175324">Autovalores y diagonalización</a></h3>
+<ul>
+<li>\(Av=\lambda v\), \(v\neq0\); \(\ p(\lambda)=\det(A-\lambda I)=0\); \(\ V_\lambda=\operatorname{Ker}(A-\lambda I)\) (6.1).</li>
+<li>Orden 2: \(p(\lambda)=\lambda^2-\operatorname{tr}(A)\,\lambda+\det A\).</li>
+<li>\(\operatorname{tr}A=\sum\lambda_i\), \(\ \det A=\prod\lambda_i\); los autovalores de una matriz triangular son los de la diagonal.</li>
+<li>\(A^k\), \(A^{-1}\), \(A+cI\) tienen autovalores \(\lambda^k\), \(\frac1\lambda\), \(\lambda+c\) con los mismos autovectores.</li>
+<li>\(1\le m_g(\lambda)=n-\operatorname{rg}(A-\lambda I)\le m_a(\lambda)\).</li>
+<li>Diagonalizable (6.2) \(\iff\) hay \(n\) autovectores LI \(\iff m_g(\lambda)=m_a(\lambda)\) para todo \(\lambda\) (y todas las raíces son reales, si se trabaja en \(\mathbb R\)). Con \(n\) autovalores distintos, siempre lo es.</li>
+<li>\(A=PDP^{-1}\): \(D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\), \(P=(v_1\,\cdots\,v_n)\).</li>
+<li>Funciones (6.3): \(A^k=PD^kP^{-1}\), \(\ e^{At}=Pe^{Dt}P^{-1}\), \(\ f(A)=P\,f(D)\,P^{-1}\).</li>
+<li>Recurrencia \(x_{k+1}=Ax_k\): \(x_k=c_1\lambda_1^kv_1+\dots+c_n\lambda_n^kv_n\); estable si todos los \(|\lambda_i|&lt;1\).</li>
+<li>Cadena de Markov: el equilibrio es el autovector de \(\lambda=1\) con componentes que suman 1.</li>
+</ul>
+
+<h3>Tema 7. <a href="/@go/page/175325">Espacios euclídeos</a></h3>
+<ul>
+<li>Producto escalar usual: \(\langle u,v\rangle=u^Tv=\sum u_iv_i\); con matriz de Gram, \(\langle x,y\rangle=x^TGy\) (7.1).</li>
+<li>En \(\mathbb C^n\): \(\langle u,v\rangle=\sum u_i\bar v_i\).</li>
+<li>\(\|v\|=\sqrt{\langle v,v\rangle}\), \(\ d(u,v)=\|u-v\|\), \(\ \cos\theta=\frac{\langle u,v\rangle}{\|u\|\,\|v\|}\).</li>
+<li>Cauchy-Schwarz: \(|\langle u,v\rangle|\le\|u\|\,\|v\|\); triangular: \(\|u+v\|\le\|u\|+\|v\|\).</li>
+<li>Pitágoras (7.3): \(u\perp v\Rightarrow\|u+v\|^2=\|u\|^2+\|v\|^2\).</li>
+<li>Paralelogramo: \(\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2\).</li>
+<li>Proyección sobre \(u\) (7.2): \(\operatorname{proy}_u(v)=\frac{\langle v,u\rangle}{\langle u,u\rangle}\,u\).</li>
+<li>Proyección sobre \(F\) con base ortogonal \(\{u_1,\dots,u_k\}\): \(\ p_F(v)=\sum_i\frac{\langle v,u_i\rangle}{\langle u_i,u_i\rangle}u_i\).</li>
+<li>Gram-Schmidt: \(u_1=v_1\), \(\ u_k=v_k-\sum_{i&lt;k}\frac{\langle v_k,u_i\rangle}{\langle u_i,u_i\rangle}u_i\).</li>
+<li>Complemento ortogonal: \(\dim F+\dim F^\perp=n\); \(\ \operatorname{Col}(A)^\perp=\operatorname{Nul}(A^T)\).</li>
+<li>Distancia a un subespacio: \(d(v,F)=\|v-p_F(v)\|\). Distancia de un punto a un plano \(ax+by+cz=d\): \(\ \frac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}\).</li>
+<li>Matriz ortogonal: \(Q^TQ=I\), \(Q^{-1}=Q^T\), conserva normas y ángulos.</li>
+</ul>
+
+<h3>Tema 8. <a href="/@go/page/175326">Mínimos cuadrados</a></h3>
+<ul>
+<li>Ecuaciones normales (8.1): \(A^TA\,x=A^Tb\); si las columnas de \(A\) son LI, \(x^*=(A^TA)^{-1}A^Tb\).</li>
+<li>Residuo \(r=b-Ax^*\perp\operatorname{Col}(A)\); matriz de proyección \(P=A(A^TA)^{-1}A^T\).</li>
+<li>Recta \(y=C+Dt\) (8.2): \(\ D=\frac{\sum(t_i-\bar t)(y_i-\bar y)}{\sum(t_i-\bar t)^2}\), \(\ C=\bar y-D\bar t\).</li>
+<li>Proporcionalidad \(y=kx\): \(k=\frac{\sum x_iy_i}{\sum x_i^2}\).</li>
+<li>Linealizaciones: \(y=ae^{bt}\Rightarrow\ln y=\ln a+bt\); \(\ y=ax^b\Rightarrow\ln y=\ln a+b\ln x\); Arrhenius: \(\ln k=\ln A-\frac{E_a}R\cdot\frac1T\).</li>
+</ul>
+
+<h2>Bloque II: Cálculo diferencial e integral</h2>
+
+<h3>Tema 9. <a href="/@go/page/175327">Sucesiones y series</a></h3>
+<ul>
+<li>Progresión aritmética (9.1): \(a_n=a_1+(n-1)d\), \(\ S_n=\frac{n(a_1+a_n)}2\).</li>
+<li>Progresión geométrica: \(a_n=a_1r^{n-1}\), \(\ S_n=a_1\frac{1-r^n}{1-r}\) (\(r\neq1\)).</li>
+<li>Ecuación en diferencias \(a_{n+2}=pa_{n+1}+qa_n\) (9.2): con raíces distintas \(r_1,r_2\) de \(r^2=pr+q\), \(a_n=c_1r_1^n+c_2r_2^n\); con raíz doble \(r\), \(a_n=(c_1+c_2n)r^n\).</li>
+<li>Fibonacci: \(F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\), \(\varphi=\frac{1+\sqrt5}2\), \(\psi=\frac{1-\sqrt5}2\).</li>
+<li>Jerarquía de infinitos (\(n\to\infty\)): \(\ln n\ll n^p\ll a^n\ll n!\ll n^n\) (\(p&gt;0\), \(a&gt;1\)) (9.4).</li>
+<li>Stolz: \(\lim\frac{a_n}{b_n}=\lim\frac{a_{n+1}-a_n}{b_{n+1}-b_n}\) (\(b_n\) monótona y divergente).</li>
+<li>Número \(e\) (9.5): \(\lim\big(1+\frac1n\big)^n=e\), \(\ \lim\big(1+\frac xn\big)^n=e^x\).</li>
+<li>Tipo \(1^\infty\): si \(a_n\to1\) y \(b_n\to\infty\), \(\ \lim a_n^{b_n}=e^{\lim b_n(a_n-1)}\).</li>
+<li>Capitalización continua: \(C(t)=C_0e^{rt}\).</li>
+<li>Serie geométrica (9.6): \(\sum_{k=0}^{\infty}ar^k=\frac a{1-r}\) si \(|r|&lt;1\).</li>
+<li>Condición necesaria: si \(\sum a_n\) converge, \(a_n\to0\).</li>
+<li>Serie \(p\)-armónica (9.7): \(\sum\frac1{n^p}\) converge \(\iff p&gt;1\).</li>
+<li>Cociente y raíz: \(L=\lim\frac{a_{n+1}}{a_n}\) o \(L=\lim\sqrt[n]{a_n}\); converge si \(L&lt;1\), diverge si \(L&gt;1\), no decide si \(L=1\).</li>
+<li>Comparación por paso al límite: si \(\frac{a_n}{b_n}\to L\in(0,\infty)\), las dos series tienen el mismo carácter.</li>
+<li>Leibniz (9.8): si \(b_n\downarrow0\), \(\sum(-1)^nb_n\) converge y \(|S-S_n|\le b_{n+1}\).</li>
+</ul>
+
+<h3>Tema 10. <a href="/@go/page/175328">Funciones, límites y continuidad</a></h3>
+<p>Exponenciales y logaritmos (10.2): \(\log_a(xy)=\log_ax+\log_ay\), \(\ \log_ax^p=p\log_ax\), \(\ \log_ax=\frac{\ln x}{\ln a}\), \(\ a^x=e^{x\ln a}\).</p>
+<p>Trigonometría:</p>
+<p>\[ \operatorname{sen}^2x+\cos^2x=1,\qquad1+\tan^2x=\sec^2x, \]</p>
+<p>\[ \operatorname{sen}2x=2\operatorname{sen}x\cos x,\qquad\cos2x=\cos^2x-\operatorname{sen}^2x, \]</p>
+<p>\[ \operatorname{sen}^2x=\frac{1-\cos2x}2,\qquad\cos^2x=\frac{1+\cos2x}2, \]</p>
+<p>\[ \operatorname{sen}(a\pm b)=\operatorname{sen}a\cos b\pm\cos a\operatorname{sen}b, \]</p>
+<p>\[ \cos(a\pm b)=\cos a\cos b\mp\operatorname{sen}a\operatorname{sen}b. \]</p>
+<p>Productos: \(\operatorname{sen}A\cos B=\tfrac12[\operatorname{sen}(A-B)+\operatorname{sen}(A+B)]\), \(\operatorname{sen}A\operatorname{sen}B=\tfrac12[\cos(A-B)-\cos(A+B)]\), \(\cos A\cos B=\tfrac12[\cos(A-B)+\cos(A+B)]\).</p>
+<p>Hiperbólicas: \(\cosh x=\frac{e^x+e^{-x}}2\), \(\operatorname{senh}x=\frac{e^x-e^{-x}}2\), \(\cosh^2x-\operatorname{senh}^2x=1\).</p>
+<p>Límites fundamentales (10.3):</p>
+<p>\[ \begin{gathered}\lim_{x\to0}\frac{\operatorname{sen}x}x=1,\qquad\lim_{x\to0}\frac{e^x-1}x=1,\\ \lim_{x\to0}\frac{\ln(1+x)}x=1,\qquad\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.\end{gathered} \]</p>
+<p>Infinitésimos equivalentes (\(u\to0\)): \(\operatorname{sen}u\sim\tan u\sim\arctan u\sim\operatorname{arcsen}u\sim u\), \(\ e^u-1\sim\ln(1+u)\sim u\), \(\ 1-\cos u\sim\frac{u^2}2\), \(\ (1+u)^p-1\sim pu\).</p>
+<ul>
+<li>Asíntota oblicua \(y=mx+n\): \(m=\lim\frac{f(x)}x\), \(n=\lim\,(f(x)-mx)\).</li>
+<li>L'Hôpital: en \(\frac00\) o \(\frac\infty\infty\), \(\lim\frac fg=\lim\frac{f'}{g'}\) si este existe.</li>
+<li>Continuidad (10.4): \(\lim_{x\to a}f(x)=f(a)\).</li>
+<li>Bolzano (10.5): \(f\) continua en \([a,b]\) y \(f(a)f(b)&lt;0\Rightarrow\exists c\in(a,b)\) con \(f(c)=0\). La bisección reduce el error a la mitad en cada paso: tras \(n\) pasos, error \(\le\frac{b-a}{2^n}\).</li>
+</ul>
+
+<h3>Tema 11. <a href="/@go/page/175329">Funciones de varias variables</a></h3>
+<ul>
+<li>Curvas de nivel (11.1): \(f(x,y)=k\); superficies de nivel: \(f(x,y,z)=k\).</li>
+<li>Rectas y curvas paramétricas (11.3): recta \(r(t)=P+t\,v\); circunferencia \((a+R\cos t,\ b+R\operatorname{sen}t)\); elipse \((a\cos t,\ b\operatorname{sen}t)\); hélice \((\cos t,\operatorname{sen}t,ct)\).</li>
+<li>Velocidad: \(r'(t)=(x'(t),y'(t))\); rapidez \(\|r'(t)\|\).</li>
+<li>Polares (11.4): \(x=r\cos\theta\), \(y=r\operatorname{sen}\theta\), \(r^2=x^2+y^2\), \(\tan\theta=\frac yx\).</li>
+<li>Límites (11.5): si dos caminos dan límites distintos, el límite no existe. Para probar que existe y vale \(L\), basta \(|f(r\cos\theta,r\operatorname{sen}\theta)-L|\le g(r)\to0\), independiente de \(\theta\).</li>
+</ul>
+
+<h3>Tema 12. <a href="/@go/page/175330">Derivación en una variable y Taylor</a></h3>
+<ul>
+<li>Derivada (12.1): \(f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h\); tangente: \(y=f(a)+f'(a)(x-a)\); normal: \(y=f(a)-\frac1{f'(a)}(x-a)\).</li>
+<li>Reglas (12.2): \((fg)'=f'g+fg'\), \(\big(\frac fg\big)'=\frac{f'g-fg'}{g^2}\), \((f\circ g)'(x)=f'(g(x))\,g'(x)\), \((f^{-1})'(y)=\frac1{f'(x)}\) con \(y=f(x)\).</li>
+<li>Derivación logarítmica: \(y=u^v\Rightarrow\frac{y'}y=v'\ln u+v\frac{u'}u\).</li>
+<li>Diferencial y errores: \(\Delta f\approx f'(a)\,\Delta x\); si \(y=Cx^p\), \(\frac{\Delta y}y\approx p\frac{\Delta x}x\).</li>
+</ul>
+<table class="mt-responsive-table"><thead><tr><th>Función</th><th>Derivada</th><th>Función</th><th>Derivada</th></tr></thead>
+<tbody>
+<tr><td>\(x^p\)</td><td>\(px^{p-1}\)</td><td>\(\operatorname{sen}x\)</td><td>\(\cos x\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(\cos x\)</td><td>\(-\operatorname{sen}x\)</td></tr>
+<tr><td>\(a^x\)</td><td>\(a^x\ln a\)</td><td>\(\tan x\)</td><td>\(\sec^2x\)</td></tr>
+<tr><td>\(\ln|x|\)</td><td>\(\frac1x\)</td><td>\(\arctan x\)</td><td>\(\frac1{1+x^2}\)</td></tr>
+<tr><td>\(\log_ax\)</td><td>\(\frac1{x\ln a}\)</td><td>\(\operatorname{arcsen}x\)</td><td>\(\frac1{\sqrt{1-x^2}}\)</td></tr>
+<tr><td>\(\operatorname{senh}x\)</td><td>\(\cosh x\)</td><td>\(\arccos x\)</td><td>\(-\frac1{\sqrt{1-x^2}}\)</td></tr>
+<tr><td>\(\cosh x\)</td><td>\(\operatorname{senh}x\)</td><td>\(\sqrt x\)</td><td>\(\frac1{2\sqrt x}\)</td></tr>
+</tbody></table>
+<ul>
+<li>Valor medio (12.3): \(f(b)-f(a)=f'(c)(b-a)\) para algún \(c\in(a,b)\).</li>
+<li>Extremos (12.4): \(f'(a)=0\) y \(f''(a)&gt;0\Rightarrow\) mínimo; \(f''(a)&lt;0\Rightarrow\) máximo. \(f''&gt;0\): convexa; \(f''&lt;0\): cóncava.</li>
+<li>Taylor (12.5): \(P_n(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k\).</li>
+<li>Resto de Lagrange: \(R_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}\), con \(c\) entre \(a\) y \(x\).</li>
+<li>Radio de convergencia (12.6): \(R=\lim\big|\frac{c_n}{c_{n+1}}\big|\) o \(\frac1R=\lim\sqrt[n]{|c_n|}\).</li>
+</ul>
+<p>Desarrollos de Maclaurin:</p>
+<p>\[ e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},\qquad\frac1{1-x}=\sum_{n=0}^{\infty}x^n\ (|x|&lt;1), \]</p>
+<p>\[ \operatorname{sen}x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{(2n+1)!},\qquad\cos x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n}}{(2n)!}, \]</p>
+<p>\[ \ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}x^n}{n}\ \ (-1&lt;x\le1), \]</p>
+<p>\[ \arctan x=\sum_{n=0}^{\infty}\frac{(-1)^nx^{2n+1}}{2n+1}\ \ (|x|\le1), \]</p>
+<p>\[ (1+x)^p=\sum_{n=0}^{\infty}\binom pn x^n\ \ (|x|&lt;1). \]</p>
+
+<h3>Tema 13. <a href="/@go/page/175331">Derivación en varias variables</a></h3>
+<ul>
+<li>Derivadas parciales (13.1): \(f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}h\); Schwarz: \(f_{xy}=f_{yx}\) si son continuas.</li>
+<li>Hessiana: \(H=\begin{pmatrix}f_{xx}&amp;f_{xy}\\f_{yx}&amp;f_{yy}\end{pmatrix}\).</li>
+<li>Regla de la cadena (13.2): si \(z=f(x,y)\), \(x=x(t)\), \(y=y(t)\): \(\ \frac{dz}{dt}=f_x\frac{dx}{dt}+f_y\frac{dy}{dt}\).</li>
+<li>Derivación implícita: \(F(x,y)=0\Rightarrow y'=-\frac{F_x}{F_y}\); \(\ F(x,y,z)=0\Rightarrow z_x=-\frac{F_x}{F_z}\), \(z_y=-\frac{F_y}{F_z}\).</li>
+<li>Gradiente (13.3): \(\nabla f=(f_x,f_y)\); derivada direccional \(D_uf=\nabla f\cdot u\) (\(\|u\|=1\)); máximo crecimiento \(\|\nabla f\|\) en la dirección de \(\nabla f\).</li>
+<li>Plano tangente: \(z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\).</li>
+<li>Plano tangente a \(F(x,y,z)=0\) en \(P\): \(\nabla F(P)\cdot(X-P)=0\).</li>
+<li>Diferencial total y errores: \(\Delta f\approx f_x\,\Delta x+f_y\,\Delta y\).</li>
+<li>Extremos (13.4): \(\nabla f=0\); con \(D=f_{xx}f_{yy}-f_{xy}^2\): \(D&gt;0,f_{xx}&gt;0\Rightarrow\) mínimo; \(D&gt;0,f_{xx}&lt;0\Rightarrow\) máximo; \(D&lt;0\Rightarrow\) punto de silla; \(D=0\): no decide.</li>
+<li>Lagrange: extremos de \(f\) sujeta a \(g=0\): \(\ \nabla f=\lambda\nabla g\), \(g=0\).</li>
+</ul>
+
+<h3>Tema 14. <a href="/@go/page/175332">Integración</a></h3>
+<ul>
+<li>Riemann (14.1): \(\int_a^bf(x)\,dx=\lim\sum_kf(x_k^*)\Delta x_k\); valor medio: \(\bar f=\frac1{b-a}\int_a^bf(x)\,dx\).</li>
+<li>TFC (14.2): \(\frac d{dx}\int_a^xf(t)\,dt=f(x)\); Barrow: \(\int_a^bf(x)\,dx=F(b)-F(a)\) si \(F'=f\).</li>
+<li>Leibniz: \(\frac d{dx}\int_{u(x)}^{v(x)}f(t)\,dt=f(v(x))\,v'(x)-f(u(x))\,u'(x)\).</li>
+<li>Cambio de variable (14.3): \(\int_a^bf(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du\).</li>
+<li>Por partes: \(\int u\,dv=uv-\int v\,du\) (ALPES para elegir \(u\)).</li>
+<li>Simetría: \(\int_{-a}^af=2\int_0^af\) si \(f\) es par; \(\int_{-a}^af=0\) si es impar.</li>
+</ul>
+<table class="mt-responsive-table"><thead><tr><th>Integral</th><th>Primitiva</th></tr></thead>
+<tbody>
+<tr><td>\(\int u^p\,u'\,dx\ (p\ne-1)\)</td><td>\(\frac{u^{p+1}}{p+1}\)</td></tr>
+<tr><td>\(\int\frac{u'}u\,dx\)</td><td>\(\ln|u|\)</td></tr>
+<tr><td>\(\int e^uu'\,dx\)</td><td>\(e^u\)</td></tr>
+<tr><td>\(\int a^uu'\,dx\)</td><td>\(\frac{a^u}{\ln a}\)</td></tr>
+<tr><td>\(\int\operatorname{sen}u\,u'\,dx\)</td><td>\(-\cos u\)</td></tr>
+<tr><td>\(\int\cos u\,u'\,dx\)</td><td>\(\operatorname{sen}u\)</td></tr>
+<tr><td>\(\int\sec^2u\,u'\,dx\)</td><td>\(\tan u\)</td></tr>
+<tr><td>\(\int\frac{u'}{1+u^2}\,dx\)</td><td>\(\arctan u\)</td></tr>
+<tr><td>\(\int\frac{u'}{a^2+u^2}\,dx\)</td><td>\(\frac1a\arctan\frac ua\)</td></tr>
+<tr><td>\(\int\frac{u'}{\sqrt{1-u^2}}\,dx\)</td><td>\(\operatorname{arcsen}u\)</td></tr>
+</tbody></table>
+<ul>
+<li>Trigonométricas (14.4): potencia impar de seno o coseno: se separa un factor y se usa \(\operatorname{sen}^2+\cos^2=1\); ambas pares: \(\operatorname{sen}^2x=\frac{1-\cos2x}2\), \(\cos^2x=\frac{1+\cos2x}2\).</li>
+<li>Sustituciones trigonométricas: \(\sqrt{a^2-x^2}\to x=a\operatorname{sen}t\); \(\ \sqrt{a^2+x^2}\to x=a\tan t\); \(\ \sqrt{x^2-a^2}\to x=a\sec t\).</li>
+<li>Fracciones simples: \(\frac{P(x)}{(x-a)(x-b)}=\frac A{x-a}+\frac B{x-b}\); \(\ \frac A{(x-a)^2}\) para raíces dobles; \(\ \frac{Bx+C}{x^2+px+q}\) para factores irreducibles.</li>
+<li>Impropias (14.5): \(\int_1^\infty\frac{dx}{x^p}\) converge \(\iff p&gt;1\); \(\ \int_0^1\frac{dx}{x^p}\) converge \(\iff p&lt;1\).</li>
+<li>Laplace: \(\mathcal L\{f\}(s)=\int_0^\infty e^{-st}f(t)\,dt\); \(\ \mathcal L\{1\}=\frac1s\), \(\mathcal L\{e^{at}\}=\frac1{s-a}\).</li>
+<li>Gauss: \(\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi\).</li>
+<li>Aplicaciones (14.6): área entre curvas \(\int_a^b(f-g)\,dx\); volumen por discos \(\pi\int_a^bf(x)^2\,dx\); por capas \(2\pi\int_a^bx\,f(x)\,dx\); longitud \(\int_a^b\sqrt{1+f'(x)^2}\,dx\).</li>
+<li>Fubini (14.7): \(\iint_{[a,b]\times[c,d]}f\,dA=\int_a^b\!\int_c^df\,dy\,dx=\int_c^d\!\int_a^bf\,dx\,dy\).</li>
+<li>Regiones de tipo I: \(\iint_Df\,dA=\int_a^b\int_{g_1(x)}^{g_2(x)}f\,dy\,dx\). Polares: \(dA=r\,dr\,d\theta\).</li>
+</ul>
