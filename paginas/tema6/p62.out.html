@@ -1,0 +1,210 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Saber que autovectores de autovalores distintos son linealmente independientes.</li>
+<li>Entender la descomposición \(A=PDP^{-1}\) como «cambiar a la base de autovectores, reescalar y volver».</li>
+<li>Decidir si una matriz es diagonalizable comparando las multiplicidades algebraica y geométrica.</li>
+<li>Diagonalizar una matriz: encontrar \(P\) invertible y \(D\) diagonal con \(A=PDP^{-1}\).</li>
+<li>Interpretar un proceso de mezcla como un reescalado independiente de sus «mezclas propias».</li>
+</ul>
+</div>
+
+<h2>Motivación: si hubiera una base de autovectores...</h2>
+
+<p>En la sección anterior encontramos vectores especiales que el proceso solo reescala. Pero la mayoría de los vectores no son autovectores: en el laboratorio, casi ninguna receta está justo en la proporción de un autovector. ¿Podemos aprovechar los autovectores para transformar <em>cualquier</em> vector?</p>
+
+<p>Supongamos que los autovectores \(\mathbf v_1,\dots,\mathbf v_n\) de \(A\) forman una base de \(\mathbb K^n\). Entonces todo vector se escribe \(\mathbf x=\alpha_1\mathbf v_1+\dots+\alpha_n\mathbf v_n\) y, como \(A\) es lineal y cada \(\mathbf v_i\) solo se reescala,</p>
+<p>\[ A\mathbf x=\alpha_1\lambda_1\mathbf v_1+\dots+\alpha_n\lambda_n\mathbf v_n. \nonumber \]</p>
+<p>Es decir: <strong>descomponemos el vector en sus «componentes propias», multiplicamos cada una por su autovalor y volvemos a juntarlas</strong>. Vista en la base de autovectores, la transformación es tan simple como puede ser: un reescalado independiente de cada coordenada. Esta sección responde a dos preguntas: ¿cuándo existe esa base?, y ¿cómo se escribe esta idea con matrices?</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: Jacobi y las órbitas de los planetas</span></h5>
+<p>En 1846, Carl Gustav Jacob Jacobi publicó un método para diagonalizar a mano matrices simétricas, que necesitaba para estudiar las perturbaciones que unos planetas causan en las órbitas de otros. La idea era ingeniosa: aplicar una sucesión de pequeños giros, cada uno de los cuales anula una de las entradas fuera de la diagonal, hasta que la matriz queda prácticamente diagonal. El método cayó en el olvido durante un siglo, porque hacerlo con lápiz y papel era agotador, pero renació en los años cincuenta con los primeros ordenadores, que no se cansan de girar. Hoy los programas que calculan autovalores usan métodos más rápidos, pero el «método de Jacobi» sigue enseñándose y empleándose en ordenadores con muchos procesadores en paralelo.</p>
+</div>
+
+<h2>Autovectores de autovalores distintos son independientes</h2>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): independencia de los autovectores</span></h5>
+<p>Sean \(\mathbf v_1,\dots,\mathbf v_k\) autovectores de \(A\) asociados a autovalores \(\lambda_1,\dots,\lambda_k\) <em>distintos dos a dos</em>. Entonces \(\{\mathbf v_1,\dots,\mathbf v_k\}\) es linealmente independiente.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Por inducción sobre \(k\). Para \(k=1\) es cierto, porque un autovector no es nulo. Supongamos que es cierto para \(k\) autovectores y tomemos \(k+1\), con</p>
+<p>\[ \alpha_1\mathbf v_1+\dots+\alpha_k\mathbf v_k+\alpha_{k+1}\mathbf v_{k+1}=\mathbf 0.\qquad(1) \nonumber \]</p>
+<p>Multiplicando (1) por \(A\) y usando \(A\mathbf v_i=\lambda_i\mathbf v_i\):</p>
+<p>\[ \alpha_1\lambda_1\mathbf v_1+\dots+\alpha_k\lambda_k\mathbf v_k+\alpha_{k+1}\lambda_{k+1}\mathbf v_{k+1}=\mathbf 0.\qquad(2) \nonumber \]</p>
+<p>Multiplicando (1) por \(\lambda_{k+1}\) y restándolo de (2), el último término desaparece:</p>
+<p>\[ \alpha_1(\lambda_1-\lambda_{k+1})\mathbf v_1+\dots+\alpha_k(\lambda_k-\lambda_{k+1})\mathbf v_k=\mathbf 0. \nonumber \]</p>
+<p>Por la hipótesis de inducción, \(\mathbf v_1,\dots,\mathbf v_k\) son LI, así que todos los coeficientes son cero: \(\alpha_i(\lambda_i-\lambda_{k+1})=0\). Como los autovalores son distintos, \(\lambda_i-\lambda_{k+1}\neq0\), luego \(\alpha_1=\dots=\alpha_k=0\). Sustituyendo en (1), \(\alpha_{k+1}\mathbf v_{k+1}=\mathbf 0\), y como \(\mathbf v_{k+1}\neq\mathbf 0\), \(\alpha_{k+1}=0\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Una consecuencia inmediata: <strong>si una matriz \(n\times n\) tiene \(n\) autovalores distintos, sus autovectores (uno por autovalor) forman una base</strong>, porque son \(n\) vectores LI en un espacio de dimensión \(n\) (Teorema 4.3.5). El mismo argumento prueba algo más general: si juntamos bases de los autoespacios de autovalores distintos, el conjunto resultante sigue siendo LI.</p>
+
+<h2>La descomposición \(A=PDP^{-1}\)</h2>
+
+<p>Supongamos que \(\mathcal V=\{\mathbf v_1,\dots,\mathbf v_n\}\) es una base de autovectores, con \(A\mathbf v_i=\lambda_i\mathbf v_i\). Llamamos</p>
+<p>\[ P=\big(\mathbf v_1\ \ \mathbf v_2\ \cdots\ \mathbf v_n\big),\qquad D=\begin{pmatrix}\lambda_1&amp;&amp;\\&amp;\ddots&amp;\\&amp;&amp;\lambda_n\end{pmatrix}. \nonumber \]</p>
+<p>\(P\) tiene los autovectores por columnas y \(D\) es diagonal, con los autovalores <em>en el mismo orden</em>. Con lo visto en la sección 5.3, \(P=(\mathrm{Id})_{\mathcal V\mathcal C}\) es la matriz de cambio de la base de autovectores a la canónica, y \(P^{-1}=(\mathrm{Id})_{\mathcal C\mathcal V}\) hace el cambio contrario. Calcular \(A\mathbf x\) siguiendo la idea de la motivación se hace en tres pasos:</p>
+<ol>
+<li><strong>Pasar a la base de autovectores:</strong> \([\mathbf x]_{\mathcal V}=(\alpha_1,\dots,\alpha_n)^T=P^{-1}\mathbf x\).</li>
+<li><strong>Reescalar cada coordenada por su autovalor:</strong> \((\lambda_1\alpha_1,\dots,\lambda_n\alpha_n)^T=D\,P^{-1}\mathbf x\).</li>
+<li><strong>Volver a la base canónica:</strong> \(\lambda_1\alpha_1\mathbf v_1+\dots+\lambda_n\alpha_n\mathbf v_n=P\,D\,P^{-1}\mathbf x\).</li>
+</ol>
+<p>Como el resultado es \(A\mathbf x\) para todo \(\mathbf x\), concluimos que</p>
+<p>\[ A=P\,D\,P^{-1},\qquad\text{o, equivalentemente,}\qquad AP=PD. \nonumber \]</p>
+<p>La segunda forma se lee columna a columna: la columna \(i\) de \(AP\) es \(A\mathbf v_i\), y la de \(PD\) es \(\lambda_i\mathbf v_i\). Es decir, \(AP=PD\) es simplemente la lista de las \(n\) igualdades \(A\mathbf v_i=\lambda_i\mathbf v_i\) escritas de golpe.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): matrices semejantes y matriz diagonalizable</span></h5>
+<p>Dos matrices \(A,B\in\mathbb K_{n\times n}\) son <strong>semejantes</strong> si existe \(P\) invertible con \(A=PBP^{-1}\). Una matriz \(A\) es <strong>diagonalizable</strong> (en \(\mathbb K\)) si es semejante a una matriz diagonal, es decir, si existen \(P\in\mathbb K_{n\times n}\) invertible y \(D\in\mathbb K_{n\times n}\) diagonal tales que</p>
+<p>\[ A=PDP^{-1}. \nonumber \]</p>
+</div>
+
+<p>Dos matrices semejantes representan la misma aplicación lineal en bases distintas (\(P\) es el cambio de base). Por eso comparten todo lo que no depende de la base:</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): las matrices semejantes tienen el mismo polinomio característico</span></h5>
+<p>Si \(A=PBP^{-1}\), entonces \(d_A=d_B\). En particular, \(A\) y \(B\) tienen los mismos autovalores con las mismas multiplicidades algebraicas, y la misma traza y el mismo determinante.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>\(A-\lambda I=PBP^{-1}-\lambda PP^{-1}=P(B-\lambda I)P^{-1}\). Por la propiedad multiplicativa del determinante, \(\det(A-\lambda I)=\det P\,\det(B-\lambda I)\,\det(P^{-1})=\det(B-\lambda I)\), porque \(\det P\cdot\det P^{-1}=\det(PP^{-1})=1\). \(\blacksquare\)</p>
+</dd></dl>
+
+<h2>¿Cuándo es diagonalizable una matriz?</h2>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{3}\): caracterización de las matrices diagonalizables (I)</span></h5>
+<p>\(A\in\mathbb K_{n\times n}\) es diagonalizable si y solo si existe una base de \(\mathbb K^n\) formada por autovectores de \(A\). En ese caso, \(A=PDP^{-1}\), donde las columnas de \(P\) son los autovectores de la base y la diagonal de \(D\) son los autovalores correspondientes, en el mismo orden.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Si hay una base de autovectores, la construcción anterior da \(A=PDP^{-1}\), con \(P\) invertible porque sus columnas son una base (sección 4.3). Recíprocamente, si \(A=PDP^{-1}\) con \(D=\mathrm{diag}(\lambda_1,\dots,\lambda_n)\), entonces \(AP=PD\), y comparando la columna \(i\), \(A\mathbf p_i=\lambda_i\mathbf p_i\). Como \(P\) es invertible, sus columnas \(\mathbf p_i\) son no nulas (luego son autovectores) y forman una base. \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Para saber si hay suficientes autovectores independientes sin calcularlos todos, comparamos las dos multiplicidades de cada autovalor.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{4}\): relación entre las multiplicidades</span></h5>
+<p>Para todo autovalor \(\lambda\) de \(A\in\mathbb K_{n\times n}\),</p>
+<p>\[ 1\le\mathrm{MG}(\lambda)\le\mathrm{MA}(\lambda),\qquad \mathrm{MG}(\lambda)=n-\rho(A-\lambda I). \nonumber \]</p>
+<p>En particular, si \(\mathrm{MA}(\lambda)=1\), entonces \(\mathrm{MG}(\lambda)=1\).</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>La fórmula es el teorema de las dimensiones aplicado a \(A-\lambda I\). \(\mathrm{MG}(\lambda)\ge1\) porque, al ser \(\lambda\) autovalor, existe un autovector, y \(E(\lambda)\neq\{\mathbf 0\}\).</p>
+<p>Para \(\mathrm{MG}\le\mathrm{MA}\): sea \(g=\mathrm{MG}(\lambda)\) y \(\{\mathbf w_1,\dots,\mathbf w_g\}\) una base de \(E(\lambda)\). La completamos hasta una base de \(\mathbb K^n\) (Teorema 4.3.5) y llamamos \(Q\) a la matriz con esa base por columnas. Las \(g\) primeras columnas de \(AQ\) son \(\lambda\mathbf w_i\), así que la matriz semejante \(B=Q^{-1}AQ\) tiene sus \(g\) primeras columnas iguales a \(\lambda\mathbf e_i\):</p>
+<p>\[ B=\begin{pmatrix}\lambda I_g&amp;C\\0&amp;F\end{pmatrix}\ \Longrightarrow\ d_B(t)=(\lambda-t)^g\,d_F(t). \nonumber \]</p>
+<p>Por el Teorema 6.2.2, \(d_A=d_B\), así que \(\lambda\) es raíz de \(d_A\) al menos \(g\) veces: \(\mathrm{MA}(\lambda)\ge g\). \(\blacksquare\)</p>
+</dd></dl>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{5}\): caracterización de las matrices diagonalizables (II)</span></h5>
+<p>\(A\in\mathbb K_{n\times n}\) es diagonalizable en \(\mathbb K\) si y solo si se cumplen las dos condiciones siguientes:</p>
+<ol>
+<li>todas las raíces del polinomio característico están en \(\mathbb K\), es decir, la suma de las multiplicidades algebraicas de los autovalores en \(\mathbb K\) es \(n\);</li>
+<li>\(\mathrm{MG}(\lambda)=\mathrm{MA}(\lambda)\) para todo autovalor \(\lambda\).</li>
+</ol>
+<p>En particular, <strong>si \(A\) tiene \(n\) autovalores distintos en \(\mathbb K\), es diagonalizable</strong>.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Sean \(\lambda_1,\dots,\lambda_r\) los autovalores distintos en \(\mathbb K\). Juntando bases de sus autoespacios obtenemos un conjunto LI (por el comentario tras el Teorema 6.2.1) de \(\mathrm{MG}(\lambda_1)+\dots+\mathrm{MG}(\lambda_r)\) autovectores, y no puede haber más autovectores LI que estos. Por el Teorema 6.2.4 y porque \(d_A\) tiene grado \(n\),</p>
+<p>\[ \sum_{i=1}^r\mathrm{MG}(\lambda_i)\ \le\ \sum_{i=1}^r\mathrm{MA}(\lambda_i)\ \le\ n. \nonumber \]</p>
+<p>Hay una base de autovectores (es decir, \(A\) es diagonalizable, por el Teorema 6.2.3) si y solo si la suma de la izquierda vale \(n\), lo que ocurre si y solo si las dos desigualdades son igualdades: la de la derecha es la condición 1, y la de la izquierda (como cada \(\mathrm{MG}\le\mathrm{MA}\)) es la condición 2. Si hay \(n\) autovalores distintos, todas las multiplicidades son 1 y se cumplen ambas. \(\blacksquare\)</p>
+</dd></dl>
+
+<p>En la práctica, para diagonalizar \(A\):</p>
+<ol>
+<li>Calculamos los autovalores y sus multiplicidades algebraicas. Si alguno no está en \(\mathbb K\) (por ejemplo, raíces complejas cuando trabajamos en \(\mathbb R\)), no es diagonalizable en \(\mathbb K\).</li>
+<li>Para cada autovalor con \(\mathrm{MA}\ge2\), calculamos \(\mathrm{MG}=n-\rho(A-\lambda I)\). Si en alguno \(\mathrm{MG}&lt;\mathrm{MA}\), no es diagonalizable. (Los autovalores simples no hace falta comprobarlos.)</li>
+<li>Si es diagonalizable, calculamos una base de cada autoespacio, las ponemos como columnas de \(P\) y colocamos los autovalores en la diagonal de \(D\), en el mismo orden.</li>
+</ol>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{1}\): una diagonalizable y otra que no lo es</span></h5>
+<p>Estudia si son diagonalizables \(A=\begin{pmatrix}2&amp;0&amp;0\\0&amp;2&amp;1\\0&amp;0&amp;3\end{pmatrix}\) y \(B=\begin{pmatrix}2&amp;1&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3\end{pmatrix}\) y, en caso afirmativo, diagonalízalas.</p>
+<dl><dt>Solución</dt><dd>
+<p>Ambas son triangulares, con autovalores \(2\) (doble) y \(3\) (simple). La diferencia está en \(\mathrm{MG}(2)\).</p>
+<p>Para \(A\): \(A-2I=\begin{pmatrix}0&amp;0&amp;0\\0&amp;0&amp;1\\0&amp;0&amp;1\end{pmatrix}\) tiene rango 1, así que \(\mathrm{MG}(2)=3-1=2=\mathrm{MA}(2)\). Es diagonalizable. \(E(2)\) es \(z=0\): base \(\{(1,0,0),(0,1,0)\}\). Para \(\lambda=3\), \(A-3I=\begin{pmatrix}-1&amp;0&amp;0\\0&amp;-1&amp;1\\0&amp;0&amp;0\end{pmatrix}\) da \(x=0\), \(y=z\): \(E(3)=\mathcal L\{(0,1,1)\}\). Así,</p>
+<p>\[ P=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;1\\0&amp;0&amp;1\end{pmatrix},\qquad D=\begin{pmatrix}2&amp;0&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;3\end{pmatrix},\qquad A=PDP^{-1}. \nonumber \]</p>
+<p>Para \(B\): \(B-2I=\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix}\) tiene rango 2, así que \(\mathrm{MG}(2)=1&lt;2=\mathrm{MA}(2)\). \(B\) <strong>no es diagonalizable</strong>: solo tiene dos direcciones propias independientes, \((1,0,0)\) y \((0,0,1)\), que no bastan para una base de \(\mathbb R^3\).</p>
+</dd></dl>
+</div>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{2}\) (Laboratorio): el proceso de mezcla, visto en sus mezclas propias</span></h5>
+<p><em>Contexto.</em> El proceso de mezcla y filtrado de los Ejemplos 5.3.2 y 6.1.4 tiene matriz \(M=\begin{pmatrix}14&amp;2\\12.5&amp;10\end{pmatrix}\), con autovalores \(\lambda_1\approx17.385\), \(\lambda_2\approx6.615\) y autovectores \(\mathbf v_1=(1,\ 1.693)\), \(\mathbf v_2=(1,\ -3.693)\). Diagonaliza \(M\) y usa la diagonalización para calcular, en tres pasos, el resultado del proceso para la receta \(\mathbf x=(10,6)^T\). Interpreta cada paso.</p>
+<dl><dt>Solución</dt><dd>
+<p>\(M\) tiene dos autovalores distintos, así que es diagonalizable:</p>
+<p>\[ P=\begin{pmatrix}1&amp;1\\1.693&amp;-3.693\end{pmatrix},\qquad D=\begin{pmatrix}17.385&amp;0\\0&amp;6.615\end{pmatrix},\qquad P^{-1}\approx\begin{pmatrix}0.6857&amp;0.1857\\0.3143&amp;-0.1857\end{pmatrix}. \nonumber \]</p>
+<ol>
+<li><strong>Coordenadas en la base propia.</strong>
+<p>\[ P^{-1}\mathbf x\approx\begin{pmatrix}0.6857\cdot10+0.1857\cdot6\\0.3143\cdot10-0.1857\cdot6\end{pmatrix}=\begin{pmatrix}7.971\\2.029\end{pmatrix}. \nonumber \]</p>
+Es decir, \(\mathbf x\approx7.971\,\mathbf v_1+2.029\,\mathbf v_2\): la receta es «casi 8 veces la mezcla propia \(\mathbf v_1\), más 2 veces la \(\mathbf v_2\)». (Aunque \(\mathbf v_2\) no sea una receta físicamente posible, combinada con \(\mathbf v_1\) da una receta real.)</li>
+<li><strong>Reescalado.</strong>
+<p>\[ DP^{-1}\mathbf x\approx\begin{pmatrix}17.385\cdot7.971\\6.615\cdot2.029\end{pmatrix}=\begin{pmatrix}138.58\\13.42\end{pmatrix}. \nonumber \]</p>
+El proceso multiplica la parte de \(\mathbf v_1\) por \(17.385\) y la parte de \(\mathbf v_2\) por \(6.615\), cada una por su lado.</li>
+<li><strong>Vuelta a gramos de soluto.</strong>
+<p>\[ PDP^{-1}\mathbf x\approx138.58\begin{pmatrix}1\\1.693\end{pmatrix}+13.42\begin{pmatrix}1\\-3.693\end{pmatrix}=\begin{pmatrix}152\\185\end{pmatrix}. \nonumber \]</p></li>
+</ol>
+<p>Comprobación directa: \(M\mathbf x=(14\cdot10+2\cdot6,\ 12.5\cdot10+10\cdot6)=(152,\ 185)\). Para una sola aplicación del proceso, los tres productos son más trabajo que uno; la ventaja aparecerá en la sección 6.3, cuando el proceso se repita muchas veces.</p>
+</dd></dl>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en el libro de Kuttler en LibreTexts: <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/07%3A_Teor%C3%ADa_espectral/7.02%3A_Diagonalizaci%C3%B3n">diagonalización</a> y sus <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/07%3A_Teor%C3%ADa_espectral/7.E%3A_Ejercicios">ejercicios de teoría espectral</a>.</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Diagonaliza la matriz \(A=\begin{pmatrix}1&amp;2\\2&amp;1\end{pmatrix}\) del Ejercicio 6.1.3: da \(P\) y \(D\), y comprueba que \(AP=PD\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Sus autovalores son \(-1\) y \(3\), distintos, así que es diagonalizable. Con los autovectores \((1,-1)\) y \((1,1)\):</p>
+<p>\[ P=\begin{pmatrix}1&amp;1\\-1&amp;1\end{pmatrix},\qquad D=\begin{pmatrix}-1&amp;0\\0&amp;3\end{pmatrix}. \nonumber \]</p>
+<p>\(AP=\begin{pmatrix}-1&amp;3\\1&amp;3\end{pmatrix}\) y \(PD=\begin{pmatrix}-1&amp;3\\1&amp;3\end{pmatrix}\). Coinciden. (Si cambias el orden de las columnas de \(P\), cambia también el orden de la diagonal de \(D\).)</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>¿Para qué valores de \(a,b\in\mathbb R\) es diagonalizable la matriz</p>
+<p>\[ A=\begin{pmatrix}a&amp;b&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;2\end{pmatrix}? \nonumber \]</p>
+<dl><dt>Pista</dt><dd><p>Es triangular. Distingue los casos en que \(a\) coincide con otro autovalor.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>Los autovalores son \(a\), \(1\) y \(2\).</p>
+<ul>
+<li>Si \(a\neq1\) y \(a\neq2\): tres autovalores distintos, diagonalizable (para todo \(b\)).</li>
+<li>Si \(a=1\): \(\mathrm{MA}(1)=2\) y \(A-I=\begin{pmatrix}0&amp;b&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix}\). Si \(b\neq0\), su rango es 2 y \(\mathrm{MG}(1)=1&lt;2\): no diagonalizable. Si \(b=0\), su rango es 1, \(\mathrm{MG}(1)=2\): diagonalizable (de hecho, ya es diagonal).</li>
+<li>Si \(a=2\): \(\mathrm{MA}(2)=2\) y \(A-2I=\begin{pmatrix}0&amp;b&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;0\end{pmatrix}\) tiene rango 1 para todo \(b\) (las dos primeras filas son proporcionales). \(\mathrm{MG}(2)=2\): diagonalizable.</li>
+</ul>
+<p>Conclusión: \(A\) es diagonalizable salvo cuando \(a=1\) y \(b\neq0\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Describe todas las matrices \(P\) que diagonalizan \(A=\begin{pmatrix}4&amp;0\\1&amp;2\end{pmatrix}\). ¿Qué matrices \(P\) diagonalizan \(A^{-1}\)?</p>
+<dl><dt>Solución</dt><dd>
+<p>\(A\) es triangular, con autovalores \(4\) y \(2\). \(A-4I=\begin{pmatrix}0&amp;0\\1&amp;-2\end{pmatrix}\) da \(x=2y\): \(E(4)=\mathcal L\{(2,1)\}\). \(A-2I=\begin{pmatrix}2&amp;0\\1&amp;0\end{pmatrix}\) da \(x=0\): \(E(2)=\mathcal L\{(0,1)\}\). Las matrices que diagonalizan \(A\) son</p>
+<p>\[ P=\begin{pmatrix}2s&amp;0\\s&amp;t\end{pmatrix}\ \ \Big(D=\begin{pmatrix}4&amp;0\\0&amp;2\end{pmatrix}\Big)\quad\text{o}\quad P=\begin{pmatrix}0&amp;2s\\t&amp;s\end{pmatrix}\ \ \Big(D=\begin{pmatrix}2&amp;0\\0&amp;4\end{pmatrix}\Big), \nonumber \]</p>
+<p>con \(s,t\neq0\). Como \(A^{-1}\) tiene los mismos autovectores (Teorema 6.1.2), las mismas matrices \(P\) la diagonalizan, con \(D^{-1}\) en lugar de \(D\): \(A^{-1}=PD^{-1}P^{-1}\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Dada la matriz</p>
+<p>\[ A=\begin{pmatrix}1&amp;0&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0&amp;0\\0&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;1&amp;1\end{pmatrix}, \nonumber \]</p>
+<ol>
+<li>calcula su polinomio característico y sus autovalores. ¿Es invertible?</li>
+<li>Calcula los autoespacios y estudia si es diagonalizable.</li>
+<li>En caso afirmativo, da \(P\) invertible y \(D\) diagonal con \(A=PDP^{-1}\).</li>
+</ol>
+<dl><dt>Pista</dt><dd><p>La matriz está formada por dos bloques en la diagonal: \(I_3\) y \(\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\). El determinante de \(A-\lambda I\) es el producto de los determinantes de los bloques.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(d_A(\lambda)=(1-\lambda)^3\big[(1-\lambda)^2-1\big]=(1-\lambda)^3\,\lambda\,(\lambda-2)\). Autovalores: \(1\) (triple), \(0\) y \(2\). Como \(0\) es autovalor, \(A\) no es invertible.</li>
+<li>\(A-I\) tiene solo dos filas no nulas, \((0,0,0,0,1)\) y \((0,0,0,1,0)\): rango 2, así que \(\mathrm{MG}(1)=5-2=3=\mathrm{MA}(1)\), con \(E(1)=\mathcal L\{\mathbf e_1,\mathbf e_2,\mathbf e_3\}\). \(E(0)\): \(x_1=x_2=x_3=0\), \(x_4+x_5=0\), así que \(E(0)=\mathcal L\{(0,0,0,1,-1)\}\). \(E(2)\): \(x_1=x_2=x_3=0\), \(x_4=x_5\), así que \(E(2)=\mathcal L\{(0,0,0,1,1)\}\). Todas las multiplicidades coinciden: es diagonalizable.</li>
+<li>\[ P=\begin{pmatrix}1&amp;0&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0&amp;0\\0&amp;0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;-1&amp;1\end{pmatrix},\qquad D=\begin{pmatrix}1&amp;&amp;&amp;&amp;\\&amp;1&amp;&amp;&amp;\\&amp;&amp;1&amp;&amp;\\&amp;&amp;&amp;0&amp;\\&amp;&amp;&amp;&amp;2\end{pmatrix}. \nonumber \]</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Demuestra que una matriz nilpotente no nula no es diagonalizable. (Recuerda que \(A\) es nilpotente si \(A^m=0\) para algún \(m\in\mathbb N\).)</p>
+<dl><dt>Pista</dt><dd><p>Por reducción al absurdo: si \(A=PDP^{-1}\), ¿cuánto vale \(D\)? Usa el Ejercicio 6.1.6.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>Por el Ejercicio 6.1.6, el único autovalor de una matriz nilpotente es \(0\). Si \(A\) fuera diagonalizable, \(A=PDP^{-1}\) con los autovalores en la diagonal de \(D\), es decir, \(D=0\). Pero entonces \(A=P\,0\,P^{-1}=0\), en contra de que \(A\) no es nula. Ejemplo: \(N=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\) cumple \(N^2=0\) y no es diagonalizable (\(\mathrm{MA}(0)=2\), \(\mathrm{MG}(0)=1\)).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>¿Es diagonalizable en \(\mathbb R\) el giro de \(90^\circ\), \(G=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\)? ¿Y en \(\mathbb C\)? En caso afirmativo, diagonalízalo.</p>
+<dl><dt>Solución</dt><dd>
+<p>En \(\mathbb R\), no: \(d_G(\lambda)=\lambda^2+1\) no tiene raíces reales (falla la condición 1 del Teorema 6.2.5). En \(\mathbb C\), sí: tiene dos autovalores distintos, \(i\) y \(-i\). \(G-iI=\begin{pmatrix}-i&amp;-1\\1&amp;-i\end{pmatrix}\) da \(y=-ix\): \(E(i)=\mathcal L\{(1,-i)\}\). Del mismo modo, \(E(-i)=\mathcal L\{(1,i)\}\). Así,</p>
+<p>\[ P=\begin{pmatrix}1&amp;1\\-i&amp;i\end{pmatrix},\qquad D=\begin{pmatrix}i&amp;0\\0&amp;-i\end{pmatrix},\qquad G=PDP^{-1}. \nonumber \]</p>
+</dd></dl>
+</div>

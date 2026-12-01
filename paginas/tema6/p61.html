@@ -1,0 +1,252 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Entender qué es un autovector: un vector cuya dirección no cambia al aplicarle una transformación lineal.</li>
+<li>Calcular los autovalores como raíces del polinomio característico, y sus autoespacios resolviendo sistemas homogéneos.</li>
+<li>Distinguir la multiplicidad algebraica y la geométrica de un autovalor.</li>
+<li>Usar las propiedades del espectro (traza, determinante, inversa, potencias) para ahorrar cálculos.</li>
+<li>Interpretar los autovectores de un proceso de mezcla como las composiciones que el proceso solo reescala.</li>
+</ul>
+</div>
+
+<h2>Motivación: procesos que se repiten</h2>
+
+<p>En el tema anterior vimos que una aplicación lineal se representa con una matriz, y que encadenar procesos es multiplicar matrices. En química es muy habitual aplicar <em>el mismo</em> proceso muchas veces: una serie de etapas de extracción iguales, un reciclo que pasa una y otra vez por la misma unidad, o el estado de un sistema observado cada segundo. Si el proceso es \(T(\mathbf x)=A\mathbf x\), aplicarlo \(n\) veces es</p>
+<p>\[ \underbrace{(T\circ T\circ\cdots\circ T)}_{n\ \text{veces}}(\mathbf x)=A^n\mathbf x, \]</p>
+<p>y calcular \(A^n\) exige muchos productos de matrices, algo caro si la matriz es grande o \(n\) es grande. Además, con \(A^n\) a la vista no es nada fácil responder a la pregunta que más interesa en ingeniería: <em>¿qué le pasa al sistema a largo plazo?</em> ¿Se estabiliza, se apaga o se dispara?</p>
+
+<p>La idea clave es buscar vectores especiales: aquellos a los que la transformación no les cambia la dirección, sino que solo los alarga o acorta. Para un vector así, multiplicar por la matriz \(A\) es lo mismo que multiplicar por un número \(\lambda\):</p>
+<p>\[ A\mathbf x=\lambda\,\mathbf x. \]</p>
+<p>Y entonces \(A^n\mathbf x=\lambda^n\mathbf x\): las potencias de la matriz se convierten en potencias de un número. ¿Existen estos vectores y estos números? ¿Cómo se calculan? ¿Hay suficientes para formar una base? Responder a estas preguntas es el objetivo de este tema. En esta sección los calcularemos; en la 6.2 veremos cuándo forman una base (la <em>diagonalización</em>), y en la 6.3, para qué sirve.</p>
+
+<p>En todo el tema trabajamos con <strong>endomorfismos</strong>, es decir, con matrices cuadradas: aplicaciones que transforman un espacio en sí mismo. (Para aplicaciones entre espacios distintos existe una herramienta parecida, la <em>descomposición en valores singulares</em>, que se estudia en cursos más avanzados.)</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: de los ejes de una cuádrica al «eigen» de Hilbert</span></h5>
+<p>Los autovalores aparecieron mucho antes que las matrices. En el siglo XVIII, Euler y Lagrange los encontraron al estudiar los ejes de giro de un sólido y las pequeñas oscilaciones de los planetas. En 1829, Augustin-Louis Cauchy los usó para hallar los ejes principales de una cuádrica (la generalización de los ejes de una elipse) y llamó «ecuación característica» a la que hoy llamamos polinomio característico. El nombre actual se lo debemos a David Hilbert, que en 1904 habló de <em>Eigenwerte</em>, «valores propios» en alemán. En inglés se adoptó una mezcla curiosa, mitad alemana y mitad inglesa: <em>eigenvalue</em>. De ahí que en español convivan «valor propio», «autovalor» y hasta «eigenvalor».</p>
+</div>
+
+<h2>Autovalores y autovectores</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): autovalor y autovector</span></h5>
+<p>Sea \(A\in\mathbb K_{n\times n}\). Un escalar \(\lambda\in\mathbb K\) es un <strong>autovalor</strong> (o valor propio) de \(A\) si existe un vector <em>no nulo</em> \(\mathbf x\in\mathbb K^n\) tal que</p>
+<p>\[ A\mathbf x=\lambda\,\mathbf x. \]</p>
+<p>En ese caso, \(\mathbf x\) es un <strong>autovector</strong> (o vector propio) de \(A\) asociado a \(\lambda\).</p>
+</div>
+
+<p>Se exige \(\mathbf x\neq\mathbf 0\) porque el vector nulo cumple \(A\mathbf 0=\lambda\mathbf 0\) para cualquier \(\lambda\), y no aporta nada. En cambio, el autovalor sí puede ser \(\lambda=0\): significa que \(A\mathbf x=\mathbf 0\) para algún \(\mathbf x\neq\mathbf 0\), es decir, que el núcleo no es trivial.</p>
+
+<p>Geométricamente, un autovector es un vector que la transformación <strong>no saca de su recta</strong>: \(A\mathbf x\) es paralelo a \(\mathbf x\). Si \(\lambda&gt;1\) lo alarga, si \(0&lt;\lambda&lt;1\) lo acorta, si \(\lambda&lt;0\) además le da la vuelta, y si \(\lambda=0\) lo aplasta en el origen. La animación muestra la matriz \(A=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}\) actuando sobre vectores en todas las direcciones: casi todos giran, pero los de las rectas \(y=x\) e \(y=-x\) se quedan en su sitio.</p>
+
+<p style="text-align:center;"><img alt="Animación: veinticuatro vectores unitarios repartidos en todas las direcciones del plano se transforman por la matriz A de filas (2,1) y (1,2). La circunferencia de sus extremos se convierte en una elipse. Casi todos los vectores giran, pero los que están sobre la recta y=x (en verde) solo se estiran, multiplicándose por 3, y los que están sobre la recta y=-x (en rojo) no cambian, porque se multiplican por 1. Esas dos rectas son las direcciones de los autovectores." src="__IMG_autovectores.gif__" style="max-width:100%;" /></p>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{1}\): comprobar si un vector es autovector</span></h5>
+<p>Con \(A=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}\), decide si \((1,1)\), \((1,-1)\) y \((1,0)\) son autovectores.</p>
+<dl><dt>Solución</dt><dd>
+<p>\[ A\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}3\\3\end{pmatrix}=3\begin{pmatrix}1\\1\end{pmatrix},\qquad A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix}=1\begin{pmatrix}1\\-1\end{pmatrix}, \]</p>
+<p>así que \((1,1)\) es autovector con autovalor 3 y \((1,-1)\) es autovector con autovalor 1. En cambio, \(A(1,0)^T=(2,1)^T\), que no es múltiplo de \((1,0)\): no es autovector.</p>
+</dd></dl>
+</div>
+
+<h2>Cálculo de autovalores y autovectores</h2>
+
+<p>¿Cómo encontramos los \(\lambda\) y los \(\mathbf x\) sin adivinarlos? Pasamos todo a un lado: \(A\mathbf x-\lambda\mathbf x=\mathbf 0\). Para sacar \(\mathbf x\) factor común escribimos \(\lambda\mathbf x=\lambda I\mathbf x\), y queda el sistema homogéneo</p>
+<p>\[ (A-\lambda I)\,\mathbf x=\mathbf 0. \]</p>
+<p>La matriz \(A-\lambda I\) es la propia \(A\) con \(\lambda\) restado a cada entrada de la diagonal. Un sistema homogéneo siempre tiene la solución \(\mathbf x=\mathbf 0\); queremos que tenga <em>otras</em>, es decir, que sea compatible indeterminado. Por el teorema de Rouché-Frobenius, para una matriz cuadrada eso ocurre si y solo si su determinante es cero.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{2}\): polinomio característico</span></h5>
+<p>El <strong>polinomio característico</strong> de \(A\in\mathbb K_{n\times n}\) es</p>
+<p>\[ d_A(\lambda)=\det(A-\lambda I). \]</p>
+<p>Es un polinomio de grado \(n\) en la variable \(\lambda\).</p>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): los autovalores son las raíces del polinomio característico</span></h5>
+<p>\(\lambda\in\mathbb K\) es un autovalor de \(A\) si y solo si \(d_A(\lambda)=0\). Los autovectores asociados a \(\lambda\) son las soluciones no nulas del sistema \((A-\lambda I)\mathbf x=\mathbf 0\).</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>\(\lambda\) es autovalor \(\iff\) \((A-\lambda I)\mathbf x=\mathbf 0\) tiene alguna solución no nula \(\iff\) el sistema homogéneo es indeterminado \(\iff\) \(\rho(A-\lambda I)&lt;n\) (Rouché-Frobenius) \(\iff\) \(\det(A-\lambda I)=0\) (sección 3.4). La segunda afirmación es la definición de autovector reescrita. \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Observa que los autovalores dependen solo de la matriz, no de ningún vector: de ahí el nombre de valores <em>propios</em> de la matriz. Como \(d_A\) tiene grado \(n\), por el teorema fundamental del álgebra tiene exactamente \(n\) raíces complejas, contando las repetidas.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{3}\): espectro y multiplicidad algebraica</span></h5>
+<p>El <strong>espectro</strong> de \(A\), \(\sigma(A)=\{\lambda_1,\dots,\lambda_n\}\), es la lista de las raíces de \(d_A\), cada una repetida tantas veces como aparece. El número de veces que se repite una raíz \(\lambda_i\) es su <strong>multiplicidad algebraica</strong>, \(\mathrm{MA}(\lambda_i)\). Es decir, si \(\lambda_1,\dots,\lambda_r\) son los autovalores distintos,</p>
+<p>\[ d_A(\lambda)=(\lambda_1-\lambda)^{\mathrm{MA}(\lambda_1)}\cdots(\lambda_r-\lambda)^{\mathrm{MA}(\lambda_r)}. \]</p>
+</div>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{4}\): autoespacio y multiplicidad geométrica</span></h5>
+<p>El <strong>autoespacio</strong> (o subespacio propio) asociado a un autovalor \(\lambda\) es el conjunto formado por sus autovectores y el vector nulo:</p>
+<p>\[ E(\lambda)=\{\mathbf x\in\mathbb K^n:\ A\mathbf x=\lambda\mathbf x\}=\operatorname{N}(A-\lambda I). \]</p>
+<p>Al ser un núcleo, es un subespacio (Teorema 5.2.2). Su dimensión es la <strong>multiplicidad geométrica</strong>, \(\mathrm{MG}(\lambda)\): el número máximo de autovectores linealmente independientes asociados a \(\lambda\). Por el teorema de las dimensiones,</p>
+<p>\[ \mathrm{MG}(\lambda)=n-\rho(A-\lambda I). \]</p>
+</div>
+
+<p>En resumen, el procedimiento es:</p>
+<ol>
+<li>Calcular \(d_A(\lambda)=\det(A-\lambda I)\) y hallar sus raíces: los autovalores, con su multiplicidad algebraica.</li>
+<li>Para cada autovalor \(\lambda\), resolver \((A-\lambda I)\mathbf x=\mathbf 0\) por Gauss: las soluciones forman \(E(\lambda)\), y el número de parámetros libres es \(\mathrm{MG}(\lambda)\).</li>
+</ol>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{2}\): un cálculo completo</span></h5>
+<p>Calcula los autovalores y los autoespacios de \(A=\begin{pmatrix}4&amp;1\\2&amp;3\end{pmatrix}\).</p>
+<dl><dt>Solución</dt><dd>
+<p>El polinomio característico es</p>
+<p>\[ d_A(\lambda)=\det\begin{pmatrix}4-\lambda&amp;1\\2&amp;3-\lambda\end{pmatrix}=(4-\lambda)(3-\lambda)-2=\lambda^2-7\lambda+10, \]</p>
+<p>cuyas raíces son \(\lambda_1=5\) y \(\lambda_2=2\), ambas con \(\mathrm{MA}=1\). Para \(\lambda_1=5\):</p>
+<p>\[ (A-5I)\mathbf x=\begin{pmatrix}-1&amp;1\\2&amp;-2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\mathbf 0\ \Longrightarrow\ y=x\ \Longrightarrow\ E(5)=\mathcal L\{(1,1)\}. \]</p>
+<p>Para \(\lambda_2=2\):</p>
+<p>\[ (A-2I)\mathbf x=\begin{pmatrix}2&amp;1\\2&amp;1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\mathbf 0\ \Longrightarrow\ y=-2x\ \Longrightarrow\ E(2)=\mathcal L\{(1,-2)\}. \]</p>
+<p>Ambos autoespacios son rectas: \(\mathrm{MG}(5)=\mathrm{MG}(2)=1\). Comprobación: \(A(1,-2)^T=(2,-4)^T=2\,(1,-2)^T\).</p>
+<p>Fíjate en que la matriz \(A-\lambda I\) siempre debe salir con rango menor que \(n\) (aquí, filas proporcionales). Si al resolver te sale solo la solución nula, hay un error en el autovalor.</p>
+</dd></dl>
+</div>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{3}\): una matriz sin autovalores reales</span></h5>
+<p>Calcula los autovalores del giro de \(90^\circ\), \(G=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\).</p>
+<dl><dt>Solución</dt><dd>
+<p>\(d_G(\lambda)=\det\begin{pmatrix}-\lambda&amp;-1\\1&amp;-\lambda\end{pmatrix}=\lambda^2+1\), cuyas raíces son \(\pm i\). No hay autovalores reales, y tiene sentido: un giro de \(90^\circ\) cambia la dirección de <em>todos</em> los vectores del plano. Si trabajamos en \(\mathbb C^2\), sí hay autovectores: por ejemplo, \(G(1,-i)^T=(i,1)^T=i\,(1,-i)^T\). Por eso conviene indicar siempre si buscamos autovalores en \(\mathbb R\) o en \(\mathbb C\).</p>
+</dd></dl>
+</div>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{4}\) (Laboratorio): las mezclas que el proceso solo reescala</span></h5>
+<p><em>Contexto.</em> En el Ejemplo 5.3.2 construimos un proceso que mezcla dos sistemas de disoluciones madre y filtra el resultado. A partir de las cantidades \(\mathbf x=(\alpha,\beta)^T\) (en litros) de las disoluciones madre, produce los gramos de los solutos \(A\) y \(B\) mediante la matriz</p>
+<p>\[ M=\begin{pmatrix}14&amp;2\\12.5&amp;10\end{pmatrix}. \]</p>
+<p>¿Hay recetas \(\mathbf x\) para las que el proceso se limita a multiplicar todo por un mismo factor, sin cambiar las proporciones? Calcula los autovalores y autovectores de \(M\) e interprétalos.</p>
+<dl><dt>Solución</dt><dd>
+<p>El polinomio característico es</p>
+<p>\[ d_M(\lambda)=(14-\lambda)(10-\lambda)-25=\lambda^2-24\lambda+115, \]</p>
+<p>con raíces</p>
+<p>\[ \lambda=\frac{24\pm\sqrt{576-460}}{2}=12\pm\sqrt{29}\ \Longrightarrow\ \lambda_1\approx17.385,\quad \lambda_2\approx6.615. \]</p>
+<p>Para cada \(\lambda_i\), la primera fila de \((M-\lambda_iI)\mathbf x=\mathbf 0\) es \((14-\lambda_i)\alpha+2\beta=0\), es decir, \(\beta=\frac{\lambda_i-14}{2}\,\alpha\) (la segunda fila es proporcional). Tomando \(\alpha=1\):</p>
+<p>\[ E(\lambda_1)=\mathcal L\left\{\begin{pmatrix}1\\1.693\end{pmatrix}\right\},\qquad E(\lambda_2)=\mathcal L\left\{\begin{pmatrix}1\\-3.693\end{pmatrix}\right\}. \]</p>
+<p>Comprobación: \(M(1,\ 1.693)^T=(17.385,\ 29.43)^T\approx17.385\,(1,\ 1.693)^T\).</p>
+<p><em>Interpretación.</em> Si usamos las disoluciones madre en la proporción \(\beta/\alpha\approx1.693\) (por ejemplo, 1 L y 1.693 L), el proceso devuelve un vector con <em>la misma proporción</em>, multiplicado por \(17.385\). El segundo autovector tiene una componente negativa, así que no corresponde a ninguna receta real (no se pueden usar volúmenes negativos); aun así, como veremos en la sección 6.2, es una pieza matemática imprescindible para describir el proceso.</p>
+</dd></dl>
+</div>
+
+<h2>Propiedades del espectro</h2>
+
+<p>Las siguientes propiedades permiten obtener mucha información sobre los autovalores sin calcularlos, o comprobar rápidamente un cálculo.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): propiedades del espectro</span></h5>
+<p>Sea \(A\in\mathbb K_{n\times n}\) con espectro \(\sigma(A)=\{\lambda_1,\dots,\lambda_n\}\) (en \(\mathbb C\), repetidos según su multiplicidad algebraica).</p>
+<ol>
+<li>Si \(A\) es triangular (en particular, si es diagonal), sus autovalores son las entradas de la diagonal.</li>
+<li>\(A\) y \(A^T\) tienen el mismo polinomio característico y, por tanto, el mismo espectro.</li>
+<li>\(A\) es invertible si y solo si \(0\notin\sigma(A)\). Además, \(\rho(A)=n-\mathrm{MG}(0)\).</li>
+<li>Si \(A\) es invertible, \(\sigma(A^{-1})=\{1/\lambda_1,\dots,1/\lambda_n\}\), con los mismos autovectores.</li>
+<li>\(\operatorname{tr}(A)=\lambda_1+\dots+\lambda_n\) y \(\det(A)=\lambda_1\cdots\lambda_n\), donde la <strong>traza</strong> \(\operatorname{tr}(A)\) es la suma de las entradas de la diagonal.</li>
+<li><strong>(Teorema de Frobenius.)</strong> Si \(p(t)=a_kt^k+\dots+a_1t+a_0\) es un polinomio y \(p(A)=a_kA^k+\dots+a_1A+a_0I\), entonces \(\sigma\big(p(A)\big)=\{p(\lambda_1),\dots,p(\lambda_n)\}\), y todo autovector de \(A\) con autovalor \(\lambda\) es autovector de \(p(A)\) con autovalor \(p(\lambda)\).</li>
+</ol>
+</div>
+<dl><dt>Demostración</dt><dd>
+<ol>
+<li>Si \(A\) es triangular, \(A-\lambda I\) también lo es, y su determinante es el producto de la diagonal: \(d_A(\lambda)=(a_{11}-\lambda)\cdots(a_{nn}-\lambda)\). Sus raíces son \(a_{11},\dots,a_{nn}\).</li>
+<li>\((A-\lambda I)^T=A^T-\lambda I\), y una matriz y su traspuesta tienen el mismo determinante (sección 3.2). Luego \(d_A=d_{A^T}\).</li>
+<li>\(d_A(0)=\det(A)\), así que \(0\) es raíz de \(d_A\) si y solo si \(\det A=0\), es decir, si y solo si \(A\) no es invertible. La segunda parte es la fórmula \(\mathrm{MG}(0)=n-\rho(A-0I)\).</li>
+<li>Si \(A\mathbf x=\lambda\mathbf x\) con \(\mathbf x\neq\mathbf 0\), entonces \(\lambda\neq0\) (por el punto 3) y, multiplicando por \(A^{-1}\), \(\mathbf x=\lambda A^{-1}\mathbf x\), es decir, \(A^{-1}\mathbf x=\frac1\lambda\mathbf x\). El argumento es simétrico (cambiando \(A\) por \(A^{-1}\)), así que los autovalores de \(A^{-1}\) son exactamente los inversos de los de \(A\). (Que las multiplicidades también se conservan se ve con el punto 6 de forma más general.)</li>
+<li>Factorizando en \(\mathbb C\), \(d_A(\lambda)=(\lambda_1-\lambda)(\lambda_2-\lambda)\cdots(\lambda_n-\lambda)\). Con \(\lambda=0\), \(\det A=d_A(0)=\lambda_1\cdots\lambda_n\). Para la traza, comparamos el coeficiente de \(\lambda^{n-1}\). En el producto de la derecha es \((-1)^{n-1}(\lambda_1+\dots+\lambda_n)\). En \(\det(A-\lambda I)\), de todos los productos que forman el determinante, el único que contiene \(n-1\) o más entradas de la diagonal es el de la diagonal completa (si un producto evita una entrada diagonal, evita al menos dos, una en su fila y otra en su columna), así que el coeficiente de \(\lambda^{n-1}\) es el de \((a_{11}-\lambda)\cdots(a_{nn}-\lambda)\), que es \((-1)^{n-1}(a_{11}+\dots+a_{nn})\). Igualando, \(\operatorname{tr}(A)=\lambda_1+\dots+\lambda_n\).</li>
+<li>Si \(A\mathbf x=\lambda\mathbf x\), aplicando \(A\) repetidamente, \(A^j\mathbf x=A^{j-1}(\lambda\mathbf x)=\lambda A^{j-1}\mathbf x=\dots=\lambda^j\mathbf x\). Por tanto,
+<p>\[ p(A)\mathbf x=\sum_{j=0}^k a_jA^j\mathbf x=\sum_{j=0}^k a_j\lambda^j\mathbf x=p(\lambda)\,\mathbf x, \]</p>
+y \(\mathbf x\) es autovector de \(p(A)\) con autovalor \(p(\lambda)\). Que la lista completa de autovalores de \(p(A)\), con sus repeticiones, sea exactamente \(p(\lambda_1),\dots,p(\lambda_n)\) requiere un argumento algo más largo (triangularizando la matriz), que omitimos; para las matrices diagonalizables de la sección 6.2 se sigue directamente de la descomposición \(A=PDP^{-1}\). \(\blacksquare\)</li>
+</ol>
+</dd></dl>
+
+<div class="box-warning"><h5 class="box-legend"><span>Cuidado: el rango no siempre es el número de autovalores no nulos</span></h5>
+<p>Es tentador pensar que el rango de \(A\) es el número de autovalores distintos de cero. Es cierto para las matrices diagonalizables (sección 6.2), pero no en general. Por ejemplo, \(N=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\) es triangular, así que sus dos autovalores son \(0\) y \(0\), y sin embargo \(\rho(N)=1\). Lo que siempre es cierto es \(\rho(A)=n-\mathrm{MG}(0)\): aquí \(E(0)=\mathcal L\{(1,0)\}\), \(\mathrm{MG}(0)=1\) y \(\rho(N)=2-1=1\).</p>
+</div>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{5}\) (Laboratorio): comprobar un cálculo con la traza y el determinante</span></h5>
+<p><em>Contexto.</em> En el proceso de mezcla y filtrado del Ejemplo 6.1.4, de matriz \(M=\begin{pmatrix}14&amp;2\\12.5&amp;10\end{pmatrix}\), obtuvimos \(\lambda_1\approx17.385\) y \(\lambda_2\approx6.615\). Comprueba el resultado sin rehacer el cálculo, y di cuáles son los autovalores del proceso aplicado dos veces, \(M^2\), y del proceso «deshecho», \(M^{-1}\).</p>
+<dl><dt>Solución</dt><dd>
+<p>\(\lambda_1+\lambda_2=24=14+10=\operatorname{tr}(M)\) y \(\lambda_1\lambda_2=(12+\sqrt{29})(12-\sqrt{29})=144-29=115=140-25=\det(M)\). El cálculo es correcto.</p>
+<p>Por el teorema de Frobenius con \(p(t)=t^2\), los autovalores de \(M^2\) son \(\lambda_1^2\approx302.24\) y \(\lambda_2^2\approx43.76\), con los mismos autovectores: una receta en la proporción \(\beta/\alpha\approx1.693\), pasada dos veces por el proceso, queda multiplicada por \(\approx302\). Y como \(0\) no es autovalor, \(M\) es invertible, con autovalores \(1/\lambda_1\approx0.0575\) y \(1/\lambda_2\approx0.151\).</p>
+</dd></dl>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en el libro de Kuttler en LibreTexts: <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/07%3A_Teor%C3%ADa_espectral/7.01%3A_Valores_propios_y_vectores_propios_de_una_matriz">valores propios y vectores propios de una matriz</a>, y sus <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/07%3A_Teor%C3%ADa_espectral/7.E%3A_Ejercicios">ejercicios de teoría espectral</a>.</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) __F1__</span></h5>
+<p>Dada la matriz</p>
+<p>\[ A=\begin{pmatrix}1&amp;2&amp;3&amp;4\\1&amp;2&amp;3&amp;4\\1&amp;2&amp;3&amp;4\\1&amp;2&amp;3&amp;4\end{pmatrix}, \]</p>
+<ol>
+<li>encuentra sus autovalores y autovectores;</li>
+<li>da una base del núcleo y una base de la imagen de \(A\);</li>
+<li>interpreta geométricamente los resultados.</li>
+</ol>
+<dl><dt>Pista</dt><dd><p>No hace falta desarrollar un determinante \(4\times4\). Mira el rango de \(A\) (te da \(\mathrm{MG}(0)\)) y usa la traza.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Todas las filas son iguales, así que \(\rho(A)=1\) y \(\mathrm{MG}(0)=4-1=3\): el 0 es autovalor con al menos tres autovectores independientes, así que \(\mathrm{MA}(0)\ge3\). El cuarto autovalor sale de la traza: \(0+0+0+\lambda_4=1+2+3+4=10\). Así, \(\sigma(A)=\{0,0,0,10\}\). Como cada fila de \(A\mathbf x\) es \(x_1+2x_2+3x_3+4x_4\), \(A(1,1,1,1)^T=10\,(1,1,1,1)^T\): \(E(10)=\mathcal L\{(1,1,1,1)\}\). Y \(E(0)=\operatorname{N}(A)\).</li>
+<li>\(\operatorname{N}(A)\) es el hiperplano \(x_1+2x_2+3x_3+4x_4=0\), con base \(\{(-2,1,0,0),\ (-3,0,1,0),\ (-4,0,0,1)\}\). \(\operatorname{Im}(A)=\operatorname{Col}(A)=\mathcal L\{(1,1,1,1)\}\).</li>
+<li>\(A\) aplasta todo \(\mathbb R^4\) sobre la recta generada por \((1,1,1,1)\): los vectores de un hiperplano de dimensión 3 (el núcleo) van al origen, y la recta imagen es a su vez una dirección propia que se estira por 10.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) __F1__</span></h5>
+<p>Una matriz \(B\in\mathbb R_{3\times3}\) tiene autovalores \(0\), \(1\) y \(2\). Sin conocer \(B\), calcula:</p>
+<ol>
+<li>el rango de \(B\);</li>
+<li>el determinante de \(B^TB\);</li>
+<li>los autovalores de \((B^2+I)^{-1}\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Cada autovalor tiene \(\mathrm{MG}\ge1\) y aquí \(\mathrm{MA}(0)=1\), así que \(\mathrm{MG}(0)=1\) (en la sección 6.2 veremos que \(\mathrm{MG}\le\mathrm{MA}\)). Luego \(\rho(B)=3-1=2\).</li>
+<li>\(\det(B^TB)=\det(B^T)\det(B)=\det(B)^2=(0\cdot1\cdot2)^2=0\).</li>
+<li>Por Frobenius, \(B^2+I\) tiene autovalores \(0^2+1=1\), \(1^2+1=2\) y \(2^2+1=5\). Ninguno es 0, así que es invertible, y su inversa tiene autovalores \(1\), \(\frac12\) y \(\frac15\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) __F2__</span></h5>
+<p>Dos corrientes de un sistema de mezcla transportan cierta cantidad de soluto, que puede ser positiva (se añade) o negativa (se retira). El sistema combina las corrientes según la matriz</p>
+<p>\[ A=\begin{pmatrix}1&amp;2\\2&amp;1\end{pmatrix}. \]</p>
+<ol>
+<li>Demuestra que \(-1\) y \(3\) son autovalores de \(A\) y encuentra bases de sus autoespacios.</li>
+<li>Dibuja en los mismos ejes un autovector \(\mathbf v_1\) de \(-1\), un autovector \(\mathbf v_2\) de \(3\) y sus imágenes \(A\mathbf v_1\), \(A\mathbf v_2\).</li>
+<li>Interpreta físicamente los resultados.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(d_A(\lambda)=(1-\lambda)^2-4=(\lambda+1)(\lambda-3)\), con raíces \(-1\) y \(3\). \(A+I=\begin{pmatrix}2&amp;2\\2&amp;2\end{pmatrix}\) da \(y=-x\): \(E(-1)=\mathcal L\{(1,-1)\}\). \(A-3I=\begin{pmatrix}-2&amp;2\\2&amp;-2\end{pmatrix}\) da \(y=x\): \(E(3)=\mathcal L\{(1,1)\}\).</li>
+<li>Con \(\mathbf v_1=(1,-1)\) y \(\mathbf v_2=(1,1)\): \(A\mathbf v_1=(-1,1)\) es \(\mathbf v_1\) con el sentido invertido, y \(A\mathbf v_2=(3,3)\) es \(\mathbf v_2\) estirado al triple, sobre la misma recta.</li>
+<li>Si las dos corrientes llevan la misma cantidad de soluto (dirección \(\mathbf v_2\)), el sistema conserva el equilibrio entre ellas y triplica las cantidades. Si una aporta lo que la otra retira (dirección \(\mathbf v_1\)), el sistema mantiene las cantidades pero intercambia los papeles: la corriente que aportaba pasa a retirar, y viceversa.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) __F2__</span></h5>
+<p>Demuestra que, si \(a+b=c+d\), entonces \((1,1)^T\) es un autovector de \(A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\). ¿Cuáles son los autovalores de \(A\) en ese caso?</p>
+<dl><dt>Pista</dt><dd><p>Calcula \(A(1,1)^T\). Para el otro autovalor, usa la traza.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>\(A(1,1)^T=(a+b,\ c+d)^T=(a+b)(1,1)^T\), porque \(c+d=a+b\). Así que \((1,1)^T\) es autovector con autovalor \(\lambda_1=a+b\). Como \(\lambda_1+\lambda_2=\operatorname{tr}(A)=a+d\), el otro autovalor es \(\lambda_2=a+d-(a+b)=d-b\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) __F2__</span></h5>
+<p>Calcula los autovalores y los autoespacios de \(A=\begin{pmatrix}2&amp;0&amp;0\\1&amp;2&amp;0\\0&amp;0&amp;3\end{pmatrix}\), indicando la multiplicidad algebraica y geométrica de cada autovalor.</p>
+<dl><dt>Solución</dt><dd>
+<p>Es triangular: \(\sigma(A)=\{2,2,3\}\), con \(\mathrm{MA}(2)=2\) y \(\mathrm{MA}(3)=1\).</p>
+<p>\(A-2I=\begin{pmatrix}0&amp;0&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix}\) tiene rango 2, así que \(\mathrm{MG}(2)=3-2=1\): las ecuaciones son \(x=0\) y \(z=0\), y \(E(2)=\mathcal L\{(0,1,0)\}\).</p>
+<p>\(A-3I=\begin{pmatrix}-1&amp;0&amp;0\\1&amp;-1&amp;0\\0&amp;0&amp;0\end{pmatrix}\) tiene rango 2: \(x=0\), \(y=0\), y \(E(3)=\mathcal L\{(0,0,1)\}\), con \(\mathrm{MG}(3)=1\).</p>
+<p>Aquí \(\mathrm{MG}(2)=1&lt;\mathrm{MA}(2)=2\): el autovalor doble solo aporta una dirección propia. En la sección 6.2 veremos que esto impide diagonalizar la matriz.</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) __F3__</span></h5>
+<p>Sea \(A\in\mathbb R_{n\times n}\).</p>
+<ol>
+<li>Demuestra que, si \(\lambda\) es autovalor de \(A\), entonces \(\lambda^k\) es autovalor de \(A^k\) para todo \(k\in\mathbb N\).</li>
+<li>Una matriz es <strong>nilpotente</strong> si \(A^m=0\) para algún \(m\). Demuestra que el único autovalor de una matriz nilpotente es \(0\).</li>
+<li>Una matriz es <strong>idempotente</strong> si \(A^2=A\) (por ejemplo, una proyección). ¿Qué autovalores puede tener?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Es el caso \(p(t)=t^k\) del teorema de Frobenius: si \(A\mathbf x=\lambda\mathbf x\), aplicando \(A\) \(k\) veces, \(A^k\mathbf x=\lambda^k\mathbf x\).</li>
+<li>Si \(A\mathbf x=\lambda\mathbf x\) con \(\mathbf x\neq\mathbf 0\), por el punto 1, \(\mathbf 0=A^m\mathbf x=\lambda^m\mathbf x\). Como \(\mathbf x\neq\mathbf 0\), \(\lambda^m=0\), luego \(\lambda=0\).</li>
+<li>Si \(A\mathbf x=\lambda\mathbf x\), entonces \(\lambda\mathbf x=A\mathbf x=A^2\mathbf x=\lambda^2\mathbf x\), así que \(\lambda^2=\lambda\): \(\lambda=0\) o \(\lambda=1\). Tiene sentido: una proyección deja fijos los vectores sobre los que proyecta (\(\lambda=1\)) y aplasta los de la dirección de proyección (\(\lambda=0\)).</li>
+</ol>
+</dd></dl>
+</div>
