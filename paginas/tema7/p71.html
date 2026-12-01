@@ -1,0 +1,255 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Saber qué es un producto escalar y comprobar si una operación lo es.</li>
+<li>Escribir un producto escalar con su matriz de Gram, \(\langle\mathbf x,\mathbf y\rangle=\mathbf x^TG\,\mathbf y\).</li>
+<li>Calcular normas, normalizar vectores y medir ángulos.</li>
+<li>Conocer y usar la desigualdad de Cauchy-Schwarz y la desigualdad triangular.</li>
+<li>Comparar disoluciones por su tamaño (norma) y por sus proporciones (ángulo).</li>
+</ul>
+</div>
+
+<h2>Motivación: ¿cuánto se parecen dos disoluciones?</h2>
+
+<p>Hasta ahora hemos usado los espacios vectoriales para representar disoluciones, mezclas y caudales; las aplicaciones lineales para transformarlos, y los autovalores para estudiar procesos repetidos. Pero nos falta algo muy natural: <strong>medir</strong>. Si tenemos dos disoluciones de los solutos \(A\) y \(B\), \(\mathbf u=(u_A,u_B)\) y \(\mathbf v=(v_A,v_B)\), ¿cuánto se parecen?</p>
+
+<p>Una primera respuesta es la <em>distancia</em> entre ellas. Pero la distancia no lo cuenta todo. En la figura, las dos parejas de disoluciones están a la misma distancia, y sin embargo las de la derecha tienen casi la misma <em>proporción</em> de solutos (apuntan casi en la misma dirección), mientras que las de la izquierda tienen proporciones muy distintas. Para comparar disoluciones necesitamos medir tres cosas: su tamaño (la <strong>norma</strong>), lo alineadas que están (el <strong>ángulo</strong>) y lo lejos que están (la <strong>distancia</strong>).</p>
+
+<p style="text-align:center;"><img alt="Dos paneles con disoluciones representadas como vectores del plano, con la cantidad de soluto A en el eje horizontal y la de B en el vertical. En ambos paneles la distancia entre los extremos de los dos vectores es la misma, 5. A la izquierda, los vectores (6,1) y (2,4) forman un ángulo grande, de unos 68 grados: proporciones muy distintas. A la derecha, los vectores (6,8) y (9,12) son paralelos, con ángulo de 0 grados: misma proporción, distinta cantidad." src="__IMG_misma-distancia.png__" style="max-width:100%;" /></p>
+
+<p>Las tres medidas salen de una sola operación, el <strong>producto escalar</strong>, que ya conoces en el plano: \(\langle\mathbf u,\mathbf v\rangle=u_1v_1+u_2v_2\). Un espacio vectorial con un producto escalar se llama <strong>espacio euclídeo</strong>: «espacio vectorial + producto escalar = espacio euclídeo». En este tema veremos cómo medir normas, ángulos y distancias; cómo descomponer un vector en direcciones perpendiculares (la proyección ortogonal); cómo fabricar bases de vectores perpendiculares (el método de Gram-Schmidt), y cómo encontrar el punto de un subespacio más cercano a un vector dado. Esta última idea es la base del ajuste por mínimos cuadrados del Tema 8.</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: una desigualdad con tres padres</span></h5>
+<p>La desigualdad más útil de este tema, \(|\langle\mathbf x,\mathbf y\rangle|\le\|\mathbf x\|\,\|\mathbf y\|\), tiene tres nombres. Augustin-Louis Cauchy la publicó en 1821 para sumas finitas, en su <em>Cours d'analyse</em>. En 1859 el ruso Viktor Bunyakovsky la demostró para integrales, pero su trabajo, publicado en San Petersburgo, apenas se leyó fuera de Rusia. En 1888 Hermann Schwarz volvió a descubrir la versión para integrales con una demostración muy elegante (la que veremos aquí, basada en un polinomio de segundo grado que nunca es negativo). Por eso en Europa occidental se habla de la desigualdad de Cauchy-Schwarz, y en Rusia, de Cauchy-Bunyakovsky.</p>
+</div>
+
+<h2>Producto escalar</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): producto escalar y espacio euclídeo</span></h5>
+<p>Sea \(E\) un espacio vectorial sobre \(\mathbb K\) (\(\mathbb R\) o \(\mathbb C\)). Un <strong>producto escalar</strong> (o producto interior) es una aplicación \(\langle\cdot,\cdot\rangle:E\times E\to\mathbb K\) que cumple, para todos \(\mathbf x,\mathbf y,\mathbf z\in E\) y \(\lambda\in\mathbb K\):</p>
+<ol>
+<li>\(\langle\mathbf x+\mathbf y,\mathbf z\rangle=\langle\mathbf x,\mathbf z\rangle+\langle\mathbf y,\mathbf z\rangle\);</li>
+<li>\(\langle\lambda\mathbf x,\mathbf y\rangle=\lambda\langle\mathbf x,\mathbf y\rangle\);</li>
+<li>\(\langle\mathbf x,\mathbf y\rangle=\overline{\langle\mathbf y,\mathbf x\rangle}\) (en \(\mathbb R\), simplemente \(\langle\mathbf x,\mathbf y\rangle=\langle\mathbf y,\mathbf x\rangle\): <em>simetría</em>);</li>
+<li>\(\langle\mathbf x,\mathbf x\rangle\ge0\), y \(\langle\mathbf x,\mathbf x\rangle=0\) si y solo si \(\mathbf x=\mathbf 0\).</li>
+</ol>
+<p>Un <strong>espacio euclídeo</strong> es un espacio vectorial en el que se ha fijado un producto escalar.</p>
+</div>
+
+<p>Las condiciones 1 y 2 dicen que el producto es lineal en el primer argumento; la 3, que el orden no importa (salvo conjugar, en \(\mathbb C\)), y la 4, que el producto de un vector consigo mismo es positivo, lo que permitirá definir su longitud.</p>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{1}\): tres productos escalares</span></h5>
+<ul>
+<li><strong>Producto escalar estándar en \(\mathbb R^n\):</strong> \(\langle\mathbf x,\mathbf y\rangle=x_1y_1+\dots+x_ny_n=\mathbf x^T\mathbf y\). Cumple 1, 2 y 3 claramente, y \(\langle\mathbf x,\mathbf x\rangle=x_1^2+\dots+x_n^2\ge0\), con igualdad solo si todas las componentes son 0.</li>
+<li><strong>Producto escalar estándar en \(\mathbb C^n\):</strong> \(\langle\mathbf x,\mathbf y\rangle=x_1\overline{y_1}+\dots+x_n\overline{y_n}\). El conjugado es imprescindible: así \(\langle\mathbf x,\mathbf x\rangle=|x_1|^2+\dots+|x_n|^2\) es real y positivo.</li>
+<li><strong>Un producto escalar entre funciones:</strong> en los polinomios \(\mathcal P_n\), \(\langle p,q\rangle=\int_0^1p(x)\,q(x)\,dx\). Las condiciones 1–3 se deben a la linealidad de la integral, y \(\langle p,p\rangle=\int_0^1p(x)^2dx\ge0\) solo se anula si \(p\) es el polinomio nulo (un polinomio no nulo solo tiene un número finito de raíces).</li>
+</ul>
+</div>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{2}\): una operación que no es un producto escalar</span></h5>
+<p>¿Es un producto escalar en \(\mathbb R^n\) la operación \(\langle\mathbf x,\mathbf y\rangle=(x_1+2y_1)+(x_2+2y_2)+\dots+(x_n+2y_n)\)?</p>
+<dl><dt>Solución</dt><dd>
+<p>No. Basta que falle una condición. Por ejemplo, la 4: con \(\mathbf x=(-1,0,\dots,0)\), \(\langle\mathbf x,\mathbf x\rangle=-1-2=-3&lt;0\). También falla la 2: con \(\mathbf x=\mathbf y=(1,0,\dots,0)\) y \(\lambda=2\), \(\langle2\mathbf x,\mathbf y\rangle=2+2=4\), pero \(2\langle\mathbf x,\mathbf y\rangle=2\cdot3=6\). El problema es que la expresión no multiplica las componentes de \(\mathbf x\) por las de \(\mathbf y\): las suma.</p>
+</dd></dl>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): propiedades del producto escalar</span></h5>
+<p>En un espacio euclídeo, para todos \(\mathbf x,\mathbf y,\mathbf z\in E\) y \(\lambda\in\mathbb K\):</p>
+<ol>
+<li>\(\langle\mathbf x,\mathbf y+\mathbf z\rangle=\langle\mathbf x,\mathbf y\rangle+\langle\mathbf x,\mathbf z\rangle\);</li>
+<li>\(\langle\mathbf x,\lambda\mathbf y\rangle=\overline\lambda\,\langle\mathbf x,\mathbf y\rangle\) (en \(\mathbb R\), \(=\lambda\langle\mathbf x,\mathbf y\rangle\));</li>
+<li>\(\langle\mathbf x,\mathbf 0\rangle=\langle\mathbf 0,\mathbf x\rangle=0\);</li>
+<li>\(\langle\mathbf x,\mathbf x\rangle\in\mathbb R\).</li>
+</ol>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Todas salen de la condición 3 (simetría conjugada), que permite pasar al primer argumento:</p>
+<ol>
+<li>\(\langle\mathbf x,\mathbf y+\mathbf z\rangle=\overline{\langle\mathbf y+\mathbf z,\mathbf x\rangle}=\overline{\langle\mathbf y,\mathbf x\rangle}+\overline{\langle\mathbf z,\mathbf x\rangle}=\langle\mathbf x,\mathbf y\rangle+\langle\mathbf x,\mathbf z\rangle\).</li>
+<li>\(\langle\mathbf x,\lambda\mathbf y\rangle=\overline{\langle\lambda\mathbf y,\mathbf x\rangle}=\overline{\lambda\langle\mathbf y,\mathbf x\rangle}=\overline\lambda\,\overline{\langle\mathbf y,\mathbf x\rangle}=\overline\lambda\,\langle\mathbf x,\mathbf y\rangle\).</li>
+<li>\(\langle\mathbf 0,\mathbf x\rangle=\langle0\cdot\mathbf 0,\mathbf x\rangle=0\cdot\langle\mathbf 0,\mathbf x\rangle=0\), y \(\langle\mathbf x,\mathbf 0\rangle=\overline{\langle\mathbf 0,\mathbf x\rangle}=0\).</li>
+<li>\(\langle\mathbf x,\mathbf x\rangle=\overline{\langle\mathbf x,\mathbf x\rangle}\), y un número complejo igual a su conjugado es real. \(\blacksquare\)</li>
+</ol>
+</dd></dl>
+
+<p>En un espacio euclídeo <strong>real</strong> (el caso más habitual en este curso), el producto escalar es lineal en cada uno de sus dos argumentos: se dice que es <em>bilineal</em>. A partir de aquí, salvo que se diga otra cosa, trabajaremos en \(\mathbb R\).</p>
+
+<h3>Expresión matricial: la matriz de Gram</h3>
+
+<p>Si \(\{\mathbf v_1,\dots,\mathbf v_n\}\) es una base de \(E\) y escribimos \(\mathbf x=\sum_i\alpha_i\mathbf v_i\), \(\mathbf y=\sum_j\beta_j\mathbf v_j\), por la bilinealidad</p>
+<p>\[ \langle\mathbf x,\mathbf y\rangle=\sum_{i=1}^n\sum_{j=1}^n\alpha_i\beta_j\langle\mathbf v_i,\mathbf v_j\rangle=\boldsymbol\alpha^T\,G\,\boldsymbol\beta, \]</p>
+<p>donde \(\boldsymbol\alpha\), \(\boldsymbol\beta\) son las coordenadas y \(G\) es la <strong>matriz de Gram</strong> de la base, con entradas \(g_{ij}=\langle\mathbf v_i,\mathbf v_j\rangle\):</p>
+<p>\[ G=\begin{pmatrix}\langle\mathbf v_1,\mathbf v_1\rangle&amp;\cdots&amp;\langle\mathbf v_1,\mathbf v_n\rangle\\ \vdots&amp;\ddots&amp;\vdots\\ \langle\mathbf v_n,\mathbf v_1\rangle&amp;\cdots&amp;\langle\mathbf v_n,\mathbf v_n\rangle\end{pmatrix}. \]</p>
+<p>Así, <strong>un producto escalar queda determinado por los productos de los vectores de una base</strong>, igual que una aplicación lineal quedaba determinada por las imágenes de una base. Para el producto estándar y la base canónica, \(G=I\). Por la simetría, \(G\) es simétrica (\(g_{ij}=g_{ji}\)). Y, recíprocamente:</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): productos escalares en \(\mathbb R^n\)</span></h5>
+<p>Sea \(A\in\mathbb R_{n\times n}\). La operación \(\langle\mathbf x,\mathbf y\rangle_A=\mathbf x^TA\,\mathbf y\) es un producto escalar en \(\mathbb R^n\) si y solo si \(A\) es simétrica y <strong>definida positiva</strong>, es decir, \(\mathbf x^TA\mathbf x&gt;0\) para todo \(\mathbf x\neq\mathbf 0\). Para una matriz simétrica, esto equivale a que todos sus autovalores sean positivos.</p>
+</div>
+<dl><dt>Idea de la demostración</dt><dd>
+<p>Las condiciones 1 y 2 se cumplen siempre, por las propiedades del producto de matrices. La simetría equivale a \(\mathbf x^TA\mathbf y=\mathbf y^TA\mathbf x=\mathbf x^TA^T\mathbf y\) para todos \(\mathbf x,\mathbf y\), es decir, \(A=A^T\) (tomando \(\mathbf x=\mathbf e_i\), \(\mathbf y=\mathbf e_j\)). Y la condición 4 es exactamente la definición de matriz definida positiva. La equivalencia con los autovalores se apoya en que toda matriz simétrica se diagonaliza con una base ortonormal de autovectores, un resultado que se ve en el Ejercicio 7.2.6. \(\blacksquare\)</p>
+</dd></dl>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{3}\): un producto escalar no estándar</span></h5>
+<p>Demuestra que \(\langle\mathbf x,\mathbf y\rangle=x_1y_1+2x_1y_2+2x_2y_1+5x_2y_2\) es un producto escalar en \(\mathbb R^2\).</p>
+<dl><dt>Solución</dt><dd>
+<p>Se escribe como \(\mathbf x^TA\mathbf y\) con \(A=\begin{pmatrix}1&amp;2\\2&amp;5\end{pmatrix}\), que es simétrica. Para ver que es definida positiva, completamos cuadrados:</p>
+<p>\[ \langle\mathbf x,\mathbf x\rangle=x_1^2+4x_1x_2+5x_2^2=(x_1+2x_2)^2+x_2^2\ge0, \]</p>
+<p>y vale 0 solo si \(x_2=0\) y \(x_1+2x_2=0\), es decir, si \(\mathbf x=\mathbf 0\). Es un producto escalar. (También: \(\operatorname{tr}A=6\) y \(\det A=1\), así que los dos autovalores son positivos.)</p>
+</dd></dl>
+</div>
+
+<h2>Norma</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{2}\): norma y vector unitario</span></h5>
+<p>En un espacio euclídeo, la <strong>norma</strong> (o módulo, o longitud) de un vector \(\mathbf x\) es el número real no negativo</p>
+<p>\[ \|\mathbf x\|=\sqrt{\langle\mathbf x,\mathbf x\rangle}. \]</p>
+<p>Un vector de norma 1 se llama <strong>unitario</strong>. Si \(\mathbf x\neq\mathbf 0\), el vector \(\hat{\mathbf x}=\dfrac{\mathbf x}{\|\mathbf x\|}\) es unitario y tiene la misma dirección y sentido que \(\mathbf x\): se dice que hemos <strong>normalizado</strong> \(\mathbf x\).</p>
+</div>
+
+<p>Con el producto estándar de \(\mathbb R^n\), \(\|\mathbf x\|=\sqrt{x_1^2+\dots+x_n^2}\): en \(\mathbb R^2\) y \(\mathbb R^3\) es la longitud de la flecha, por el teorema de Pitágoras. La norma cumple \(\|\lambda\mathbf x\|=|\lambda|\,\|\mathbf x\|\), porque \(\langle\lambda\mathbf x,\lambda\mathbf x\rangle=\lambda^2\langle\mathbf x,\mathbf x\rangle\); de ahí que \(\hat{\mathbf x}\) tenga norma \(\frac{1}{\|\mathbf x\|}\|\mathbf x\|=1\).</p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{4}\) (Laboratorio): el tamaño de una disolución</span></h5>
+<p><em>Contexto.</em> Dos disoluciones contienen \(\mathbf u=(3,4)\) y \(\mathbf v=(6,8)\) gramos de los solutos \(A\) y \(B\). Calcula sus normas e interprétalas. Normaliza \(\mathbf u\).</p>
+<dl><dt>Solución</dt><dd>
+<p>\(\|\mathbf u\|=\sqrt{9+16}=5\) y \(\|\mathbf v\|=\sqrt{36+64}=10\). La norma combina las cantidades de los dos solutos en una sola medida de la «cantidad total» de la disolución: \(\mathbf v=2\mathbf u\) tiene el doble de todo, y \(\|\mathbf v\|=2\|\mathbf u\|\). Normalizando, \(\hat{\mathbf u}=(0.6,\ 0.8)\): describe la <em>proporción</em> de solutos de \(\mathbf u\), sin su tamaño. Como \(\mathbf v\) tiene la misma proporción, \(\hat{\mathbf v}=\hat{\mathbf u}\).</p>
+</dd></dl>
+</div>
+
+<p>Con otros productos escalares, la norma mide el tamaño «a la manera» de la matriz \(A\): si \(\langle\mathbf x,\mathbf y\rangle_A=\mathbf x^TA\mathbf y\) y \(A\) penaliza más una dirección, los vectores en esa dirección resultan más «largos». Así se modelan espacios <em>anisótropos</em>, en los que no todas las direcciones son equivalentes (Ejercicio 7.1.5), y así se define en estadística la distancia de Mahalanobis (sección 7.3).</p>
+
+<h2>Desigualdad de Cauchy-Schwarz y ángulo</h2>
+
+<p>En el plano, con el producto estándar, se cumple la fórmula clásica \(\langle\mathbf u,\mathbf v\rangle=\|\mathbf u\|\,\|\mathbf v\|\cos\alpha\), donde \(\alpha\) es el ángulo entre los vectores. Se deduce del <em>teorema del coseno</em>: en un triángulo de lados \(a\), \(b\), \(c\), con \(\alpha\) el ángulo opuesto al lado \(a\), \(a^2=b^2+c^2-2bc\cos\alpha\). Aplicado al triángulo de lados \(\mathbf u\), \(\mathbf v\) y \(\mathbf u-\mathbf v\):</p>
+<p>\[ \|\mathbf u-\mathbf v\|^2=\|\mathbf u\|^2+\|\mathbf v\|^2-2\|\mathbf u\|\,\|\mathbf v\|\cos\alpha. \]</p>
+<p>Pero, desarrollando con la bilinealidad, \(\|\mathbf u-\mathbf v\|^2=\langle\mathbf u-\mathbf v,\mathbf u-\mathbf v\rangle=\|\mathbf u\|^2+\|\mathbf v\|^2-2\langle\mathbf u,\mathbf v\rangle\). Comparando, \(\langle\mathbf u,\mathbf v\rangle=\|\mathbf u\|\,\|\mathbf v\|\cos\alpha\).</p>
+
+<dl><dt>Demostración del teorema del coseno</dt><dd>
+<p>Trazamos la altura \(h\) sobre el lado \(c\) desde el vértice opuesto. Si su pie cae dentro del lado, lo divide en dos trozos \(x\) y \(c-x\), con \(x=b\cos\alpha\) (el trozo adyacente al ángulo \(\alpha\)). Por Pitágoras en los dos triángulos rectángulos, \(b^2=x^2+h^2\) y \(a^2=(c-x)^2+h^2\). Restando, \(a^2-b^2=c^2-2cx\), es decir, \(a^2=b^2+c^2-2bc\cos\alpha\). (Si el pie cae fuera del lado, el razonamiento es el mismo con \(x\) negativo.) \(\blacksquare\)</p>
+</dd></dl>
+
+<p>En un espacio euclídeo cualquiera no hay dibujo, así que damos la vuelta al razonamiento y <em>definimos</em> el ángulo a partir del producto escalar. Para que la definición tenga sentido, el cociente \(\frac{\langle\mathbf u,\mathbf v\rangle}{\|\mathbf u\|\|\mathbf v\|}\) debe estar entre \(-1\) y \(1\). Lo garantiza la siguiente desigualdad.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{3}\): desigualdades de Cauchy-Schwarz y triangular</span></h5>
+<p>En un espacio euclídeo, para todos \(\mathbf x,\mathbf y\):</p>
+<ol>
+<li><strong>Cauchy-Schwarz:</strong> \(|\langle\mathbf x,\mathbf y\rangle|\le\|\mathbf x\|\,\|\mathbf y\|\), con igualdad si y solo si \(\mathbf x\) e \(\mathbf y\) son linealmente dependientes.</li>
+<li><strong>Triangular:</strong> \(\|\mathbf x+\mathbf y\|\le\|\mathbf x\|+\|\mathbf y\|\).</li>
+</ol>
+</div>
+<dl><dt>Demostración (caso real)</dt><dd>
+<ol>
+<li>Si \(\mathbf y=\mathbf 0\), los dos lados valen 0. Si no, para todo \(t\in\mathbb R\),
+<p>\[ 0\le\|\mathbf x-t\mathbf y\|^2=\|\mathbf x\|^2-2t\,\langle\mathbf x,\mathbf y\rangle+t^2\|\mathbf y\|^2. \]</p>
+Es un polinomio de segundo grado en \(t\) que nunca es negativo, así que no puede tener dos raíces reales distintas: su discriminante es \(\le0\), es decir, \(4\langle\mathbf x,\mathbf y\rangle^2-4\|\mathbf x\|^2\|\mathbf y\|^2\le0\), que es la desigualdad. Hay igualdad si y solo si el polinomio tiene una raíz \(t_0\), es decir, si \(\mathbf x-t_0\mathbf y=\mathbf 0\): los vectores son proporcionales.</li>
+<li>\(\|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+2\langle\mathbf x,\mathbf y\rangle+\|\mathbf y\|^2\le\|\mathbf x\|^2+2\|\mathbf x\|\|\mathbf y\|+\|\mathbf y\|^2=(\|\mathbf x\|+\|\mathbf y\|)^2\), usando Cauchy-Schwarz. Se toma la raíz cuadrada. \(\blacksquare\)</li>
+</ol>
+</dd></dl>
+
+<p>La desigualdad triangular dice que un lado de un triángulo nunca es más largo que la suma de los otros dos: el camino directo es el más corto.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{3}\): ángulo entre dos vectores</span></h5>
+<p>En un espacio euclídeo real, el <strong>ángulo</strong> entre dos vectores no nulos \(\mathbf u\), \(\mathbf v\) es el único \(\alpha\in[0,\pi]\) tal que</p>
+<p>\[ \cos\alpha=\frac{\langle\mathbf u,\mathbf v\rangle}{\|\mathbf u\|\,\|\mathbf v\|}=\langle\hat{\mathbf u},\hat{\mathbf v}\rangle. \]</p>
+</div>
+
+<p>El coseno mide lo alineados que están los vectores, <em>sin importar su tamaño</em> (es el producto escalar de los vectores normalizados):</p>
+<ul>
+<li>\(\cos\alpha=1\) (\(\alpha=0\)): misma dirección y sentido;</li>
+<li>\(\cos\alpha=0\) (\(\alpha=\pi/2\)): perpendiculares u <strong>ortogonales</strong>;</li>
+<li>\(\cos\alpha=-1\) (\(\alpha=\pi\)): misma dirección y sentido opuesto.</li>
+</ul>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{5}\) (Laboratorio): ¿qué disoluciones tienen proporciones más parecidas?</span></h5>
+<p><em>Contexto.</em> Tenemos dos parejas de disoluciones de los solutos \(A\) y \(B\) (en gramos): \(\mathbf u=(3,4)\), \(\mathbf v=(6,8)\) y \(\mathbf x=(10,5)\), \(\mathbf y=(8,9)\). ¿Qué pareja tiene proporciones de solutos más parecidas?</p>
+<dl><dt>Solución</dt><dd>
+<p>Los productos escalares son \(\langle\mathbf u,\mathbf v\rangle=18+32=50\) y \(\langle\mathbf x,\mathbf y\rangle=80+45=125\). Que el segundo sea mayor no significa nada: el producto escalar crece con el tamaño de los vectores. Hay que normalizar, es decir, calcular el ángulo:</p>
+<p>\[ \cos\alpha_1=\frac{50}{5\cdot10}=1\ \Longrightarrow\ \alpha_1=0^\circ, \]</p>
+<p>\[ \cos\alpha_2=\frac{125}{\sqrt{125}\,\sqrt{145}}=\sqrt{\frac{125}{145}}\approx0.9285\ \Longrightarrow\ \alpha_2\approx21.8^\circ. \]</p>
+<p>Las disoluciones \(\mathbf u\) y \(\mathbf v\) tienen exactamente la misma proporción (una es el doble de la otra); \(\mathbf x\) e \(\mathbf y\) tienen proporciones parecidas, pero no iguales: en \(\mathbf x\) domina \(A\), y en \(\mathbf y\), \(B\).</p>
+</dd></dl>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en el libro de Kuttler en LibreTexts: <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/04%3A_R/4.04%3A_Longitud_de_un_Vector">longitud de un vector</a> y <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/04%3A_R/4.07%3A_El_producto_Dot">el producto escalar, la desigualdad de Cauchy-Schwarz y el ángulo entre vectores</a>.</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) __F1__</span></h5>
+<p>Sean \(\mathbf u,\mathbf v\in\mathbb R^n\) con \(\|\mathbf u\|=1\), \(\langle\mathbf u,\mathbf v\rangle=2\) y \(\|\mathbf v\|=3\). Calcula \(\|\mathbf u+\mathbf v\|\) y \(\|\mathbf u-\mathbf v\|\).</p>
+<dl><dt>Pista</dt><dd><p>Calcula primero el cuadrado de la norma y desarrolla el producto escalar.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>\(\|\mathbf u+\mathbf v\|^2=\|\mathbf u\|^2+2\langle\mathbf u,\mathbf v\rangle+\|\mathbf v\|^2=1+4+9=14\), así que \(\|\mathbf u+\mathbf v\|=\sqrt{14}\). Del mismo modo, \(\|\mathbf u-\mathbf v\|^2=1-4+9=6\) y \(\|\mathbf u-\mathbf v\|=\sqrt6\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) __F1__</span></h5>
+<p>En un espacio euclídeo real, dos vectores unitarios \(\mathbf u\) y \(\mathbf v\) forman un ángulo de \(60^\circ\). Calcula la longitud de \(2\mathbf u+\mathbf v\).</p>
+<dl><dt>Solución</dt><dd>
+<p>\(\langle\mathbf u,\mathbf v\rangle=1\cdot1\cdot\cos60^\circ=\frac12\). Entonces \(\|2\mathbf u+\mathbf v\|^2=4\|\mathbf u\|^2+4\langle\mathbf u,\mathbf v\rangle+\|\mathbf v\|^2=4+2+1=7\), y \(\|2\mathbf u+\mathbf v\|=\sqrt7\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) __F1__</span></h5>
+<p>Demuestra que \(\langle\mathbf x,\mathbf y\rangle=(x_1,x_2)\begin{pmatrix}1&amp;-1\\-1&amp;4\end{pmatrix}\begin{pmatrix}y_1\\y_2\end{pmatrix}\) es un producto escalar en \(\mathbb R^2\). Calcula con él la norma de \((1,1)\) y compárala con la norma estándar.</p>
+<dl><dt>Solución</dt><dd>
+<p>La matriz es simétrica, y \(\langle\mathbf x,\mathbf x\rangle=x_1^2-2x_1x_2+4x_2^2=(x_1-x_2)^2+3x_2^2\ge0\), con igualdad solo si \(x_2=0\) y \(x_1=x_2\), es decir, \(\mathbf x=\mathbf 0\). Por el Teorema 7.1.2, es un producto escalar. Con él, \(\|(1,1)\|=\sqrt{0+3}=\sqrt3\approx1.73\), frente a \(\sqrt2\approx1.41\) con el producto estándar: la norma depende del producto escalar elegido.</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) __F2__</span></h5>
+<p>Demuestra que en un espacio euclídeo real se cumplen:</p>
+<ol>
+<li>\(\|\mathbf x\|=0\) si y solo si \(\mathbf x=\mathbf 0\), y \(\|\alpha\mathbf x\|=|\alpha|\,\|\mathbf x\|\).</li>
+<li>La <strong>ley del paralelogramo:</strong> \(\|\mathbf x+\mathbf y\|^2+\|\mathbf x-\mathbf y\|^2=2\|\mathbf x\|^2+2\|\mathbf y\|^2\). Interprétala geométricamente.</li>
+<li>\(\|\mathbf x+\mathbf y\|=\|\mathbf x\|+\|\mathbf y\|\) si y solo si uno de los vectores es un múltiplo no negativo del otro.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(\|\mathbf x\|=0\iff\langle\mathbf x,\mathbf x\rangle=0\iff\mathbf x=\mathbf 0\), por la condición 4. Y \(\|\alpha\mathbf x\|^2=\langle\alpha\mathbf x,\alpha\mathbf x\rangle=\alpha^2\|\mathbf x\|^2\), luego \(\|\alpha\mathbf x\|=|\alpha|\,\|\mathbf x\|\).</li>
+<li>\(\|\mathbf x\pm\mathbf y\|^2=\|\mathbf x\|^2\pm2\langle\mathbf x,\mathbf y\rangle+\|\mathbf y\|^2\); al sumar ambas, los términos cruzados se cancelan. Geométricamente: en un paralelogramo, la suma de los cuadrados de las dos diagonales es igual a la suma de los cuadrados de los cuatro lados.</li>
+<li>Repitiendo la demostración de la desigualdad triangular, hay igualdad si y solo si \(\langle\mathbf x,\mathbf y\rangle=\|\mathbf x\|\,\|\mathbf y\|\). Por el caso de igualdad de Cauchy-Schwarz, los vectores son proporcionales; si \(\mathbf y\neq\mathbf 0\) y \(\mathbf x=\lambda\mathbf y\), entonces \(\langle\mathbf x,\mathbf y\rangle=\lambda\|\mathbf y\|^2\) y \(\|\mathbf x\|\|\mathbf y\|=|\lambda|\|\mathbf y\|^2\), que coinciden si y solo si \(\lambda\ge0\). Geométricamente: el triángulo degenera en un segmento, con los dos vectores en la misma dirección y sentido.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) __F2__</span></h5>
+<p>En una región de la atmósfera, la resistencia al movimiento de un avión depende de la dirección. Para modelar esta anisotropía se usa en \(\mathbb R^2\) el producto escalar \(\langle\mathbf x,\mathbf y\rangle_A=\mathbf x^TA\mathbf y\), con \(A=\begin{pmatrix}4&amp;1\\1&amp;2\end{pmatrix}\).</p>
+<ol>
+<li>Comprueba que \(\langle\cdot,\cdot\rangle_A\) es un producto escalar.</li>
+<li>Da una fórmula para \(\|\mathbf x\|_A\) y calcula la norma del desplazamiento \((3,2)\).</li>
+<li>Calcula \(\|\mathbf x_1\|_A\) y \(\|\mathbf x_2\|_A\) para \(\mathbf x_1=(3,0)\) y \(\mathbf x_2=(0,3)\). ¿Cuál «cuesta» más?</li>
+<li>Explica por qué la norma euclídea habitual no distingue estos desplazamientos.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(A\) es simétrica, \(\operatorname{tr}A=6&gt;0\) y \(\det A=7&gt;0\): sus dos autovalores son positivos y \(A\) es definida positiva.</li>
+<li>\(\|\mathbf x\|_A^2=4x_1^2+2x_1x_2+2x_2^2\). Para \((3,2)\): \(36+12+8=56\), así que \(\|(3,2)\|_A=\sqrt{56}\approx7.48\).</li>
+<li>\(\|\mathbf x_1\|_A=\sqrt{36}=6\) y \(\|\mathbf x_2\|_A=\sqrt{18}\approx4.24\). El desplazamiento horizontal tiene mayor magnitud en esta geometría: cuesta más avanzar en la dirección \(x\).</li>
+<li>Con la norma estándar, ambos miden 3: trata todas las direcciones por igual (espacio isótropo). La matriz \(A\) pesa más la dirección \(x\) (\(a_{11}=4\)) que la \(y\) (\(a_{22}=2\)), y así refleja que el aire ofrece más resistencia en una dirección que en otra.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) __F2__</span></h5>
+<p>En el espacio de polinomios \(\mathcal P_2\) con el producto escalar \(\langle p,q\rangle=\int_0^1p(x)\,q(x)\,dx\):</p>
+<ol>
+<li>Calcula el ángulo entre \(x+3\) y \(2x+4\).</li>
+<li>Encuentra un polinomio no nulo de grado como mucho 1 que sea ortogonal a \(x+3\).</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(\langle x+3,2x+4\rangle=\int_0^1(2x^2+10x+12)\,dx=\frac23+5+12=\frac{53}3\); \(\|x+3\|^2=\int_0^1(x^2+6x+9)\,dx=\frac{37}3\); \(\|2x+4\|^2=\int_0^1(4x^2+16x+16)\,dx=\frac{76}3\). Así,
+<p>\[ \cos\alpha=\frac{53/3}{\sqrt{37/3}\,\sqrt{76/3}}=\frac{53}{\sqrt{2812}}\approx0.99947\ \Longrightarrow\ \alpha\approx1.9^\circ. \]</p>
+Son casi «paralelos»: en \([0,1]\), las dos funciones son casi proporcionales.</li>
+<li>Buscamos \(a+bx\) con \(\int_0^1(x+3)(a+bx)\,dx=\frac72a+\frac{11}6b=0\). Por ejemplo, \(a=11\), \(b=-21\): el polinomio \(11-21x\) es ortogonal a \(x+3\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{7}\) __F3__</span></h5>
+<p>Supongamos que trabajamos en \(\mathbb C^n\). Explica por qué no se puede pedir a un producto escalar complejo la simetría «sin conjugar», \(\langle\mathbf x,\mathbf y\rangle=\langle\mathbf y,\mathbf x\rangle\), junto con las demás condiciones.</p>
+<dl><dt>Pista</dt><dd><p>Calcula \(\langle i\mathbf x,i\mathbf x\rangle\) de dos formas.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>Con la simetría sin conjugar, el producto sería lineal en los dos argumentos, y entonces, para \(\mathbf x\neq\mathbf 0\),</p>
+<p>\[ \langle i\mathbf x,i\mathbf x\rangle=i\cdot i\,\langle\mathbf x,\mathbf x\rangle=-\langle\mathbf x,\mathbf x\rangle. \]</p>
+<p>Si \(\langle\mathbf x,\mathbf x\rangle&gt;0\), el vector \(i\mathbf x\) tendría \(\langle i\mathbf x,i\mathbf x\rangle&lt;0\), en contra de la condición 4. Por eso en \(\mathbb C\) se exige \(\langle\mathbf x,\mathbf y\rangle=\overline{\langle\mathbf y,\mathbf x\rangle}\): entonces \(\langle i\mathbf x,i\mathbf x\rangle=i\,\overline{i}\,\langle\mathbf x,\mathbf x\rangle=\langle\mathbf x,\mathbf x\rangle\), y la norma tiene sentido.</p>
+</dd></dl>
+</div>

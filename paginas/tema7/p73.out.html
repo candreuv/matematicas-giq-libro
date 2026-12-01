@@ -1,0 +1,206 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Calcular distancias entre vectores con el producto escalar.</li>
+<li>Conocer el teorema de Pitágoras en un espacio euclídeo cualquiera.</li>
+<li>Calcular el complemento ortogonal de un subespacio y descomponer un vector en una parte del subespacio y otra perpendicular.</li>
+<li>Saber que el vector de un subespacio más cercano a uno dado es su proyección ortogonal, y calcular la distancia a un subespacio.</li>
+<li>Usar la distancia a un plano para decidir qué resultado experimental está más cerca de cumplir una restricción.</li>
+</ul>
+</div>
+
+<h2>Motivación: el resultado válido más cercano</h2>
+
+<p>En el laboratorio, las disoluciones que buscamos suelen tener que cumplir alguna restricción: una proporción fija entre componentes, un balance, una condición de neutralidad... Cuando la restricción es lineal y homogénea, las disoluciones válidas forman un <strong>subespacio</strong>. Pero los experimentos reales tienen errores, y lo normal es que el resultado obtenido no esté exactamente en ese subespacio. Surgen entonces dos preguntas muy prácticas: <em>¿cuál de mis resultados está más cerca de ser válido?</em> y <em>¿cuál es la disolución válida más parecida a la que he obtenido?</em></p>
+
+<p>Para responderlas necesitamos medir la distancia de un vector a un subespacio, un conjunto con infinitos vectores. Veremos que la respuesta es sorprendentemente sencilla: el punto más cercano es la proyección ortogonal. Esta misma idea es la que usaremos en el Tema 8 para ajustar rectas a datos experimentales por mínimos cuadrados.</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: Mahalanobis y la distancia que tiene en cuenta la dispersión</span></h5>
+<p>Prasanta Chandra Mahalanobis fue un físico indio que se pasó a la estadística casi por casualidad: en 1915, de camino a Cambridge, compró en una librería unos volúmenes de la revista <em>Biometrika</em> y se quedó fascinado. De vuelta en Calcuta fundó en 1931 el Instituto Indio de Estadística y diseñó los grandes muestreos con los que la India planificó su economía tras la independencia. En 1936, estudiando medidas de cráneos de distintas poblaciones, propuso una distancia que no trata todas las variables por igual: tiene en cuenta cuánto varía cada una y cómo están relacionadas entre sí. Esa «distancia de Mahalanobis» es una distancia euclídea con un producto escalar no estándar, y hoy se usa en todas partes, desde el control de calidad de procesos químicos hasta la detección de fraudes.</p>
+</div>
+
+<h2>Distancia y teorema de Pitágoras</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): distancia</span></h5>
+<p>En un espacio euclídeo, la <strong>distancia</strong> entre dos vectores \(\mathbf u\) y \(\mathbf v\) es</p>
+<p>\[ d(\mathbf u,\mathbf v)=\|\mathbf u-\mathbf v\|. \nonumber \]</p>
+</div>
+
+<p>Con el producto estándar de \(\mathbb R^n\), es la distancia habitual entre los extremos de las flechas: \(d(\mathbf u,\mathbf v)=\sqrt{(u_1-v_1)^2+\dots+(u_n-v_n)^2}\). Por las propiedades de la norma, \(d(\mathbf u,\mathbf v)\ge0\) y solo vale 0 si \(\mathbf u=\mathbf v\); \(d(\mathbf u,\mathbf v)=d(\mathbf v,\mathbf u)\), y se cumple la desigualdad triangular \(d(\mathbf u,\mathbf w)\le d(\mathbf u,\mathbf v)+d(\mathbf v,\mathbf w)\).</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): teorema de Pitágoras</span></h5>
+<p>En un espacio euclídeo real, \(\mathbf x\perp\mathbf y\) si y solo si</p>
+<p>\[ \|\mathbf x+\mathbf y\|^2=\|\mathbf x\|^2+\|\mathbf y\|^2. \nonumber \]</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Desarrollando, \(\|\mathbf x+\mathbf y\|^2=\langle\mathbf x+\mathbf y,\mathbf x+\mathbf y\rangle=\|\mathbf x\|^2+2\langle\mathbf x,\mathbf y\rangle+\|\mathbf y\|^2\). La igualdad del enunciado se cumple si y solo si \(\langle\mathbf x,\mathbf y\rangle=0\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Es el teorema de Pitágoras de siempre (los catetos son \(\mathbf x\) e \(\mathbf y\), y la hipotenusa, \(\mathbf x+\mathbf y\)), pero ahora válido en cualquier espacio euclídeo, incluso entre funciones o polinomios.</p>
+
+<h2>Complemento ortogonal</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{2}\): complemento ortogonal</span></h5>
+<p>Si \(F\) es un subespacio de un espacio euclídeo \(E\), su <strong>complemento ortogonal</strong> es el conjunto de los vectores perpendiculares a todos los de \(F\):</p>
+<p>\[ F^\perp=\{\mathbf x\in E:\ \langle\mathbf x,\mathbf y\rangle=0\ \text{para todo }\mathbf y\in F\}. \nonumber \]</p>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): propiedades del complemento ortogonal</span></h5>
+<p>Sea \(F\) un subespacio de un espacio euclídeo \(E\) de dimensión \(n\).</p>
+<ol>
+<li>\(F^\perp\) es un subespacio. Si \(\{\mathbf v_1,\dots,\mathbf v_k\}\) es una base de \(F\), basta comprobar la perpendicularidad con ella: \(\mathbf x\in F^\perp\) si y solo si \(\langle\mathbf x,\mathbf v_i\rangle=0\) para \(i=1,\dots,k\).</li>
+<li>Todo \(\mathbf u\in E\) se escribe de forma única como \(\mathbf u=\mathbf u_F+\mathbf u_\perp\), con \(\mathbf u_F\in F\) y \(\mathbf u_\perp\in F^\perp\). Además, \(\mathbf u_F=\mathbf p_F(\mathbf u)\).</li>
+<li>\(\dim F+\dim F^\perp=n\).</li>
+</ol>
+</div>
+<dl><dt>Demostración</dt><dd>
+<ol>
+<li>Si \(\mathbf x\) es perpendicular a los \(\mathbf v_i\), lo es a toda combinación suya: \(\langle\mathbf x,\sum\alpha_i\mathbf v_i\rangle=\sum\alpha_i\langle\mathbf x,\mathbf v_i\rangle=0\). El recíproco es obvio. Así, \(F^\perp\) es el conjunto de soluciones de un sistema lineal homogéneo (las \(k\) ecuaciones \(\langle\mathbf x,\mathbf v_i\rangle=0\)), y por tanto un subespacio.</li>
+<li><em>Existencia:</em> tomamos una base ortogonal de \(F\) (por Gram-Schmidt) y \(\mathbf u_F=\mathbf p_F(\mathbf u)\), \(\mathbf u_\perp=\mathbf u-\mathbf p_F(\mathbf u)\), que está en \(F^\perp\) por el Teorema 7.2.2. <em>Unicidad:</em> si \(\mathbf u_F+\mathbf u_\perp=\mathbf u'_F+\mathbf u'_\perp\), el vector \(\mathbf w=\mathbf u_F-\mathbf u'_F=\mathbf u'_\perp-\mathbf u_\perp\) está en \(F\) y en \(F^\perp\), así que \(\langle\mathbf w,\mathbf w\rangle=0\) y \(\mathbf w=\mathbf 0\).</li>
+<li>Si \(\{\mathbf x_1,\dots,\mathbf x_k\}\) es una base ortogonal de \(F\), la completamos hasta una base de \(E\) y le aplicamos Gram-Schmidt. Los \(k\) primeros vectores no cambian, y salen \(n-k\) vectores nuevos, ortogonales a \(F\). Por el apartado 2, generan \(F^\perp\) (la parte \(\mathbf u_\perp\) de cada vector es combinación de ellos), así que \(\dim F^\perp=n-k\). \(\blacksquare\)</li>
+</ol>
+</dd></dl>
+
+<p>En \(\mathbb R^3\), el complemento ortogonal de un plano por el origen \(ax+by+cz=0\) es la recta generada por su <strong>vector normal</strong> \(\mathbf n=(a,b,c)\): la ecuación del plano es precisamente \(\langle\mathbf x,\mathbf n\rangle=0\). Y el complemento ortogonal de una recta es el plano perpendicular a ella. En general, si \(F=\operatorname{Col}(A)\), el apartado 1 dice que \(F^\perp\) son las soluciones de \(A^T\mathbf x=\mathbf 0\): \(\operatorname{Col}(A)^\perp=\operatorname{Nul}(A^T)\). Usaremos este hecho en el Tema 8.</p>
+
+<h2>Distancia de un vector a un subespacio</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{3}\): distancia a un subespacio</span></h5>
+<p>La distancia de un vector \(\mathbf u\) a un subespacio \(F\) es la menor de las distancias de \(\mathbf u\) a los vectores de \(F\):</p>
+<p>\[ d(\mathbf u,F)=\min\{d(\mathbf u,\mathbf v):\ \mathbf v\in F\}. \nonumber \]</p>
+</div>
+
+<p>Buscar un mínimo entre infinitos vectores parece difícil, pero el teorema de Pitágoras lo resuelve de un plumazo.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{3}\): la proyección ortogonal es la mejor aproximación</span></h5>
+<p>Sea \(F\) un subespacio de dimensión finita y \(\mathbf u\in E\). Para todo \(\mathbf v\in F\) distinto de \(\mathbf p_F(\mathbf u)\),</p>
+<p>\[ \|\mathbf u-\mathbf p_F(\mathbf u)\|&lt;\|\mathbf u-\mathbf v\|. \nonumber \]</p>
+<p>Por tanto, el vector de \(F\) más cercano a \(\mathbf u\) es su proyección ortogonal, y \(d(\mathbf u,F)=\|\mathbf u-\mathbf p_F(\mathbf u)\|\).</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Escribimos \(\mathbf u-\mathbf v=\big(\mathbf u-\mathbf p_F(\mathbf u)\big)+\big(\mathbf p_F(\mathbf u)-\mathbf v\big)\). El primer sumando es ortogonal a \(F\) (Teorema 7.2.2) y el segundo está en \(F\) (es una diferencia de vectores de \(F\)), así que son perpendiculares. Por Pitágoras,</p>
+<p>\[ \|\mathbf u-\mathbf v\|^2=\|\mathbf u-\mathbf p_F(\mathbf u)\|^2+\|\mathbf p_F(\mathbf u)-\mathbf v\|^2&gt;\|\mathbf u-\mathbf p_F(\mathbf u)\|^2, \nonumber \]</p>
+<p>porque el último término es positivo si \(\mathbf v\neq\mathbf p_F(\mathbf u)\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p style="text-align:center;"><img alt="Figura en tres dimensiones: un plano F por el origen, un vector u que sale del plano, su proyección ortogonal p sobre el plano y el segmento perpendicular de p a u, que mide la distancia de u al plano. También se dibuja otro vector v del plano, más alejado de u, con su distancia a u en línea discontinua: la hipotenusa del triángulo rectángulo, más larga que la perpendicular." src="__IMG_distancia-plano.png__" style="max-width:100%;" /></p>
+
+<p>Para un plano \(\pi:\ ax+by+cz=0\) de \(\mathbb R^3\) hay un atajo. Como \(\pi^\perp=\mathcal L\{\mathbf n\}\) con \(\mathbf n=(a,b,c)\), la parte de \(\mathbf u\) perpendicular al plano es su proyección sobre \(\mathbf n\): \(\mathbf u-\mathbf p_\pi(\mathbf u)=\mathbf p_{\mathbf n}(\mathbf u)\). Por tanto,</p>
+<p>\[ d(\mathbf u,\pi)=\|\mathbf p_{\mathbf n}(\mathbf u)\|=\frac{|\langle\mathbf u,\mathbf n\rangle|}{\|\mathbf n\|^2}\,\|\mathbf n\|=\frac{|\langle\mathbf u,\mathbf n\rangle|}{\|\mathbf n\|}=\frac{|au_1+bu_2+cu_3|}{\sqrt{a^2+b^2+c^2}}, \nonumber \]</p>
+<p>que es la fórmula clásica de la distancia de un punto a un plano (aquí, por el origen). Y el punto del plano más cercano es \(\mathbf p_\pi(\mathbf u)=\mathbf u-\frac{\langle\mathbf u,\mathbf n\rangle}{\|\mathbf n\|^2}\,\mathbf n\).</p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{1}\) (Laboratorio): ¿qué experimento se acerca más a una disolución válida?</span></h5>
+<p><em>Contexto.</em> Preparamos disoluciones de tres componentes \(A\), \(B\) y \(C\), con cantidades \((x,y,z)\), que por exigencias del proceso deben cumplir \(2x+z=3y\), es decir, \(2x-3y+z=0\). Dos experimentos han dado</p>
+<p>\[ \mathbf u=\begin{pmatrix}1\\2\\5\end{pmatrix},\qquad\mathbf v=\begin{pmatrix}3\\3\\1\end{pmatrix}. \nonumber \]</p>
+<ol>
+<li>Comprueba que las disoluciones válidas forman un subespacio \(\pi\).</li>
+<li>¿Son válidos los resultados? Si no, ¿cuál está más cerca de serlo?</li>
+<li>¿Cuál es la disolución válida más parecida a \(\mathbf u\)?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(\pi\) es el conjunto de soluciones de la ecuación lineal homogénea \(2x-3y+z=0\): es el núcleo de la matriz \((2\ \ {-3}\ \ 1)\), y por tanto un subespacio (Teorema 4.1.3). Es un plano por el origen, con vector normal \(\mathbf n=(2,-3,1)\) y \(\|\mathbf n\|=\sqrt{14}\).</li>
+<li>\(\langle\mathbf u,\mathbf n\rangle=2-6+5=1\neq0\) y \(\langle\mathbf v,\mathbf n\rangle=6-9+1=-2\neq0\): ninguno es válido. Sus distancias al plano son
+<p>\[ d(\mathbf u,\pi)=\frac{|1|}{\sqrt{14}}\approx0.27,\qquad d(\mathbf v,\pi)=\frac{|-2|}{\sqrt{14}}\approx0.53. \nonumber \]</p>
+El primer experimento está el doble de cerca de cumplir la restricción.</li>
+<li>Es la proyección de \(\mathbf u\) sobre \(\pi\):
+<p>\[ \mathbf p_\pi(\mathbf u)=\mathbf u-\frac{\langle\mathbf u,\mathbf n\rangle}{\|\mathbf n\|^2}\,\mathbf n=\begin{pmatrix}1\\2\\5\end{pmatrix}-\frac1{14}\begin{pmatrix}2\\-3\\1\end{pmatrix}=\frac1{14}\begin{pmatrix}12\\31\\69\end{pmatrix}. \nonumber \]</p>
+Comprobación: \(2\cdot12-3\cdot31+69=24-93+69=0\). Es la corrección más pequeña posible del resultado del experimento \(\mathbf u\) que cumple la restricción.</li>
+</ol>
+</dd></dl>
+</div>
+
+<p>La distancia depende del producto escalar elegido. En estadística y en control de procesos se usa a menudo la <strong>distancia de Mahalanobis</strong>, que mide lo lejos que está una observación \(\mathbf x\) de la media \(\boldsymbol\mu\) teniendo en cuenta la variabilidad de los datos:</p>
+<p>\[ d_M(\mathbf x,\boldsymbol\mu)=\sqrt{(\mathbf x-\boldsymbol\mu)^T\,\Sigma^{-1}\,(\mathbf x-\boldsymbol\mu)}, \nonumber \]</p>
+<p>donde \(\Sigma\) es la <em>matriz de covarianzas</em> de las variables (simétrica y definida positiva, como su inversa). Es la distancia asociada al producto escalar \(\langle\mathbf x,\mathbf y\rangle=\mathbf x^T\Sigma^{-1}\mathbf y\): las variables que varían mucho pesan poco, y las desviaciones que van «a favor» de la correlación entre variables cuentan menos que las que van en contra (Ejercicio 7.3.5).</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en el libro de Kuttler en LibreTexts: <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/04%3A_R/4.08%3A_Aviones_en_R">planos en \(\mathbb R^n\) y distancia de un punto a un plano</a> y <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/04%3A_R/4.11%3A_Ortogonalidad">complemento ortogonal y proyecciones</a>.</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Dado el plano \(F=\{(x,y,z)\in\mathbb R^3:\ 2x-y+z=0\}\), comprueba que su vector normal \(\mathbf n\) pertenece a \(F^\perp\) y calcula \(F^\perp\).</p>
+<dl><dt>Solución</dt><dd>
+<p>\(\mathbf n=(2,-1,1)\). Una base de \(F\) (con \(y=2x+z\)) es \(\{(1,2,0),\ (0,1,1)\}\), y \(\langle\mathbf n,(1,2,0)\rangle=2-2=0\), \(\langle\mathbf n,(0,1,1)\rangle=-1+1=0\). Por el Teorema 7.3.2, \(\mathbf n\in F^\perp\). Como \(\dim F^\perp=3-2=1\), \(F^\perp=\mathcal L\{(2,-1,1)\}\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Calcula la distancia de \(\mathbf u=(3,1)\) a la recta \(r:\ x-2y=0\) de \(\mathbb R^2\), y el punto de \(r\) más cercano a \(\mathbf u\). Deduce una fórmula para la distancia de un punto a una recta \(ax+by=0\).</p>
+<dl><dt>Solución</dt><dd>
+<p>La recta es \(\langle\mathbf x,\mathbf n\rangle=0\) con \(\mathbf n=(1,-2)\), así que, como para el plano, \(d(\mathbf u,r)=\frac{|\langle\mathbf u,\mathbf n\rangle|}{\|\mathbf n\|}=\frac{|3-2|}{\sqrt5}=\frac1{\sqrt5}\). El punto más cercano es \(\mathbf u-\frac{\langle\mathbf u,\mathbf n\rangle}{\|\mathbf n\|^2}\mathbf n=(3,1)-\frac15(1,-2)=(\frac{14}5,\frac75)\), que cumple \(\frac{14}5-\frac{14}5=0\). En general, \(d(\mathbf u,r)=\frac{|au_1+bu_2|}{\sqrt{a^2+b^2}}\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>En \(\mathbb R^4\) con el producto estándar, sea \(W=\mathcal L\{(1,1,-1,2),\ (1,1,1,-2)\}\).</p>
+<ol>
+<li>Halla una base ortonormal de \(W\).</li>
+<li>Calcula \(W^\perp\) y una base ortonormal suya.</li>
+<li>Da una base ortonormal de \(\mathbb R^4\) que contenga una base de \(W\).</li>
+<li>Calcula las proyecciones de \(\mathbf e_1=(1,0,0,0)\) sobre \(W\) y sobre \(W^\perp\). ¿Qué se obtiene al sumarlas?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Gram-Schmidt con \(\mathbf w_1=(1,1,-1,2)\) (\(\|\mathbf w_1\|^2=7\)) y \(\mathbf w_2=(1,1,1,-2)\) (\(\langle\mathbf w_2,\mathbf w_1\rangle=-3\)): \(\mathbf w_2+\frac37\mathbf w_1=\frac17(10,10,4,-8)\), que es proporcional a \((5,5,2,-4)\), de norma \(\sqrt{70}\). Base ortonormal: \(\left\{\frac1{\sqrt7}(1,1,-1,2),\ \frac1{\sqrt{70}}(5,5,2,-4)\right\}\).</li>
+<li>\(W^\perp\): \(x_1+x_2-x_3+2x_4=0\) y \(x_1+x_2+x_3-2x_4=0\). Sumando, \(x_2=-x_1\); restando, \(x_3=2x_4\). Así, \(W^\perp=\mathcal L\{(1,-1,0,0),\ (0,0,2,1)\}\), dos vectores que ya son ortogonales. Base ortonormal: \(\left\{\frac1{\sqrt2}(1,-1,0,0),\ \frac1{\sqrt5}(0,0,2,1)\right\}\).</li>
+<li>La unión de las dos bases ortonormales anteriores: cuatro vectores ortonormales de \(\mathbb R^4\), es decir, una base ortonormal.</li>
+<li>Con las bases ortonormales, los coeficientes son productos escalares:
+<p>\[ \mathbf p_W(\mathbf e_1)=\frac17(1,1,-1,2)+\frac5{70}(5,5,2,-4)=\left(\tfrac12,\tfrac12,0,0\right), \nonumber \]</p>
+<p>\[ \mathbf p_{W^\perp}(\mathbf e_1)=\frac12(1,-1,0,0)+0=\left(\tfrac12,-\tfrac12,0,0\right). \nonumber \]</p>
+Su suma es \(\mathbf e_1\): es la descomposición única \(\mathbf u=\mathbf u_W+\mathbf u_\perp\) del Teorema 7.3.2.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>En un intercambiador de calor se calienta una corriente de proceso con vapor. Se registran \(x_1\) y \(x_2\), los caudales másicos del fluido caliente y del frío (kg/s), y \(x_3\) y \(x_4\), sus cambios de temperatura (°C). El balance de energía se aproxima por \(x_3+2x_1=x_4+3x_2\), y el equipo opera con una relación fija entre los cambios de temperatura, \(x_3=1.5\,x_4\).</p>
+<ol>
+<li>Escribe el sistema en la forma \(A\mathbf x=\mathbf b\).</li>
+<li>¿Qué tipo de subespacio forman sus soluciones? Da una base ortonormal.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(\begin{pmatrix}2&amp;-3&amp;1&amp;-1\\0&amp;0&amp;1&amp;-1.5\end{pmatrix}\mathbf x=\mathbf 0\): es homogéneo, \(\mathbf b=\mathbf 0\).</li>
+<li>Es el núcleo de \(A\), un subespacio de \(\mathbb R^4\) de dimensión \(4-2=2\) (equivalentemente, el complemento ortogonal de las filas de \(A\)). Con \(x_3=1.5x_4\) y \(x_1=1.5x_2-0.25x_4\), tomando \(x_2\), \(x_4\) como parámetros, una base es \(\{(3,2,0,0),\ (-1,0,6,4)\}\). Gram-Schmidt: \(\langle(-1,0,6,4),(3,2,0,0)\rangle=-3\) y \(\|(3,2,0,0)\|^2=13\), así que
+<p>\[ (-1,0,6,4)+\tfrac3{13}(3,2,0,0)=\tfrac1{13}(-4,6,78,52)\ \propto\ (-2,3,39,26). \nonumber \]</p>
+Base ortonormal: \(\left\{\frac1{\sqrt{13}}(3,2,0,0),\ \frac1{\sqrt{2210}}(-2,3,39,26)\right\}\). El primer vector describe cambios de los caudales que respetan el balance sin cambiar las temperaturas; el segundo, modos de operación que sí cambian las temperaturas, ajustados para que no se solapen con el primero.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>En un reactor se monitorizan la temperatura \(T\) (°C) y la presión \(P\) (bar). En funcionamiento normal, tienen media \(\boldsymbol\mu=(200,10)\) y matriz de covarianzas \(\Sigma=\begin{pmatrix}100&amp;8\\8&amp;1\end{pmatrix}\). Se registra la operación \(\mathbf x=(214,11)\).</p>
+<ol>
+<li>Calcula \(\Sigma^{-1}\) y la distancia de Mahalanobis \(d_M(\mathbf x,\boldsymbol\mu)\).</li>
+<li>Si una operación se considera anómala cuando \(d_M&gt;2\), ¿lo es esta?</li>
+<li>Compárala con la distancia euclídea \(\|\mathbf x-\boldsymbol\mu\|\). ¿Por qué la de Mahalanobis es más adecuada?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(\det\Sigma=100-64=36\), así que \(\Sigma^{-1}=\frac1{36}\begin{pmatrix}1&amp;-8\\-8&amp;100\end{pmatrix}\). Con \(\mathbf x-\boldsymbol\mu=(14,1)\):
+<p>\[ d_M^2=\frac1{36}\left(14^2-2\cdot8\cdot14\cdot1+100\cdot1^2\right)=\frac{196-224+100}{36}=2, \nonumber \]</p>
+y \(d_M=\sqrt2\approx1.41\).</li>
+<li>No: \(1.41&lt;2\). La operación está dentro de lo normal.</li>
+<li>\(\|\mathbf x-\boldsymbol\mu\|=\sqrt{14^2+1^2}=\sqrt{197}\approx14.0\), un número dominado por la temperatura solo porque se mide en unidades más grandes y varía más. La distancia de Mahalanobis corrige eso: divide cada variable por su dispersión (la desviación típica de \(T\) es 10 °C y la de \(P\), 1 bar) y tiene en cuenta que \(T\) y \(P\) suelen subir juntas (covarianza positiva). Aquí ambas suben a la vez, que es lo esperable, y por eso la desviación cuenta poco.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>En \(\mathcal P_2\) con el producto escalar \(\langle p,q\rangle=\int_0^1p(x)\,q(x)\,dx\), calcula la proyección ortogonal de \(x+3\) sobre el subespacio \(U=\mathcal L\{x^2+2\}\) y la distancia de \(x+3\) a \(U\).</p>
+<dl><dt>Solución</dt><dd>
+<p>\(\langle x+3,x^2+2\rangle=\int_0^1(x^3+3x^2+2x+6)\,dx=\frac14+1+1+6=\frac{33}4\) y \(\|x^2+2\|^2=\int_0^1(x^4+4x^2+4)\,dx=\frac15+\frac43+4=\frac{83}{15}\). Así,</p>
+<p>\[ \mathbf p_U(x+3)=\frac{33/4}{83/15}\,(x^2+2)=\frac{495}{332}\,(x^2+2). \nonumber \]</p>
+<p>Por Pitágoras, \(d(x+3,U)^2=\|x+3\|^2-\|\mathbf p_U(x+3)\|^2=\frac{37}3-\frac{(33/4)^2}{83/15}=\frac{37}3-\frac{16335}{1328}\approx12.333-12.301=0.032\), así que \(d\approx0.18\): en \([0,1]\), \(x+3\) se parece mucho a un múltiplo de \(x^2+2\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{7}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Sea \(F\) un subespacio de \(\mathbb R^n\) y \(P\) la matriz de la proyección ortogonal sobre \(F\) (es decir, \(P\mathbf u=\mathbf p_F(\mathbf u)\)). Demuestra que \(P^2=P\), que \(I-P\) es la matriz de la proyección sobre \(F^\perp\) y que \(P\) es simétrica.</p>
+<dl><dt>Pista</dt><dd><p>Usa la descomposición única \(\mathbf u=\mathbf u_F+\mathbf u_\perp\). Para la simetría, comprueba que \(\langle P\mathbf u,\mathbf v\rangle=\langle\mathbf u,P\mathbf v\rangle\).</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>\(P\mathbf u=\mathbf u_F\in F\), y la proyección de un vector de \(F\) es él mismo, así que \(P(P\mathbf u)=P\mathbf u\): \(P^2=P\). Además, \((I-P)\mathbf u=\mathbf u-\mathbf u_F=\mathbf u_\perp\), que es la proyección sobre \(F^\perp\) (en la descomposición respecto de \(F^\perp\), los papeles se intercambian). Por último,</p>
+<p>\[ \langle P\mathbf u,\mathbf v\rangle=\langle\mathbf u_F,\mathbf v_F+\mathbf v_\perp\rangle=\langle\mathbf u_F,\mathbf v_F\rangle=\langle\mathbf u_F+\mathbf u_\perp,\mathbf v_F\rangle=\langle\mathbf u,P\mathbf v\rangle, \nonumber \]</p>
+<p>es decir, \((P\mathbf u)^T\mathbf v=\mathbf u^TP\mathbf v\) para todos \(\mathbf u,\mathbf v\), luego \(P^T=P\). (Compruébalo con la matriz \(\frac12\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\) del Ejercicio 7.2.4.)</p>
+</dd></dl>
+</div>

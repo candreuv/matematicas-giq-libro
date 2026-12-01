@@ -1,0 +1,229 @@
+<div class="box-objectives"><h5 class="box-legend"><span>Objetivos de aprendizaje</span></h5>
+<ul>
+<li>Reconocer vectores y conjuntos ortogonales y ortonormales, y saber que un conjunto ortogonal sin el vector nulo es linealmente independiente.</li>
+<li>Calcular la proyección ortogonal de un vector sobre otro y sobre un subespacio.</li>
+<li>Obtener las coordenadas de un vector en una base ortogonal con los coeficientes de Fourier, sin resolver sistemas.</li>
+<li>Aplicar el método de Gram-Schmidt para convertir una base cualquiera en una base ortogonal u ortonormal.</li>
+<li>Interpretar una base ortogonal de disoluciones como un conjunto de características que no se «mezclan».</li>
+</ul>
+</div>
+
+<h2>Motivación: direcciones que no se mezclan</h2>
+
+<p>En el Tema 4 calculamos las coordenadas de un vector en una base resolviendo un sistema de ecuaciones. Con la base canónica, en cambio, las coordenadas se leen directamente: la componente de \((8,9)\) en la dirección de \(\mathbf e_1\) es \(8\), sin hacer cuentas. ¿Qué tiene de especial la base canónica? Que sus vectores son <strong>perpendiculares</strong> entre sí: cada uno mide una característica (cuánto soluto \(A\), cuánto soluto \(B\)) sin interferir con las demás.</p>
+
+<p>En esta sección veremos que con <em>cualquier</em> base de vectores perpendiculares las coordenadas se obtienen igual de fácil, con productos escalares, gracias a la <strong>proyección ortogonal</strong>. Y aprenderemos a fabricar bases así a partir de una base cualquiera con el <strong>método de Gram-Schmidt</strong>.</p>
+
+<div class="box-note"><h5 class="box-legend"><span>Un poco de historia: un actuario, un matemático y un atropello</span></h5>
+<p>El método de ortogonalización lleva el nombre de dos personas que no se conocieron. Jørgen Pedersen Gram era un actuario danés, director de una compañía de seguros, que en 1883 lo usó para resolver problemas de ajuste por mínimos cuadrados (lo que haremos en el Tema 8). Erhard Schmidt, alumno de Hilbert, lo formuló en 1907 tal como lo usamos hoy, para funciones en espacios de dimensión infinita, y citó a Gram. Pero la idea ya aparece en trabajos de Laplace de 1812 y de Cauchy de 1836. Gram tuvo un final insólito: murió en 1916 en Copenhague, atropellado por una bicicleta cuando iba a una reunión de la Real Academia Danesa de Ciencias.</p>
+</div>
+
+<h2>Vectores y conjuntos ortogonales</h2>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{1}\): ortogonalidad</span></h5>
+<p>En un espacio euclídeo \(E\):</p>
+<ul>
+<li>Dos vectores \(\mathbf u\), \(\mathbf v\) son <strong>ortogonales</strong> (o perpendiculares), y se escribe \(\mathbf u\perp\mathbf v\), si \(\langle\mathbf u,\mathbf v\rangle=0\).</li>
+<li>Un conjunto \(\{\mathbf v_1,\dots,\mathbf v_k\}\) es <strong>ortogonal</strong> si sus vectores son ortogonales dos a dos: \(\langle\mathbf v_i,\mathbf v_j\rangle=0\) para \(i\neq j\).</li>
+<li>Un conjunto es <strong>ortonormal</strong> si es ortogonal y todos sus vectores son unitarios.</li>
+</ul>
+</div>
+
+<p>Para vectores no nulos de un espacio real, ser ortogonales equivale a formar un ángulo de \(90^\circ\). El vector nulo es ortogonal a todos.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{1}\): ortogonal implica independiente</span></h5>
+<p>Si \(\{\mathbf v_1,\dots,\mathbf v_k\}\) es un conjunto ortogonal de vectores no nulos, entonces es linealmente independiente. En particular, todo conjunto ortonormal es LI.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Supongamos \(\alpha_1\mathbf v_1+\dots+\alpha_k\mathbf v_k=\mathbf 0\). Haciendo el producto escalar con \(\mathbf v_j\) a ambos lados, todos los términos con \(i\neq j\) se anulan por la ortogonalidad:</p>
+<p>\[ 0=\langle\mathbf 0,\mathbf v_j\rangle=\sum_{i=1}^k\alpha_i\langle\mathbf v_i,\mathbf v_j\rangle=\alpha_j\,\|\mathbf v_j\|^2. \nonumber \]</p>
+<p>Como \(\mathbf v_j\neq\mathbf 0\), \(\|\mathbf v_j\|^2\neq0\), así que \(\alpha_j=0\). Esto vale para todo \(j\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>El recíproco es falso: \(\{(1,0),(1,1)\}\) es LI pero no ortogonal. Por el teorema, en un espacio de dimensión \(n\), <strong>\(n\) vectores no nulos ortogonales dos a dos forman siempre una base</strong>: una <em>base ortogonal</em> (u ortonormal, si además son unitarios).</p>
+
+<h2>Proyección ortogonal</h2>
+
+<p>¿Cuánto de un vector \(\mathbf u\) apunta en la dirección de otro \(\mathbf v\)? En el plano, si dejamos caer una perpendicular desde el extremo de \(\mathbf u\) hasta la recta de \(\mathbf v\), obtenemos un vector \(\mathbf p\) en esa recta, de longitud (con signo) \(\|\mathbf u\|\cos\alpha\). Para darle la dirección de \(\mathbf v\), lo multiplicamos por el vector unitario \(\mathbf v/\|\mathbf v\|\):</p>
+<p>\[ \mathbf p=\|\mathbf u\|\cos\alpha\,\frac{\mathbf v}{\|\mathbf v\|}=\frac{\|\mathbf u\|\|\mathbf v\|\cos\alpha}{\|\mathbf v\|^2}\,\mathbf v=\frac{\langle\mathbf u,\mathbf v\rangle}{\langle\mathbf v,\mathbf v\rangle}\,\mathbf v. \nonumber \]</p>
+<p>La última expresión solo usa el producto escalar, así que sirve en cualquier espacio euclídeo.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definición \(\PageIndex{2}\): proyección ortogonal</span></h5>
+<ul>
+<li>La <strong>proyección ortogonal</strong> de \(\mathbf u\) sobre un vector \(\mathbf v\neq\mathbf 0\) es
+<p>\[ \mathbf p_{\mathbf v}(\mathbf u)=\frac{\langle\mathbf u,\mathbf v\rangle}{\langle\mathbf v,\mathbf v\rangle}\,\mathbf v=\langle\mathbf u,\hat{\mathbf v}\rangle\,\hat{\mathbf v}. \nonumber \]</p></li>
+<li>Si \(\{\mathbf v_1,\dots,\mathbf v_k\}\) es una base <em>ortogonal</em> de un subespacio \(F\), la <strong>proyección ortogonal</strong> de \(\mathbf u\) sobre \(F\) es la suma de las proyecciones sobre los vectores de la base:
+<p>\[ \mathbf p_F(\mathbf u)=\frac{\langle\mathbf u,\mathbf v_1\rangle}{\langle\mathbf v_1,\mathbf v_1\rangle}\,\mathbf v_1+\dots+\frac{\langle\mathbf u,\mathbf v_k\rangle}{\langle\mathbf v_k,\mathbf v_k\rangle}\,\mathbf v_k. \nonumber \]</p>
+Los números \(\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\mathbf v_i\rangle}\) se llaman <strong>coeficientes de Fourier</strong> de \(\mathbf u\). Si la base es ortonormal, se reducen a \(\langle\mathbf u,\mathbf v_i\rangle\).</li>
+</ul>
+</div>
+
+<p>La propiedad que define la proyección es que lo que «sobra», \(\mathbf u-\mathbf p_F(\mathbf u)\), es perpendicular a todo el subespacio:</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{2}\): el resto de la proyección es ortogonal</span></h5>
+<p>Si \(\{\mathbf v_1,\dots,\mathbf v_k\}\) es una base ortogonal de \(F\), entonces \(\mathbf u-\mathbf p_F(\mathbf u)\) es ortogonal a todos los vectores de \(F\). En particular, \(\mathbf u-\mathbf p_{\mathbf v}(\mathbf u)\perp\mathbf v\).</p>
+<p>Además, si \(\mathbf u\in F\), entonces \(\mathbf p_F(\mathbf u)=\mathbf u\): las coordenadas de un vector de \(F\) en una base ortogonal son sus coeficientes de Fourier.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Para cada \(\mathbf v_j\), usando la linealidad y que \(\langle\mathbf v_i,\mathbf v_j\rangle=0\) si \(i\neq j\):</p>
+<p>\[ \langle\mathbf u-\mathbf p_F(\mathbf u),\mathbf v_j\rangle=\langle\mathbf u,\mathbf v_j\rangle-\sum_{i=1}^k\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\mathbf v_i\rangle}\langle\mathbf v_i,\mathbf v_j\rangle=\langle\mathbf u,\mathbf v_j\rangle-\frac{\langle\mathbf u,\mathbf v_j\rangle}{\langle\mathbf v_j,\mathbf v_j\rangle}\langle\mathbf v_j,\mathbf v_j\rangle=0. \nonumber \]</p>
+<p>Como todo vector de \(F\) es combinación de los \(\mathbf v_j\), también es ortogonal a \(\mathbf u-\mathbf p_F(\mathbf u)\).</p>
+<p>Si \(\mathbf u\in F\), escribimos \(\mathbf u=\sum\alpha_i\mathbf v_i\). Haciendo el producto escalar con \(\mathbf v_j\), como en el Teorema 7.2.1, \(\langle\mathbf u,\mathbf v_j\rangle=\alpha_j\|\mathbf v_j\|^2\): cada \(\alpha_j\) es el coeficiente de Fourier, y \(\mathbf u=\mathbf p_F(\mathbf u)\). \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Así, en una base ortogonal <strong>las coordenadas se calculan con productos escalares, sin resolver ningún sistema</strong>: cada coordenada solo depende de su vector de la base. Esta es la gran ventaja práctica de las bases ortogonales.</p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{1}\) (Laboratorio): coordenadas en una base ortogonal de disoluciones</span></h5>
+<p><em>Contexto.</em> Disponemos de dos disoluciones madre: \(\mathbf v_1=(2,0)\), con 2 g/L de soluto \(A\) y nada de \(B\), y \(\mathbf v_2=(0,3)\), con 3 g/L de \(B\) y nada de \(A\). ¿Forman una base de \(\mathbb R^2\)? ¿Cuántos litros de cada una hacen falta para preparar una mezcla con \(\mathbf u=(8,9)\) gramos de \(A\) y \(B\)?</p>
+<dl><dt>Solución</dt><dd>
+<p>\(\langle\mathbf v_1,\mathbf v_2\rangle=2\cdot0+0\cdot3=0\): son ortogonales y no nulas, luego LI, y al ser dos vectores en \(\mathbb R^2\), forman una base ortogonal. Cada disolución madre aporta una sola característica (un único soluto), sin «mezclarse» con la otra.</p>
+<p>Las cantidades son los coeficientes de Fourier, sin resolver ningún sistema:</p>
+<p>\[ \frac{\langle\mathbf u,\mathbf v_1\rangle}{\langle\mathbf v_1,\mathbf v_1\rangle}=\frac{16}{4}=4,\qquad\frac{\langle\mathbf u,\mathbf v_2\rangle}{\langle\mathbf v_2,\mathbf v_2\rangle}=\frac{27}{9}=3. \nonumber \]</p>
+<p>Hacen falta 4 L de la primera y 3 L de la segunda: \(\mathbf u=4\mathbf v_1+3\mathbf v_2=(8,9)\).</p>
+</dd></dl>
+</div>
+
+<h2>El método de Gram-Schmidt</h2>
+
+<p>¿Y si nuestra base no es ortogonal? La idea es «enderezarla» vector a vector: a cada vector le quitamos su proyección sobre los que ya hemos enderezado. Por el Teorema 7.2.2, lo que queda es perpendicular a todos ellos.</p>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema \(\PageIndex{3}\): método de ortogonalización de Gram-Schmidt</span></h5>
+<p>Sea \(\{\mathbf y_1,\dots,\mathbf y_n\}\) una base de un espacio euclídeo \(E\) (o de un subespacio). Definimos</p>
+<p>\[ \begin{aligned} \mathbf x_1&amp;=\mathbf y_1,\\ \mathbf x_2&amp;=\mathbf y_2-\mathbf p_{\mathbf x_1}(\mathbf y_2),\\ \mathbf x_3&amp;=\mathbf y_3-\mathbf p_{\mathbf x_1}(\mathbf y_3)-\mathbf p_{\mathbf x_2}(\mathbf y_3),\\ &amp;\ \,\vdots\\ \mathbf x_n&amp;=\mathbf y_n-\mathbf p_{\mathbf x_1}(\mathbf y_n)-\dots-\mathbf p_{\mathbf x_{n-1}}(\mathbf y_n). \end{aligned} \nonumber \]</p>
+<p>Entonces \(\{\mathbf x_1,\dots,\mathbf x_n\}\) es una base ortogonal del mismo espacio, y para cada \(k\), \(\mathcal L\{\mathbf x_1,\dots,\mathbf x_k\}=\mathcal L\{\mathbf y_1,\dots,\mathbf y_k\}\). Normalizando, \(\left\{\frac{\mathbf x_1}{\|\mathbf x_1\|},\dots,\frac{\mathbf x_n}{\|\mathbf x_n\|}\right\}\) es una base ortonormal.</p>
+</div>
+<dl><dt>Demostración</dt><dd>
+<p>Probamos por inducción sobre \(k\) que \(\{\mathbf x_1,\dots,\mathbf x_k\}\) es ortogonal, de vectores no nulos, y genera lo mismo que \(\{\mathbf y_1,\dots,\mathbf y_k\}\). Para \(k=1\) es claro (\(\mathbf x_1=\mathbf y_1\neq\mathbf 0\), por ser de una base).</p>
+<p>Supongámoslo cierto para \(k\), y sea \(F_k=\mathcal L\{\mathbf x_1,\dots,\mathbf x_k\}\). Por construcción, \(\mathbf x_{k+1}=\mathbf y_{k+1}-\mathbf p_{F_k}(\mathbf y_{k+1})\), ya que \(\{\mathbf x_1,\dots,\mathbf x_k\}\) es una base ortogonal de \(F_k\). Entonces:</p>
+<ul>
+<li>Por el Teorema 7.2.2, \(\mathbf x_{k+1}\) es ortogonal a todos los vectores de \(F_k\), en particular a \(\mathbf x_1,\dots,\mathbf x_k\).</li>
+<li>\(\mathbf x_{k+1}\neq\mathbf 0\): si fuera nulo, \(\mathbf y_{k+1}=\mathbf p_{F_k}(\mathbf y_{k+1})\in F_k=\mathcal L\{\mathbf y_1,\dots,\mathbf y_k\}\), y los \(\mathbf y_i\) no serían LI.</li>
+<li>\(\mathbf x_{k+1}\) es \(\mathbf y_{k+1}\) menos una combinación de \(\mathbf x_1,\dots,\mathbf x_k\), así que ambos conjuntos generan lo mismo (Teorema 4.2.3).</li>
+</ul>
+<p>Esto completa la inducción. Con \(k=n\), los \(\mathbf x_i\) son \(n\) vectores ortogonales no nulos que generan el espacio: una base ortogonal. \(\blacksquare\)</p>
+</dd></dl>
+
+<p>Cada paso quita al nuevo vector su «sombra» sobre el subespacio que ya tenemos, y se queda con lo que apunta en una dirección nueva y perpendicular. La animación lo muestra en \(\mathbb R^3\) con la base del ejemplo siguiente.</p>
+
+<p style="text-align:center;"><img alt="Animación en tres dimensiones del método de Gram-Schmidt. Aparecen tres vectores v1, v2 y v3 que no son perpendiculares. Paso 1: u1 es v1. Paso 2: se dibuja la proyección de v2 sobre u1 y se resta, y queda u2, perpendicular a u1. Paso 3: se dibuja el plano generado por u1 y u2, la proyección de v3 sobre ese plano, y al restarla queda u3, perpendicular al plano. Al final se muestran los tres vectores u1, u2 y u3 perpendiculares entre sí, con los ángulos rectos marcados." src="__IMG_gram-schmidt.gif__" style="max-width:100%;" /></p>
+
+<div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{2}\) (Laboratorio): disoluciones madre «independientes» de tres componentes</span></h5>
+<p><em>Contexto.</em> Trabajamos con disoluciones de tres componentes \(A\), \(B\) y \(C\), y disponemos de tres disoluciones madre, cada una con dos de los componentes:</p>
+<p>\[ \mathbf v_1=\begin{pmatrix}1\\1\\0\end{pmatrix},\qquad\mathbf v_2=\begin{pmatrix}1\\0\\1\end{pmatrix},\qquad\mathbf v_3=\begin{pmatrix}0\\1\\1\end{pmatrix}. \nonumber \]</p>
+<p>Forman una base de \(\mathbb R^3\) (el determinante de la matriz que forman vale \(-2\)), pero no es ortogonal: por ejemplo, \(\langle\mathbf v_1,\mathbf v_2\rangle=1\). Ortogonalízala con Gram-Schmidt y obtén una base ortonormal.</p>
+<dl><dt>Solución</dt><dd>
+<p><strong>Paso 1.</strong> \(\mathbf u_1=\mathbf v_1=(1,1,0)\), con \(\|\mathbf u_1\|^2=2\).</p>
+<p><strong>Paso 2.</strong> \(\langle\mathbf v_2,\mathbf u_1\rangle=1\), así que \(\mathbf p_{\mathbf u_1}(\mathbf v_2)=\frac12(1,1,0)\) y</p>
+<p>\[ \mathbf u_2=\mathbf v_2-\tfrac12\mathbf u_1=\begin{pmatrix}1\\0\\1\end{pmatrix}-\begin{pmatrix}1/2\\1/2\\0\end{pmatrix}=\begin{pmatrix}1/2\\-1/2\\1\end{pmatrix},\qquad\|\mathbf u_2\|^2=\tfrac32. \nonumber \]</p>
+<p><strong>Paso 3.</strong> \(\langle\mathbf v_3,\mathbf u_1\rangle=1\) y \(\langle\mathbf v_3,\mathbf u_2\rangle=-\frac12+1=\frac12\), así que los coeficientes son \(\frac12\) y \(\frac{1/2}{3/2}=\frac13\):</p>
+<p>\[ \mathbf u_3=\mathbf v_3-\tfrac12\mathbf u_1-\tfrac13\mathbf u_2=\begin{pmatrix}0\\1\\1\end{pmatrix}-\begin{pmatrix}1/2\\1/2\\0\end{pmatrix}-\begin{pmatrix}1/6\\-1/6\\1/3\end{pmatrix}=\begin{pmatrix}-2/3\\2/3\\2/3\end{pmatrix}. \nonumber \]</p>
+<p><strong>Comprobación.</strong> \(\langle\mathbf u_1,\mathbf u_2\rangle=\frac12-\frac12+0=0\), \(\langle\mathbf u_1,\mathbf u_3\rangle=-\frac23+\frac23+0=0\) y \(\langle\mathbf u_2,\mathbf u_3\rangle=-\frac13-\frac13+\frac23=0\).</p>
+<p><strong>Base ortonormal.</strong> Como multiplicar por un número no cambia la ortogonalidad, podemos simplificar antes de normalizar: \((1,-1,2)\) en lugar de \(\mathbf u_2\) y \((-1,1,1)\) en lugar de \(\mathbf u_3\). Normalizando:</p>
+<p>\[ \left\{\frac{1}{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix},\ \frac{1}{\sqrt6}\begin{pmatrix}1\\-1\\2\end{pmatrix},\ \frac{1}{\sqrt3}\begin{pmatrix}-1\\1\\1\end{pmatrix}\right\}. \nonumber \]</p>
+<p><em>Interpretación.</em> Las nuevas «disoluciones» (alguna con cantidades negativas, así que son direcciones matemáticas más que disoluciones reales) miden características que no se solapan: la primera mide la cantidad conjunta de \(A\) y \(B\), y las otras dos son direcciones perpendiculares a ella y entre sí, de modo que ninguna aporta información que ya den las demás. Las coordenadas de cualquier disolución en esta base se calculan con tres productos escalares.</p>
+</dd></dl>
+</div>
+
+<div class="box-note"><h5 class="box-legend"><span>Para saber más</span></h5><p>Puedes repasar estos contenidos con más ejemplos resueltos en el libro de Kuttler en LibreTexts: <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/04%3A_R/4.11%3A_Ortogonalidad">ortogonalidad, proyecciones y el método de Gram-Schmidt</a> y <a target="_blank" rel="noopener" href="/Bookshelves/Matematicas/Algebra_lineal/Un_Primer_Curso_de_%C3%81lgebra_Lineal_(Kuttler)/07%3A_Teor%C3%ADa_espectral/7.04%3A_Ortogonalidad">matrices ortogonales y diagonalización de matrices simétricas</a>.</p></div>
+
+<h2>Ejercicios</h2>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{1}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Una partícula se mueve dentro de una guía recta de dirección \(\mathbf r=(1,1)\), empujada por una fuerza \(\mathbf F=(1,-2)\).</p>
+<ol>
+<li>¿Qué ángulo forman la fuerza y la guía?</li>
+<li>¿Qué parte de la fuerza actúa a lo largo de la guía (escalar y vector)? ¿Favorece o se opone al movimiento en el sentido de \(\mathbf r\)?</li>
+<li>¿Cuál es la parte de la fuerza que no contribuye al desplazamiento? ¿Cuánto vale su proyección sobre \(\mathbf r\)?</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(\langle\mathbf F,\mathbf r\rangle=1-2=-1\), \(\|\mathbf F\|=\sqrt5\), \(\|\mathbf r\|=\sqrt2\). Así, \(\cos\alpha=-\frac{1}{\sqrt{10}}\approx-0.316\) y \(\alpha\approx108.4^\circ\).</li>
+<li>La componente escalar es \(\langle\mathbf F,\hat{\mathbf r}\rangle=-\frac1{\sqrt2}\approx-0.71\), y el vector es \(\mathbf p_{\mathbf r}(\mathbf F)=\frac{-1}{2}(1,1)=(-\frac12,-\frac12)\). Es negativa: la fuerza se opone al movimiento en el sentido de \(\mathbf r\) (el ángulo es obtuso).</li>
+<li>La parte perpendicular es \(\mathbf F-\mathbf p_{\mathbf r}(\mathbf F)=(\frac32,-\frac32)\): empuja contra la pared de la guía. Su proyección sobre \(\mathbf r\) es nula, porque \(\langle(\frac32,-\frac32),(1,1)\rangle=0\).</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{2}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Dado el plano \(F=\{(x,y,z)\in\mathbb R^3:\ 2x+y-z=0\}\), calcula una base ortogonal de \(F\) y la proyección ortogonal de \(\mathbf v=(1,0,1)\) sobre \(F\). ¿Cuáles son los coeficientes de Fourier?</p>
+<dl><dt>Solución</dt><dd>
+<p>Con \(z=2x+y\), una base de \(F\) es \(\{\mathbf y_1=(1,0,2),\ \mathbf y_2=(0,1,1)\}\). Gram-Schmidt: \(\mathbf x_1=(1,0,2)\), \(\|\mathbf x_1\|^2=5\), \(\langle\mathbf y_2,\mathbf x_1\rangle=2\), y</p>
+<p>\[ \mathbf x_2=(0,1,1)-\tfrac25(1,0,2)=\left(-\tfrac25,\ 1,\ \tfrac15\right),\ \text{o, multiplicando por 5, } (-2,5,1). \nonumber \]</p>
+<p>Base ortogonal: \(\{(1,0,2),\ (-2,5,1)\}\) (con \(\|(-2,5,1)\|^2=30\)). Los coeficientes de Fourier de \(\mathbf v\) son \(\frac{\langle\mathbf v,\mathbf x_1\rangle}{5}=\frac35\) y \(\frac{\langle\mathbf v,(-2,5,1)\rangle}{30}=-\frac1{30}\), y</p>
+<p>\[ \mathbf p_F(\mathbf v)=\tfrac35(1,0,2)-\tfrac1{30}(-2,5,1)=\left(\tfrac23,\ -\tfrac16,\ \tfrac76\right). \nonumber \]</p>
+<p>Comprobación: \(2\cdot\frac23-\frac16-\frac76=0\) (está en \(F\)), y \(\mathbf v-\mathbf p_F(\mathbf v)=(\frac13,\frac16,-\frac16)\) es paralelo al vector normal \((2,1,-1)\).</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{3}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Sean \(\mathbf u\) y \(\mathbf v\) dos vectores de un espacio euclídeo real con \(\|\mathbf u\|=\|\mathbf v\|\). Demuestra que \(\mathbf u+\mathbf v\perp\mathbf u-\mathbf v\). Interprétalo geométricamente.</p>
+<dl><dt>Solución</dt><dd>
+<p>\(\langle\mathbf u+\mathbf v,\mathbf u-\mathbf v\rangle=\|\mathbf u\|^2-\langle\mathbf u,\mathbf v\rangle+\langle\mathbf v,\mathbf u\rangle-\|\mathbf v\|^2=\|\mathbf u\|^2-\|\mathbf v\|^2=0\). Geométricamente: si los lados de un paralelogramo miden lo mismo (es un rombo), sus diagonales son perpendiculares. (No hace falta suponer \(\mathbf u\perp\mathbf v\).)</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{4}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Sea \(T:\mathbb R^2\to\mathbb R^2\), \(T(\mathbf x)=\mathbf p_{\mathbf v}(\mathbf x)\), la proyección ortogonal sobre \(\mathbf v=(1,1)\).</p>
+<ol>
+<li>Demuestra que \(T\) es lineal y escribe su matriz \(A\).</li>
+<li>Comprueba que \(A^2=A\) y deduce los autovalores de \(A\).</li>
+<li>Encuentra una base de autovectores e interprétala.</li>
+</ol>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>\(T(\mathbf x)=\frac{\langle\mathbf x,\mathbf v\rangle}{2}\mathbf v\) es lineal porque \(\langle\mathbf x,\mathbf v\rangle\) lo es en \(\mathbf x\). \(T(\mathbf e_1)=\frac12(1,1)\) y \(T(\mathbf e_2)=\frac12(1,1)\), así que \(A=\frac12\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\).</li>
+<li>\(A^2=\frac14\begin{pmatrix}2&amp;2\\2&amp;2\end{pmatrix}=A\): proyectar dos veces es lo mismo que proyectar una. Por el Ejercicio 6.1.6, los autovalores solo pueden ser 0 o 1; como \(\operatorname{tr}A=1\) y \(\det A=0\), son exactamente \(1\) y \(0\).</li>
+<li>\(E(1)=\mathcal L\{(1,1)\}\): los vectores de la recta sobre la que proyectamos no cambian. \(E(0)=\mathcal L\{(1,-1)\}\): los vectores perpendiculares se aplastan en el origen. Los dos autovectores son ortogonales.</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{5}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>En \(\mathbb C^2\) con el producto escalar estándar, \(\langle\mathbf x,\mathbf y\rangle=x_1\overline{y_1}+x_2\overline{y_2}\), comprueba que</p>
+<p>\[ \mathcal A=\left\{\mathbf y_1=\begin{pmatrix}-1+i\\1\end{pmatrix},\ \mathbf y_2=\begin{pmatrix}2\\1-i\end{pmatrix}\right\} \nonumber \]</p>
+<p>es una base de \(\mathbb C^2\) y transfórmala en una base ortonormal.</p>
+<dl><dt>Pista</dt><dd><p>En \(\mathbb C\) el orden importa: el coeficiente de la proyección de \(\mathbf y_2\) sobre \(\mathbf x_1\) es \(\frac{\langle\mathbf y_2,\mathbf x_1\rangle}{\langle\mathbf x_1,\mathbf x_1\rangle}\), con el vector que se proyecta en primer lugar.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<p>\(\det\begin{pmatrix}-1+i&amp;2\\1&amp;1-i\end{pmatrix}=(-1+i)(1-i)-2=2i-2\neq0\): es una base.</p>
+<p>\(\mathbf x_1=\mathbf y_1\), con \(\|\mathbf x_1\|^2=|{-1+i}|^2+1=3\). Además, \(\langle\mathbf y_2,\mathbf x_1\rangle=2\,\overline{(-1+i)}+(1-i)\cdot1=2(-1-i)+1-i=-1-3i\). Entonces</p>
+<p>\[ \mathbf x_2=\mathbf y_2-\frac{-1-3i}{3}\,\mathbf x_1=\begin{pmatrix}2\\1-i\end{pmatrix}+\frac{1+3i}{3}\begin{pmatrix}-1+i\\1\end{pmatrix}=\begin{pmatrix}\frac{2-2i}{3}\\[1mm]\frac43\end{pmatrix}, \nonumber \]</p>
+<p>porque \((1+3i)(-1+i)=-4-2i\). Comprobación: \(\langle\mathbf x_2,\mathbf x_1\rangle=\frac{(2-2i)(-1-i)}{3}+\frac43=\frac{-4}{3}+\frac43=0\). Como \(\|\mathbf x_2\|^2=\frac89+\frac{16}9=\frac83\), normalizando:</p>
+<p>\[ \left\{\frac1{\sqrt3}\begin{pmatrix}-1+i\\1\end{pmatrix},\ \frac1{\sqrt6}\begin{pmatrix}1-i\\2\end{pmatrix}\right\}. \nonumber \]</p>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{6}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Una matriz \(Q\in\mathbb R_{n\times n}\) es <strong>ortogonal</strong> si sus columnas forman una base ortonormal de \(\mathbb R^n\) (con el producto estándar). Demuestra:</p>
+<ol>
+<li>\(Q^TQ=I\), es decir, \(Q^{-1}=Q^T\), y \(\det Q=\pm1\).</li>
+<li>\(\langle Q\mathbf x,Q\mathbf y\rangle=\langle\mathbf x,\mathbf y\rangle\): \(Q\) conserva productos escalares, normas y ángulos. En consecuencia, sus autovalores (reales o complejos) tienen módulo 1.</li>
+<li>Si \(A\in\mathbb R_{n\times n}\) es <strong>simétrica</strong>, autovectores de autovalores distintos son ortogonales.</li>
+</ol>
+<p>(Se puede demostrar además que toda matriz simétrica real tiene autovalores reales y se diagonaliza como \(A=QDQ^T\) con \(Q\) ortogonal: es el <em>teorema espectral</em>.)</p>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>La entrada \((i,j)\) de \(Q^TQ\) es el producto escalar de las columnas \(i\) y \(j\) de \(Q\), que vale 1 si \(i=j\) y 0 si no: \(Q^TQ=I\). Tomando determinantes, \(\det(Q)^2=\det(Q^T)\det(Q)=1\), luego \(\det Q=\pm1\).</li>
+<li>\(\langle Q\mathbf x,Q\mathbf y\rangle=(Q\mathbf x)^TQ\mathbf y=\mathbf x^TQ^TQ\mathbf y=\mathbf x^T\mathbf y\). Si \(Q\mathbf x=\lambda\mathbf x\) con \(\mathbf x\neq\mathbf 0\) (en \(\mathbb C^n\), con el producto estándar complejo, el argumento es el mismo), entonces \(\|\mathbf x\|=\|Q\mathbf x\|=|\lambda|\,\|\mathbf x\|\), luego \(|\lambda|=1\).</li>
+<li>Si \(A\mathbf u=\lambda\mathbf u\) y \(A\mathbf v=\mu\mathbf v\) con \(\lambda\neq\mu\), usando \(A^T=A\):
+<p>\[ \lambda\langle\mathbf u,\mathbf v\rangle=(A\mathbf u)^T\mathbf v=\mathbf u^TA^T\mathbf v=\mathbf u^TA\mathbf v=\mu\langle\mathbf u,\mathbf v\rangle. \nonumber \]</p>
+Así, \((\lambda-\mu)\langle\mathbf u,\mathbf v\rangle=0\) y, como \(\lambda\neq\mu\), \(\langle\mathbf u,\mathbf v\rangle=0\). (Lo vimos en el Ejercicio 7.2.4: los autovectores de la proyección, que es simétrica, eran perpendiculares.)</li>
+</ol>
+</dd></dl>
+</div>
+
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{7}\) <span class="dificultad" style="white-space:nowrap;"><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span><span class="mt-icon-fire" style="color:#ff6a00;" title="dificultad">&nbsp;</span></span></span></h5>
+<p>Sea \(A=\begin{pmatrix}\cos\phi&amp;-\sin\phi\\\sin\phi&amp;\cos\phi\end{pmatrix}\) la matriz del giro de ángulo \(\phi\).</p>
+<ol>
+<li>Demuestra que es una matriz ortogonal y que \(\det A=1\). Interprétalo.</li>
+<li>Deduce que el giro conserva las longitudes y los ángulos.</li>
+<li>Demuestra que toda matriz ortogonal \(2\times2\) con determinante 1 es un giro.</li>
+</ol>
+<dl><dt>Pista</dt><dd><p>Para el último apartado, escribe \(A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\) e impón que la primera columna sea unitaria y la segunda, unitaria y perpendicular a la primera.</p></dd></dl>
+<dl><dt>Solución</dt><dd>
+<ol>
+<li>Las columnas \((\cos\phi,\sin\phi)\) y \((-\sin\phi,\cos\phi)\) son unitarias (\(\cos^2\phi+\sin^2\phi=1\)) y perpendiculares (su producto es \(-\cos\phi\sin\phi+\sin\phi\cos\phi=0\)). Y \(\det A=\cos^2\phi+\sin^2\phi=1\): el giro conserva las áreas y la orientación.</li>
+<li>Por el Ejercicio 7.2.6, \(\langle A\mathbf x,A\mathbf y\rangle=\langle\mathbf x,\mathbf y\rangle\). Con \(\mathbf x=\mathbf y\), \(\|A\mathbf x\|=\|\mathbf x\|\); y como el coseno del ángulo se calcula con productos escalares y normas, también se conserva.</li>
+<li>La primera columna \((a,c)\) es unitaria, así que \(a=\cos\phi\), \(c=\sin\phi\) para algún \(\phi\). La segunda es unitaria y perpendicular a la primera, así que es \(\pm(-\sin\phi,\cos\phi)\) (las dos únicas posibilidades en el plano). Con el signo \(+\), \(\det A=1\); con el \(-\), \(\det A=-1\). Así, si \(\det A=1\), \(A\) es el giro de ángulo \(\phi\). (Las de determinante \(-1\) son simetrías respecto de una recta.)</li>
+</ol>
+</dd></dl>
+</div>
