@@ -85,7 +85,7 @@
 <p style="text-align:center;"><img alt="Figura en tres dimensiones: un plano F por el origen, un vector u que sale del plano, su proyección ortogonal p sobre el plano y el segmento perpendicular de p a u, que mide la distancia de u al plano. También se dibuja otro vector v del plano, más alejado de u, con su distancia a u en línea discontinua: la hipotenusa del triángulo rectángulo, más larga que la perpendicular." src="__IMG_distancia-plano.png__" style="max-width:100%;" /></p>
 
 <p>Para un plano \(\pi:\ ax+by+cz=0\) de \(\mathbb R^3\) hay un atajo. Como \(\pi^\perp=\mathcal L\{\mathbf n\}\) con \(\mathbf n=(a,b,c)\), la parte de \(\mathbf u\) perpendicular al plano es su proyección sobre \(\mathbf n\): \(\mathbf u-\mathbf p_\pi(\mathbf u)=\mathbf p_{\mathbf n}(\mathbf u)\). Por tanto,</p>
-<p>\[ d(\mathbf u,\pi)=\|\mathbf p_{\mathbf n}(\mathbf u)\|=\frac{|\langle\mathbf u,\mathbf n\rangle|}{\|\mathbf n\|^2}\,\|\mathbf n\|=\frac{|\langle\mathbf u,\mathbf n\rangle|}{\|\mathbf n\|}=\frac{|au_1+bu_2+cu_3|}{\sqrt{a^2+b^2+c^2}}, \nonumber \]</p>
+<p>\[ \begin{aligned} d(\mathbf u,\pi)&amp;=\|\mathbf p_{\mathbf n}(\mathbf u)\|=\frac{|\langle\mathbf u,\mathbf n\rangle|}{\|\mathbf n\|^2}\,\|\mathbf n\|=\frac{|\langle\mathbf u,\mathbf n\rangle|}{\|\mathbf n\|}\\ &amp;=\frac{|au_1+bu_2+cu_3|}{\sqrt{a^2+b^2+c^2}}, \end{aligned} \nonumber \]</p>
 <p>que es la fórmula clásica de la distancia de un punto a un plano (aquí, por el origen). Y el punto del plano más cercano es \(\mathbf p_\pi(\mathbf u)=\mathbf u-\frac{\langle\mathbf u,\mathbf n\rangle}{\|\mathbf n\|^2}\,\mathbf n\).</p>
 
 <div class="box-example" style="border-left-color:#c0560f;background-color:#fdf3ea;"><h5 class="box-legend"><span style="background-color:#c0560f;color:#ffffff;">Ejemplo \(\PageIndex{1}\) (Laboratorio): ¿qué experimento se acerca más a una disolución válida?</span></h5>
@@ -103,7 +103,7 @@
 <p>\[ d(\mathbf u,\pi)=\frac{|1|}{\sqrt{14}}\approx0.27,\qquad d(\mathbf v,\pi)=\frac{|-2|}{\sqrt{14}}\approx0.53. \nonumber \]</p>
 El primer experimento está el doble de cerca de cumplir la restricción.</li>
 <li>Es la proyección de \(\mathbf u\) sobre \(\pi\):
-<p>\[ \mathbf p_\pi(\mathbf u)=\mathbf u-\frac{\langle\mathbf u,\mathbf n\rangle}{\|\mathbf n\|^2}\,\mathbf n=\begin{pmatrix}1\\2\\5\end{pmatrix}-\frac1{14}\begin{pmatrix}2\\-3\\1\end{pmatrix}=\frac1{14}\begin{pmatrix}12\\31\\69\end{pmatrix}. \nonumber \]</p>
+<p>\[ \begin{aligned} \mathbf p_\pi(\mathbf u)&amp;=\mathbf u-\frac{\langle\mathbf u,\mathbf n\rangle}{\|\mathbf n\|^2}\,\mathbf n\\ &amp;=\begin{pmatrix}1\\2\\5\end{pmatrix}-\frac1{14}\begin{pmatrix}2\\-3\\1\end{pmatrix}=\frac1{14}\begin{pmatrix}12\\31\\69\end{pmatrix}. \end{aligned} \nonumber \]</p>
 Comprobación: \(2\cdot12-3\cdot31+69=24-93+69=0\). Es la corrección más pequeña posible del resultado del experimento \(\mathbf u\) que cumple la restricción.</li>
 </ol>
 </dd></dl>
@@ -145,7 +145,7 @@ Comprobación: \(2\cdot12-3\cdot31+69=24-93+69=0\). Es la corrección más peque
 <li>\(W^\perp\): \(x_1+x_2-x_3+2x_4=0\) y \(x_1+x_2+x_3-2x_4=0\). Sumando, \(x_2=-x_1\); restando, \(x_3=2x_4\). Así, \(W^\perp=\mathcal L\{(1,-1,0,0),\ (0,0,2,1)\}\), dos vectores que ya son ortogonales. Base ortonormal: \(\left\{\frac1{\sqrt2}(1,-1,0,0),\ \frac1{\sqrt5}(0,0,2,1)\right\}\).</li>
 <li>La unión de las dos bases ortonormales anteriores: cuatro vectores ortonormales de \(\mathbb R^4\), es decir, una base ortonormal.</li>
 <li>Con las bases ortonormales, los coeficientes son productos escalares:
-<p>\[ \mathbf p_W(\mathbf e_1)=\frac17(1,1,-1,2)+\frac5{70}(5,5,2,-4)=\left(\tfrac12,\tfrac12,0,0\right), \nonumber \]</p>
+<p>\[ \begin{aligned} \mathbf p_W(\mathbf e_1)&amp;=\frac17(1,1,-1,2)+\frac5{70}(5,5,2,-4)\\ &amp;=\left(\tfrac12,\tfrac12,0,0\right), \end{aligned} \nonumber \]</p>
 <p>\[ \mathbf p_{W^\perp}(\mathbf e_1)=\frac12(1,-1,0,0)+0=\left(\tfrac12,-\tfrac12,0,0\right). \nonumber \]</p>
 Su suma es \(\mathbf e_1\): es la descomposición única \(\mathbf u=\mathbf u_W+\mathbf u_\perp\) del Teorema 7.3.2.</li>
 </ol>
@@ -162,7 +162,7 @@ Su suma es \(\mathbf e_1\): es la descomposición única \(\mathbf u=\mathbf u_W
 <ol>
 <li>\(\begin{pmatrix}2&amp;-3&amp;1&amp;-1\\0&amp;0&amp;1&amp;-1.5\end{pmatrix}\mathbf x=\mathbf 0\): es homogéneo, \(\mathbf b=\mathbf 0\).</li>
 <li>Es el núcleo de \(A\), un subespacio de \(\mathbb R^4\) de dimensión \(4-2=2\) (equivalentemente, el complemento ortogonal de las filas de \(A\)). Con \(x_3=1.5x_4\) y \(x_1=1.5x_2-0.25x_4\), tomando \(x_2\), \(x_4\) como parámetros, una base es \(\{(3,2,0,0),\ (-1,0,6,4)\}\). Gram-Schmidt: \(\langle(-1,0,6,4),(3,2,0,0)\rangle=-3\) y \(\|(3,2,0,0)\|^2=13\), así que
-<p>\[ (-1,0,6,4)+\tfrac3{13}(3,2,0,0)=\tfrac1{13}(-4,6,78,52)\ \propto\ (-2,3,39,26). \nonumber \]</p>
+<p>\[ (-1,0,6,4)+\tfrac3{13}(3,2,0,0)=\tfrac1{13}(-4,6,78,52), \nonumber \]</p><p>que es proporcional a \((-2,3,39,26)\).</p>
 Base ortonormal: \(\left\{\frac1{\sqrt{13}}(3,2,0,0),\ \frac1{\sqrt{2210}}(-2,3,39,26)\right\}\). El primer vector describe cambios de los caudales que respetan el balance sin cambiar las temperaturas; el segundo, modos de operación que sí cambian las temperaturas, ajustados para que no se solapen con el primero.</li>
 </ol>
 </dd></dl>
@@ -178,7 +178,7 @@ Base ortonormal: \(\left\{\frac1{\sqrt{13}}(3,2,0,0),\ \frac1{\sqrt{2210}}(-2,3,
 <dl><dt>Solución</dt><dd>
 <ol>
 <li>\(\det\Sigma=100-64=36\), así que \(\Sigma^{-1}=\frac1{36}\begin{pmatrix}1&amp;-8\\-8&amp;100\end{pmatrix}\). Con \(\mathbf x-\boldsymbol\mu=(14,1)\):
-<p>\[ d_M^2=\frac1{36}\left(14^2-2\cdot8\cdot14\cdot1+100\cdot1^2\right)=\frac{196-224+100}{36}=2, \nonumber \]</p>
+<p>\[ \begin{aligned} d_M^2&amp;=\frac1{36}\left(14^2-2\cdot8\cdot14\cdot1+100\cdot1^2\right)\\ &amp;=\frac{196-224+100}{36}=2, \end{aligned} \nonumber \]</p>
 y \(d_M=\sqrt2\approx1.41\).</li>
 <li>No: \(1.41&lt;2\). La operación está dentro de lo normal.</li>
 <li>\(\|\mathbf x-\boldsymbol\mu\|=\sqrt{14^2+1^2}=\sqrt{197}\approx14.0\), un número dominado por la temperatura solo porque se mide en unidades más grandes y varía más. La distancia de Mahalanobis corrige eso: divide cada variable por su dispersión (la desviación típica de \(T\) es 10 °C y la de \(P\), 1 bar) y tiene en cuenta que \(T\) y \(P\) suelen subir juntas (covarianza positiva). Aquí ambas suben a la vez, que es lo esperable, y por eso la desviación cuenta poco.</li>
@@ -200,7 +200,7 @@ y \(d_M=\sqrt2\approx1.41\).</li>
 <dl><dt>Pista</dt><dd><p>Usa la descomposición única \(\mathbf u=\mathbf u_F+\mathbf u_\perp\). Para la simetría, comprueba que \(\langle P\mathbf u,\mathbf v\rangle=\langle\mathbf u,P\mathbf v\rangle\).</p></dd></dl>
 <dl><dt>Solución</dt><dd>
 <p>\(P\mathbf u=\mathbf u_F\in F\), y la proyección de un vector de \(F\) es él mismo, así que \(P(P\mathbf u)=P\mathbf u\): \(P^2=P\). Además, \((I-P)\mathbf u=\mathbf u-\mathbf u_F=\mathbf u_\perp\), que es la proyección sobre \(F^\perp\) (en la descomposición respecto de \(F^\perp\), los papeles se intercambian). Por último,</p>
-<p>\[ \langle P\mathbf u,\mathbf v\rangle=\langle\mathbf u_F,\mathbf v_F+\mathbf v_\perp\rangle=\langle\mathbf u_F,\mathbf v_F\rangle=\langle\mathbf u_F+\mathbf u_\perp,\mathbf v_F\rangle=\langle\mathbf u,P\mathbf v\rangle, \nonumber \]</p>
+<p>\[ \begin{aligned} \langle P\mathbf u,\mathbf v\rangle&amp;=\langle\mathbf u_F,\mathbf v_F+\mathbf v_\perp\rangle=\langle\mathbf u_F,\mathbf v_F\rangle\\ &amp;=\langle\mathbf u_F+\mathbf u_\perp,\mathbf v_F\rangle=\langle\mathbf u,P\mathbf v\rangle, \end{aligned} \nonumber \]</p>
 <p>es decir, \((P\mathbf u)^T\mathbf v=\mathbf u^TP\mathbf v\) para todos \(\mathbf u,\mathbf v\), luego \(P^T=P\). (Compruébalo con la matriz \(\frac12\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\) del Ejercicio 7.2.4.)</p>
 </dd></dl>
 </div>

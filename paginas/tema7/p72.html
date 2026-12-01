@@ -66,7 +66,7 @@ Los números \(\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\ma
 </div>
 <dl><dt>Demostración</dt><dd>
 <p>Para cada \(\mathbf v_j\), usando la linealidad y que \(\langle\mathbf v_i,\mathbf v_j\rangle=0\) si \(i\neq j\):</p>
-<p>\[ \langle\mathbf u-\mathbf p_F(\mathbf u),\mathbf v_j\rangle=\langle\mathbf u,\mathbf v_j\rangle-\sum_{i=1}^k\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\mathbf v_i\rangle}\langle\mathbf v_i,\mathbf v_j\rangle=\langle\mathbf u,\mathbf v_j\rangle-\frac{\langle\mathbf u,\mathbf v_j\rangle}{\langle\mathbf v_j,\mathbf v_j\rangle}\langle\mathbf v_j,\mathbf v_j\rangle=0. \]</p>
+<p>\[ \begin{aligned} \langle\mathbf u-\mathbf p_F(\mathbf u),\mathbf v_j\rangle&=\langle\mathbf u,\mathbf v_j\rangle-\sum_{i=1}^k\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\mathbf v_i\rangle}\langle\mathbf v_i,\mathbf v_j\rangle\\ &=\langle\mathbf u,\mathbf v_j\rangle-\frac{\langle\mathbf u,\mathbf v_j\rangle}{\langle\mathbf v_j,\mathbf v_j\rangle}\langle\mathbf v_j,\mathbf v_j\rangle=0. \end{aligned} \]</p>
 <p>Como todo vector de \(F\) es combinación de los \(\mathbf v_j\), también es ortogonal a \(\mathbf u-\mathbf p_F(\mathbf u)\).</p>
 <p>Si \(\mathbf u\in F\), escribimos \(\mathbf u=\sum\alpha_i\mathbf v_i\). Haciendo el producto escalar con \(\mathbf v_j\), como en el Teorema 7.2.1, \(\langle\mathbf u,\mathbf v_j\rangle=\alpha_j\|\mathbf v_j\|^2\): cada \(\alpha_j\) es el coeficiente de Fourier, y \(\mathbf u=\mathbf p_F(\mathbf u)\). \(\blacksquare\)</p>
 </dd></dl>
@@ -114,9 +114,9 @@ Los números \(\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\ma
 <dl><dt>Solución</dt><dd>
 <p><strong>Paso 1.</strong> \(\mathbf u_1=\mathbf v_1=(1,1,0)\), con \(\|\mathbf u_1\|^2=2\).</p>
 <p><strong>Paso 2.</strong> \(\langle\mathbf v_2,\mathbf u_1\rangle=1\), así que \(\mathbf p_{\mathbf u_1}(\mathbf v_2)=\frac12(1,1,0)\) y</p>
-<p>\[ \mathbf u_2=\mathbf v_2-\tfrac12\mathbf u_1=\begin{pmatrix}1\\0\\1\end{pmatrix}-\begin{pmatrix}1/2\\1/2\\0\end{pmatrix}=\begin{pmatrix}1/2\\-1/2\\1\end{pmatrix},\qquad\|\mathbf u_2\|^2=\tfrac32. \]</p>
+<p>\[ \mathbf u_2=\mathbf v_2-\tfrac12\mathbf u_1=\begin{pmatrix}1\\0\\1\end{pmatrix}-\begin{pmatrix}1/2\\1/2\\0\end{pmatrix}=\begin{pmatrix}1/2\\-1/2\\1\end{pmatrix}, \]</p><p>con \(\|\mathbf u_2\|^2=\tfrac32\).</p>
 <p><strong>Paso 3.</strong> \(\langle\mathbf v_3,\mathbf u_1\rangle=1\) y \(\langle\mathbf v_3,\mathbf u_2\rangle=-\frac12+1=\frac12\), así que los coeficientes son \(\frac12\) y \(\frac{1/2}{3/2}=\frac13\):</p>
-<p>\[ \mathbf u_3=\mathbf v_3-\tfrac12\mathbf u_1-\tfrac13\mathbf u_2=\begin{pmatrix}0\\1\\1\end{pmatrix}-\begin{pmatrix}1/2\\1/2\\0\end{pmatrix}-\begin{pmatrix}1/6\\-1/6\\1/3\end{pmatrix}=\begin{pmatrix}-2/3\\2/3\\2/3\end{pmatrix}. \]</p>
+<p>\[ \begin{aligned} \mathbf u_3&=\mathbf v_3-\tfrac12\mathbf u_1-\tfrac13\mathbf u_2\\ &=\begin{pmatrix}0\\1\\1\end{pmatrix}-\begin{pmatrix}1/2\\1/2\\0\end{pmatrix}-\begin{pmatrix}1/6\\-1/6\\1/3\end{pmatrix}=\begin{pmatrix}-2/3\\2/3\\2/3\end{pmatrix}. \end{aligned} \]</p>
 <p><strong>Comprobación.</strong> \(\langle\mathbf u_1,\mathbf u_2\rangle=\frac12-\frac12+0=0\), \(\langle\mathbf u_1,\mathbf u_3\rangle=-\frac23+\frac23+0=0\) y \(\langle\mathbf u_2,\mathbf u_3\rangle=-\frac13-\frac13+\frac23=0\).</p>
 <p><strong>Base ortonormal.</strong> Como multiplicar por un número no cambia la ortogonalidad, podemos simplificar antes de normalizar: \((1,-1,2)\) en lugar de \(\mathbf u_2\) y \((-1,1,1)\) en lugar de \(\mathbf u_3\). Normalizando:</p>
 <p>\[ \left\{\frac{1}{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix},\ \frac{1}{\sqrt6}\begin{pmatrix}1\\-1\\2\end{pmatrix},\ \frac{1}{\sqrt3}\begin{pmatrix}-1\\1\\1\end{pmatrix}\right\}. \]</p>
@@ -148,7 +148,7 @@ Los números \(\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\ma
 <p>Dado el plano \(F=\{(x,y,z)\in\mathbb R^3:\ 2x+y-z=0\}\), calcula una base ortogonal de \(F\) y la proyección ortogonal de \(\mathbf v=(1,0,1)\) sobre \(F\). ¿Cuáles son los coeficientes de Fourier?</p>
 <dl><dt>Solución</dt><dd>
 <p>Con \(z=2x+y\), una base de \(F\) es \(\{\mathbf y_1=(1,0,2),\ \mathbf y_2=(0,1,1)\}\). Gram-Schmidt: \(\mathbf x_1=(1,0,2)\), \(\|\mathbf x_1\|^2=5\), \(\langle\mathbf y_2,\mathbf x_1\rangle=2\), y</p>
-<p>\[ \mathbf x_2=(0,1,1)-\tfrac25(1,0,2)=\left(-\tfrac25,\ 1,\ \tfrac15\right),\ \text{o, multiplicando por 5, } (-2,5,1). \]</p>
+<p>\[ \mathbf x_2=(0,1,1)-\tfrac25(1,0,2)=\left(-\tfrac25,\ 1,\ \tfrac15\right), \]</p><p>o, multiplicando por 5, \((-2,5,1)\).</p>
 <p>Base ortogonal: \(\{(1,0,2),\ (-2,5,1)\}\) (con \(\|(-2,5,1)\|^2=30\)). Los coeficientes de Fourier de \(\mathbf v\) son \(\frac{\langle\mathbf v,\mathbf x_1\rangle}{5}=\frac35\) y \(\frac{\langle\mathbf v,(-2,5,1)\rangle}{30}=-\frac1{30}\), y</p>
 <p>\[ \mathbf p_F(\mathbf v)=\tfrac35(1,0,2)-\tfrac1{30}(-2,5,1)=\left(\tfrac23,\ -\tfrac16,\ \tfrac76\right). \]</p>
 <p>Comprobación: \(2\cdot\frac23-\frac16-\frac76=0\) (está en \(F\)), y \(\mathbf v-\mathbf p_F(\mathbf v)=(\frac13,\frac16,-\frac16)\) es paralelo al vector normal \((2,1,-1)\).</p>
@@ -186,7 +186,7 @@ Los números \(\frac{\langle\mathbf u,\mathbf v_i\rangle}{\langle\mathbf v_i,\ma
 <dl><dt>Solución</dt><dd>
 <p>\(\det\begin{pmatrix}-1+i&amp;2\\1&amp;1-i\end{pmatrix}=(-1+i)(1-i)-2=2i-2\neq0\): es una base.</p>
 <p>\(\mathbf x_1=\mathbf y_1\), con \(\|\mathbf x_1\|^2=|{-1+i}|^2+1=3\). Además, \(\langle\mathbf y_2,\mathbf x_1\rangle=2\,\overline{(-1+i)}+(1-i)\cdot1=2(-1-i)+1-i=-1-3i\). Entonces</p>
-<p>\[ \mathbf x_2=\mathbf y_2-\frac{-1-3i}{3}\,\mathbf x_1=\begin{pmatrix}2\\1-i\end{pmatrix}+\frac{1+3i}{3}\begin{pmatrix}-1+i\\1\end{pmatrix}=\begin{pmatrix}\frac{2-2i}{3}\\[1mm]\frac43\end{pmatrix}, \]</p>
+<p>\[ \begin{aligned} \mathbf x_2&=\mathbf y_2-\frac{-1-3i}{3}\,\mathbf x_1\\ &=\begin{pmatrix}2\\1-i\end{pmatrix}+\frac{1+3i}{3}\begin{pmatrix}-1+i\\1\end{pmatrix}=\begin{pmatrix}\frac{2-2i}{3}\\[1mm]\frac43\end{pmatrix}, \end{aligned} \]</p>
 <p>porque \((1+3i)(-1+i)=-4-2i\). Comprobación: \(\langle\mathbf x_2,\mathbf x_1\rangle=\frac{(2-2i)(-1-i)}{3}+\frac43=\frac{-4}{3}+\frac43=0\). Como \(\|\mathbf x_2\|^2=\frac89+\frac{16}9=\frac83\), normalizando:</p>
 <p>\[ \left\{\frac1{\sqrt3}\begin{pmatrix}-1+i\\1\end{pmatrix},\ \frac1{\sqrt6}\begin{pmatrix}1-i\\2\end{pmatrix}\right\}. \]</p>
 </dd></dl>
