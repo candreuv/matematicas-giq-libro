@@ -51,7 +51,7 @@
 <p>Obtén la recta de calibrado y estima la concentración de una muestra problema cuya absorbancia es \(0.50\).</p>
 <dl><dt>Solución</dt><dd>
 <p>Con \(m=5\), \(\sum c_i=10\), \(\sum c_i^2=30\), \(\sum\mathcal A_i=2.04\) y \(\sum c_i\mathcal A_i=0.21+0.80+1.86+3.16=6.03\), las ecuaciones normales son</p>
-<p>\[ \begin{pmatrix}5&amp;10\\10&amp;30\end{pmatrix}\begin{pmatrix}C\\D\end{pmatrix}=\begin{pmatrix}2.04\\6.03\end{pmatrix}\ \Longrightarrow\ D^*=0.195,\quad C^*=0.018. \]</p>
+<p>\[ \begin{gathered} \begin{pmatrix}5&amp;10\\10&amp;30\end{pmatrix}\begin{pmatrix}C\\D\end{pmatrix}=\begin{pmatrix}2.04\\6.03\end{pmatrix}\\ \Longrightarrow\quad D^*=0.195,\quad C^*=0.018. \end{gathered} \]</p>
 <p>(Con las fórmulas del teorema: \(\bar c=2\), \(\bar{\mathcal A}=0.408\), \(\sum(c_i-\bar c)(\mathcal A_i-\bar{\mathcal A})=1.95\) y \(\sum(c_i-\bar c)^2=10\), así que \(D^*=1.95/10=0.195\) y \(C^*=0.408-0.195\cdot2=0.018\).) La recta de calibrado es</p>
 <p>\[ \mathcal A=0.018+0.195\,c. \]</p>
 <p>Los residuos, \((0.002,\ -0.003,\ -0.008,\ 0.017,\ -0.008)\), son de unas milésimas: el ajuste es muy bueno. Para la muestra problema, \(0.50=0.018+0.195\,c\), así que \(c\approx2.47\) mmol/L. La pendiente, \(0.195\) L/mmol, es el producto \(\varepsilon\ell\).</p>
@@ -89,7 +89,7 @@
 <p>Con \(\sum x_i=12.1773\), \(\sum x_i^2=37.2433\), \(\sum y_i=-24.1987\) y \(\sum x_iy_i=-74.7019\), las ecuaciones normales son</p>
 <p>\[ \begin{pmatrix}4&amp;12.1773\\12.1773&amp;37.2433\end{pmatrix}\begin{pmatrix}C\\D\end{pmatrix}=\begin{pmatrix}-24.1987\\-74.7019\end{pmatrix}, \]</p>
 <p>cuya solución es \(D^*\approx-6.016\) y \(C^*\approx12.27\). Por tanto,</p>
-<p>\[ E_a=-1000\,R\,D^*\approx1000\cdot8.314\cdot6.016\approx50.0\ \text{kJ/mol},\qquad A=e^{C^*}\approx2.1\cdot10^5\ \text{s}^{-1}. \]</p>
+<p>\[ \begin{aligned} E_a&=-1000\,R\,D^*\approx1000\cdot8.314\cdot6.016\ \text{J/mol}\approx50.0\ \text{kJ/mol},\\ A&=e^{C^*}\approx2.1\cdot10^5\ \text{s}^{-1}. \end{aligned} \]</p>
 <p>En la gráfica de la derecha se ven los datos y la recta ajustada en las variables \((1000/T,\ \ln k)\): la representación de Arrhenius.</p>
 </dd></dl>
 </div>
@@ -127,7 +127,7 @@
 <p>La concentración de un reactivo en una reacción de primer orden decae como \(C(t)=C_0\,e^{-kt}\). Se han medido \(C=1.00\), \(0.61\), \(0.37\) y \(0.22\) mol/L en \(t=0\), \(5\), \(10\) y \(15\) min. Estima \(k\) y \(C_0\) linealizando el modelo.</p>
 <dl><dt>Solución</dt><dd>
 <p>Tomando logaritmos, \(\ln C=\ln C_0-kt\): una recta con \(y=\ln C\), pendiente \(D=-k\) y ordenada \(\ln C_0\). Los datos transformados son \(y\approx(0,\ -0.494,\ -0.994,\ -1.514)\). Con \(\sum t=30\), \(\sum t^2=350\), \(\sum y\approx-3.003\) y \(\sum ty\approx-35.13\):</p>
-<p>\[ \begin{pmatrix}4&amp;30\\30&amp;350\end{pmatrix}\begin{pmatrix}C\\D\end{pmatrix}=\begin{pmatrix}-3.003\\-35.13\end{pmatrix}\ \Longrightarrow\ D^*\approx-0.1008,\quad C^*\approx0.0057. \]</p>
+<p>\[ \begin{gathered} \begin{pmatrix}4&amp;30\\30&amp;350\end{pmatrix}\begin{pmatrix}C\\D\end{pmatrix}=\begin{pmatrix}-3.003\\-35.13\end{pmatrix}\\ \Longrightarrow\quad D^*\approx-0.1008,\quad C^*\approx0.0057. \end{gathered} \]</p>
 <p>Así, \(k\approx0.101\) min<sup>-1</sup> y \(C_0=e^{C^*}\approx1.006\) mol/L. (El tiempo de vida media es \(\ln2/k\approx6.9\) min.)</p>
 </dd></dl>
 </div>

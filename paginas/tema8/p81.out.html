@@ -89,7 +89,7 @@ Este sistema siempre es compatible, y \(A\mathbf x^*=\mathbf p_{\operatorname{Co
 <p><em>Contexto.</em> En una reacción de primer orden, \(v=kC\). Con las cuatro medidas de concentración y velocidad de la tabla de la motivación, estima la constante \(k\) por mínimos cuadrados, calcula los residuos y el error cuadrático, y comprueba que el residuo es ortogonal a \(\operatorname{Col}(A)\).</p>
 <dl><dt>Solución</dt><dd>
 <p>Con \(A=(1,2,3,4)^T\) y \(\mathbf b=(2.1,\ 4.1,\ 6.0,\ 7.9)^T\):</p>
-<p>\[ A^TA=1^2+2^2+3^2+4^2=30,\qquad A^T\mathbf b=2.1+8.2+18.0+31.6=59.9. \nonumber \]</p>
+<p>\[ \begin{aligned} A^TA&amp;=1^2+2^2+3^2+4^2=30,\\ A^T\mathbf b&amp;=2.1+8.2+18.0+31.6=59.9. \end{aligned} \nonumber \]</p>
 <p>La ecuación normal es \(30\,k=59.9\), así que</p>
 <p>\[ k^*=\frac{59.9}{30}\approx1.997\ \text{s}^{-1},\qquad v\approx1.997\,C. \nonumber \]</p>
 <p>Las predicciones son \(A k^*\approx(1.997,\ 3.993,\ 5.990,\ 7.987)\), y los residuos,</p>
@@ -126,7 +126,7 @@ Este sistema siempre es compatible, y \(A\mathbf x^*=\mathbf p_{\operatorname{Co
 <p>Demuestra que, si las columnas de \(A\) son LI, la matriz \(P=A(A^TA)^{-1}A^T\) es la matriz de la proyección ortogonal sobre \(\operatorname{Col}(A)\), y comprueba que \(P^2=P\) y \(P^T=P\). Calcúlala para \(A=(1,2,3,4)^T\).</p>
 <dl><dt>Solución</dt><dd>
 <p>Por el Teorema 8.1.1, \(\mathbf p_{\operatorname{Col}(A)}(\mathbf b)=A\mathbf x^*=A(A^TA)^{-1}A^T\mathbf b=P\mathbf b\). Además,</p>
-<p>\[ P^2=A(A^TA)^{-1}\underbrace{A^TA(A^TA)^{-1}}_{I}A^T=P,\qquad P^T=A\big((A^TA)^{-1}\big)^TA^T=P, \nonumber \]</p>
+<p>\[ \begin{aligned} P^2&amp;=A(A^TA)^{-1}\underbrace{A^TA(A^TA)^{-1}}_{I}A^T=P,\\ P^T&amp;=A\big((A^TA)^{-1}\big)^TA^T=P, \end{aligned} \nonumber \]</p>
 <p>porque \(A^TA\) es simétrica y, por tanto, también su inversa (son las propiedades del Ejercicio 7.3.7). Para \(A=(1,2,3,4)^T\), \(A^TA=30\) y \(P=\frac1{30}AA^T\), la matriz \(4\times4\) de entradas \(p_{ij}=\frac{ij}{30}\).</p>
 </dd></dl>
 </div>
