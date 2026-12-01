@@ -9,7 +9,7 @@ rows=[]
 for t,s,d in sorted(G,key=lambda x:key(x[0])):
     assert s in SECS,s
     rows.append(f'<tr><td data-th="Word(s)">{e(t)}</td><td data-th="Definition">{e(d)}</td><td data-th="Image"></td><td data-th="Caption"></td><td data-th="Link">{link(s,"Sección "+s)}</td><td data-th="Source"></td></tr>')
-glos=('<p>Definiciones breves de los términos técnicos que aparecen en el libro, ordenadas alfabéticamente. La última columna enlaza con la sección en la que se estudia cada término. Cuando uno de estos términos aparece en una página, se puede pasar el cursor por encima para ver su definición.</p>\n'
+glos=('<p>Definiciones breves de los términos técnicos que aparecen en el libro, ordenadas alfabéticamente. La columna «Enlace» lleva con la sección en la que se estudia cada término. Cuando uno de estos términos aparece en una página, se puede pasar el cursor por encima para ver su definición.</p>\n'
 '<table class="mt-table-big glossaryTable mt-responsive-table">\n<caption>Términos del glosario</caption>\n<thead><tr><th scope="col">Término(s)</th><th scope="col">Definición</th><th scope="col">Imagen</th><th scope="col">Pie</th><th scope="col">Enlace</th><th scope="col">Fuente</th></tr></thead>\n<tbody id="glossaryTable">\n'+'\n'.join(rows)+'\n</tbody>\n</table>\n')
 open('glosario.html','w').write(glos)
 # ---- Índice
