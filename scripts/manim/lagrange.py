@@ -16,7 +16,7 @@ class Lagrange(Scene):
         for a_ in (ej.get_x_axis(), ej.get_y_axis()):
             for l in a_.numbers: l.set_color(GRIS)
         fg = ej.plot(np.exp, x_range=[-1, 2.6], color=AZUL, stroke_width=4)
-        tit = MathTex(r"f(x)=e^x,\quad R_n(x)=f(x)-P_n(x)=\frac{e^{c}}{(n+1)!}\,x^{n+1}", font_size=32).to_edge(UP, buff=0.25)
+        tit = MathTex(r"f(x)=e^x,\quad R_n(x)=f(x)-P_n(x)=\frac{e^{z}}{(n+1)!}\,x^{n+1}", font_size=32).to_edge(UP, buff=0.25)
         self.add(ej); self.play(Create(fg), FadeIn(tit), run_time=1.2)
         def poli(n):
             p = P(n); xs = np.linspace(-1, 2.6, 400); ok = [x for x in xs if p(x) <= 14]
