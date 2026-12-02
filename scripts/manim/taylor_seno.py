@@ -21,9 +21,19 @@ class TaylorSeno(Scene):
         cur = None; lab = None
         for n in [1, 3, 5, 7, 9, 11, 13, 15, 17]:
             p = P(n)
-            def clip(x, p=p):
-                return float(np.clip(p(x), -3.2, 3.2))
-            g = ejes.plot(clip, x_range=[-8, 8, 0.02], color=NARANJA, stroke_width=4, use_smoothing=False)
+            # tramo [-a, a] donde |P_n| <= 2.5 (el polinomio es impar): la curva termina en el borde, sin aplanarse
+            xs = np.linspace(0, 8, 8001); ys = np.abs([p(x) for x in xs])
+            out = np.nonzero(ys > 2.5)[0]
+            if len(out):
+                k = out[0]; x0, x1 = xs[k-1], xs[k]
+                for _ in range(40):
+                    xm = (x0 + x1) / 2
+                    if abs(p(xm)) > 2.5: x1 = xm
+                    else: x0 = xm
+                a = x0
+            else:
+                a = 8
+            g = ejes.plot(p, x_range=[-a, a, 0.01], color=NARANJA, stroke_width=4)
             txt = (r"P_{%d}(x)=%s" % (n, formulas[n])) if n in formulas else (r"P_{%d}(x)=x-\frac{x^3}{3!}+\cdots+\frac{x^{%d}}{%d!}" % (n, n, n) if (n // 2) % 2 == 0 else r"P_{%d}(x)=x-\frac{x^3}{3!}+\cdots-\frac{x^{%d}}{%d!}" % (n, n, n))
             nl = MathTex(txt, font_size=32, color=NARANJA).to_corner(UR, buff=0.35)
             if cur is None:

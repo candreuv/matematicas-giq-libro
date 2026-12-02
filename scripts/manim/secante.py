@@ -42,7 +42,15 @@ class Secante(Scene):
         info = always_redraw(lambda: VGroup(bd.copy(), bi.copy()).arrange(DOWN, aligned_edge=LEFT, buff=0.35).move_to([X, 1.25, 0], aligned_edge=LEFT))
         clip = ejes.get_x_axis()  # para que las rectas no tapen el texto: se limitan en x1
         self.add(recta(hd, NARANJA), recta(hi, MORADO), punto(hd, NARANJA), punto(hi, MORADO), info)
-        self.play(hd.animate.set_value(0.002), hi.animate.set_value(-0.002), run_time=8, rate_func=rate_functions.ease_in_out_sine)
+        # se acercan por pasos y en cada paso queda trazada una copia tenue de cada secante
+        def fija(tr, col):
+            mm = m(tr.get_value()); x0 = max(0.0, T0 - s(T0)/mm); x1 = min(1.9, T0 + (62 - s(T0))/mm)
+            return Line(ejes.c2p(x0, s(T0) + mm * (x0 - T0)), ejes.c2p(x1, s(T0) + mm * (x1 - T0)), color=col, stroke_width=2, stroke_opacity=0.35)
+        HD = np.geomspace(2.5, 0.002, 12)[1:]; HI = -np.geomspace(0.5, 0.002, 12)[1:]
+        self.add(fija(hd, NARANJA), fija(hi, MORADO))
+        for a, b in zip(HD, HI):
+            self.play(hd.animate.set_value(a), hi.animate.set_value(b), run_time=0.75, rate_func=linear)
+            self.add(fija(hd, NARANJA), fija(hi, MORADO))
         m0 = ds(T0)
         x1t = T0 + (62 - s(T0))/m0
         tan = Line(ejes.c2p(0, s(T0) - m0 * T0), ejes.c2p(x1t, 62), color=VERDE, stroke_width=4)
