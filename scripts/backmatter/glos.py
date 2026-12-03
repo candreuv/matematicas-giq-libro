@@ -309,5 +309,5 @@ IDX_EXTRA = [
 ("Stirling, fórmula de",["9.7"]),("Sustitución trigonométrica",["14.4"]),("Tablas de contingencia",["1.1"]),("Tiempos de residencia, distribución de",["14.5"]),
 ("Valor medio para integrales, teorema del",["14.1"]),("Valor medio de Cauchy, teorema del",["12.3"]),("Vector normal",["7.3","13.3"]),("Vector velocidad",["11.3"]),
 ("Vórtice de Rankine",["11.2"]),("Coordenadas polares en integrales dobles",["14.7"]),("Integrales trigonométricas",["14.4"]),("Funciones racionales, integración de",["14.4"]),
-("Matriz elemental",["3.3"]),("Matriz de reducción",["3.3"]),("Variables libres",["3.3"]),("Sustitución regresiva",["3.3"]),
+("Matriz elemental",["3.3"]),("Límite de la derivada, corolario del",["12.3"]),("Sustitución en límites",["10.3","10.4"]),("Límite de una composición",["10.4"]),("Matriz de reducción",["3.3"]),("Variables libres",["3.3"]),("Sustitución regresiva",["3.3"]),
 ]
