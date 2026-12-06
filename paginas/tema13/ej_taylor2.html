@@ -1,0 +1,10 @@
+<div class="box-exercise"><h5 class="box-legend"><span>Ejercicio \(\PageIndex{10}\) FLAMES2</span></h5>
+<p>Calcula el polinomio de Taylor de orden 2 de \(f(x,y)=\ln(1+x+2y)\) en \((0,0)\) y &uacute;salo para aproximar \(\ln1.2\) tomando \((x,y)=(0.1,\,0.05)\).</p>
+<dl><dt>Pista</dt><dd><p>Llama \(u=x+2y\) y compara con el desarrollo de una variable \(\ln(1+u)\approx u-\frac{u^2}2\).</p></dd></dl>
+<dl><dt>Soluci&oacute;n</dt><dd>
+<p>Con \(s=1+x+2y\): \(f_x=\frac1s\), \(f_y=\frac2s\), \(f_{xx}=-\frac1{s^2}\), \(f_{xy}=-\frac2{s^2}\), \(f_{yy}=-\frac4{s^2}\). En \((0,0)\), \(s=1\), as&iacute; que</p>
+<p>\[ P_2(x,y)=x+2y-\frac12\left(x^2+4xy+4y^2\right)=(x+2y)-\frac{(x+2y)^2}{2}, \nonumber \]</p>
+<p>que coincide con \(u-\frac{u^2}2\) para \(u=x+2y\). En \((0.1,\,0.05)\), \(u=0.2\) y \(P_2=0.2-0.02=0.18\), frente a \(\ln1.2=0.18232\ldots\)</p>
+</dd></dl>
+</div>
+

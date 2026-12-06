@@ -1,0 +1,52 @@
+<h2>Aproximaci&oacute;n de Taylor de orden 2</h2>
+
+<p>En la secci&oacute;n 13.3 aproximamos \(f\) cerca de un punto por su plano tangente, que es el polinomio de Taylor de orden 1. Igual que en una variable (secci&oacute;n 12.5), podemos mejorar la aproximaci&oacute;n a&ntilde;adiendo los t&eacute;rminos de grado 2, que se construyen con las derivadas segundas, es decir, con la matriz hessiana. Esta aproximaci&oacute;n es la que explica el criterio de la hessiana para clasificar puntos cr&iacute;ticos.</p>
+
+<div class="box-definition"><h5 class="box-legend"><span>Definici&oacute;n: polinomio de Taylor de orden 2</span></h5>
+<p>Sea \(f\) de clase \(C^2\) cerca de \(P=(a,b)\). Con \(h=x-a\) y \(k=y-b\), el <strong>polinomio de Taylor de orden 2</strong> de \(f\) en \(P\) es</p>
+<p>\[ \begin{aligned} P_2(x,y)={}&amp;f(a,b)+f_x(a,b)\,h+f_y(a,b)\,k\\ &amp;+\frac12\Big[f_{xx}(a,b)\,h^2+2f_{xy}(a,b)\,hk+f_{yy}(a,b)\,k^2\Big]. \end{aligned} \nonumber \]</p>
+<p>En forma matricial, con \(\mathbf h=(h,k)\) y la hessiana \(H=Hf(a,b)\),</p>
+<p>\[ P_2=f(P)+\nabla f(P)\cdot\mathbf h+\frac12\,\mathbf h^T H\,\mathbf h,\qquad \mathbf h^TH\mathbf h=\begin{pmatrix}h&amp;k\end{pmatrix}\begin{pmatrix}f_{xx}&amp;f_{xy}\\f_{xy}&amp;f_{yy}\end{pmatrix}\begin{pmatrix}h\\k\end{pmatrix}. \nonumber \]</p>
+<p>Los dos primeros t&eacute;rminos son el plano tangente; el tercero es una <strong>forma cuadr&aacute;tica</strong> que recoge la curvatura de la superficie. La f&oacute;rmula matricial vale igual para \(n\) variables.</p>
+</div>
+
+<div class="box-theorem"><h5 class="box-legend"><span>Teorema: f&oacute;rmula de Taylor de orden 2</span></h5>
+<p>Si \(f\) es de clase \(C^2\) en un entorno de \(P\), entonces</p>
+<p>\[ f(P+\mathbf h)=f(P)+\nabla f(P)\cdot\mathbf h+\frac12\,\mathbf h^TH f(P)\,\mathbf h+R_2(\mathbf h),\qquad \lim_{\mathbf h\to\mathbf 0}\frac{R_2(\mathbf h)}{\|\mathbf h\|^2}=0. \nonumber \]</p>
+<p>Es decir, el error es despreciable frente a \(\|\mathbf h\|^2\): mucho menor que el del plano tangente, que solo es despreciable frente a \(\|\mathbf h\|\).</p>
+</div>
+<dl><dt>Demostraci&oacute;n</dt><dd>
+<p>Reducimos el problema a una variable. Sea \(g(t)=f(P+t\mathbf h)\) para \(t\in[0,1]\). Por la regla de la cadena (13.2),</p>
+<p>\[ g'(t)=\nabla f(P+t\mathbf h)\cdot\mathbf h,\qquad g''(t)=\mathbf h^T\,Hf(P+t\mathbf h)\,\mathbf h, \nonumber \]</p>
+<p>donde hemos usado que las derivadas cruzadas coinciden (teorema de Schwarz). La f&oacute;rmula de Taylor de una variable con resto de Lagrange (12.5) da un \(\tau\in(0,1)\) con</p>
+<p>\[ g(1)=g(0)+g'(0)+\tfrac12\,g''(\tau). \nonumber \]</p>
+<p>Por tanto, \(f(P+\mathbf h)=f(P)+\nabla f(P)\cdot\mathbf h+\frac12\,\mathbf h^T Hf(P+\tau\mathbf h)\,\mathbf h\), y el resto es</p>
+<p>\[ R_2(\mathbf h)=\tfrac12\,\mathbf h^T\big(Hf(P+\tau\mathbf h)-Hf(P)\big)\mathbf h. \nonumber \]</p>
+<p>Cada entrada de la matriz entre par&eacute;ntesis tiende a \(0\) cuando \(\mathbf h\to\mathbf 0\), porque las derivadas segundas son continuas, y \(|\mathbf h^TM\mathbf h|\le\big(\sum_{ij}|m_{ij}|\big)\|\mathbf h\|^2\). Luego \(R_2(\mathbf h)/\|\mathbf h\|^2\to0\). \(\blacksquare\)</p>
+</dd></dl>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo: Taylor de orden 2 de \(e^x\cos y\)</span></h5>
+<p>Calcula el polinomio de Taylor de orden 2 de \(f(x,y)=e^x\cos y\) en \((0,0)\) y &uacute;salo para aproximar \(f(0.1,\,0.2)\).</p>
+<dl><dt>Soluci&oacute;n</dt><dd>
+<p>Las derivadas en \((0,0)\) son</p>
+<p>\[ \begin{gathered} f=1,\quad f_x=e^x\cos y=1,\quad f_y=-e^x\sin y=0,\\ f_{xx}=e^x\cos y=1,\quad f_{xy}=-e^x\sin y=0,\quad f_{yy}=-e^x\cos y=-1. \end{gathered} \nonumber \]</p>
+<p>Por tanto,</p>
+<p>\[ P_2(x,y)=1+x+\frac12\left(x^2-y^2\right). \nonumber \]</p>
+<p>Es lo mismo que multiplicar los desarrollos de una variable, \(e^x\approx1+x+\frac{x^2}2\) y \(\cos y\approx1-\frac{y^2}2\), y quedarse con los t&eacute;rminos de grado \(\le2\). En \((0.1,\,0.2)\):</p>
+<p>\[ \begin{gathered} P_1=1.1,\qquad P_2=1+0.1+\tfrac12(0.01-0.04)=1.085,\\ f(0.1,0.2)=e^{0.1}\cos0.2=1.0831\ldots \end{gathered} \nonumber \]</p>
+<p>El plano tangente se equivoca en \(0.017\); el polinomio de orden 2, en solo \(0.002\).</p>
+</dd></dl>
+</div>
+
+<h3>Por qu&eacute; funciona el criterio de la hessiana</h3>
+<p>En un punto cr&iacute;tico \(\nabla f(P)=\mathbf 0\), as&iacute; que la f&oacute;rmula de Taylor se reduce a</p>
+<p>\[ f(P+\mathbf h)-f(P)=\tfrac12\,\mathbf h^THf(P)\,\mathbf h+R_2(\mathbf h). \nonumber \]</p>
+<p>Cerca de \(P\), el signo de \(f(P+\mathbf h)-f(P)\) lo decide la forma cuadr&aacute;tica \(\mathbf h^TH\mathbf h\), porque \(R_2\) es mucho m&aacute;s peque&ntilde;o:</p>
+<ul>
+<li>si \(\mathbf h^TH\mathbf h&gt;0\) para todo \(\mathbf h\neq\mathbf 0\) (hessiana <strong>definida positiva</strong>), \(f\) crece en todas las direcciones: <strong>m&iacute;nimo</strong>;</li>
+<li>si \(\mathbf h^TH\mathbf h&lt;0\) para todo \(\mathbf h\neq\mathbf 0\) (<strong>definida negativa</strong>): <strong>m&aacute;ximo</strong>;</li>
+<li>si toma valores de los dos signos (<strong>indefinida</strong>): <strong>punto de silla</strong>;</li>
+<li>si se anula en alguna direcci&oacute;n sin cambiar de signo, decide \(R_2\) y el criterio no concluye.</li>
+</ul>
+<p>Para matrices \(2\times2\), la forma es definida positiva si \(\Delta=f_{xx}f_{yy}-f_{xy}^2&gt;0\) y \(f_{xx}&gt;0\); definida negativa si \(\Delta&gt;0\) y \(f_{xx}&lt;0\), e indefinida si \(\Delta&lt;0\). Es justo el criterio de la hessiana que veremos a continuaci&oacute;n. Tambi&eacute;n se puede decidir con los autovalores de \(H\) (Tema 6): todos positivos, todos negativos o de signos distintos.</p>
+

@@ -1,0 +1,22 @@
+<p>Si \(\mathbf F:\mathbb{R}^n\to\mathbb{R}^m\) tiene componentes \(F_1,\dots,F_m\), es decir,</p>
+<p>\[ \mathbf F(\mathbf x)=\begin{pmatrix}F_1(x_1,\dots,x_n)\\ F_2(x_1,\dots,x_n)\\ \vdots\\ F_m(x_1,\dots,x_n)\end{pmatrix}, \nonumber \]</p>
+<p>se dice que es diferenciable si lo es cada componente. Su <strong>matriz jacobiana</strong> en \(\mathbf a\) es la matriz \(m\times n\) de todas las derivadas parciales: la fila \(i\) es el gradiente de la componente \(F_i\) y la columna \(j\) contiene las derivadas respecto de \(x_j\):</p>
+<p>\[ J\mathbf F(\mathbf a)=\begin{pmatrix} \dfrac{\partial F_1}{\partial x_1} &amp; \dfrac{\partial F_1}{\partial x_2} &amp; \cdots &amp; \dfrac{\partial F_1}{\partial x_n}\\[2mm] \dfrac{\partial F_2}{\partial x_1} &amp; \dfrac{\partial F_2}{\partial x_2} &amp; \cdots &amp; \dfrac{\partial F_2}{\partial x_n}\\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots\\ \dfrac{\partial F_m}{\partial x_1} &amp; \dfrac{\partial F_m}{\partial x_2} &amp; \cdots &amp; \dfrac{\partial F_m}{\partial x_n} \end{pmatrix}=\begin{pmatrix}\nabla F_1(\mathbf a)\\ \nabla F_2(\mathbf a)\\ \vdots\\ \nabla F_m(\mathbf a)\end{pmatrix}, \nonumber \]</p>
+<p>con todas las derivadas evaluadas en \(\mathbf a\). Su aproximaci&oacute;n lineal es \(\mathbf F(\mathbf x)\approx\mathbf F(\mathbf a)+J\mathbf F(\mathbf a)\,(\mathbf x-\mathbf a)\). Escrita con todas sus componentes, y con \(h_j=x_j-a_j\):</p>
+<p>\[ \begin{pmatrix}F_1(\mathbf x)\\ \vdots\\ F_m(\mathbf x)\end{pmatrix}\approx\begin{pmatrix}F_1(\mathbf a)\\ \vdots\\ F_m(\mathbf a)\end{pmatrix}+\begin{pmatrix} \dfrac{\partial F_1}{\partial x_1} &amp; \cdots &amp; \dfrac{\partial F_1}{\partial x_n}\\ \vdots &amp; \ddots &amp; \vdots\\ \dfrac{\partial F_m}{\partial x_1} &amp; \cdots &amp; \dfrac{\partial F_m}{\partial x_n} \end{pmatrix}\begin{pmatrix}h_1\\ \vdots\\ h_n\end{pmatrix}. \nonumber \]</p>
+<p>Fila a fila, no es m&aacute;s que el plano (o hiperplano) tangente de cada componente:</p>
+<p>\[ F_i(\mathbf x)\approx F_i(\mathbf a)+\frac{\partial F_i}{\partial x_1}(\mathbf a)\,h_1+\cdots+\frac{\partial F_i}{\partial x_n}(\mathbf a)\,h_n=F_i(\mathbf a)+\nabla F_i(\mathbf a)\cdot\mathbf h,\qquad i=1,\dots,m. \nonumber \]</p>
+<p>Cuando \(m=1\) la jacobiana es una sola fila, el gradiente; cuando \(n=m=1\), es la derivada \(f'(a)\). Aqu&iacute; se encuentran el c&aacute;lculo y el &aacute;lgebra lineal del Bloque I: diferenciar es aproximar una funci&oacute;n por una <strong>aplicaci&oacute;n lineal</strong>, y la jacobiana es su matriz asociada.</p>
+
+<div class="box-example"><h5 class="box-legend"><span>Ejemplo \(\PageIndex{6}\): una jacobiana \(2\times2\)</span></h5>
+<p>Sea \(\mathbf F(x,y)=\big(x^2y,\ x+\sin y\big)\). Calcula su jacobiana en \(\mathbf a=(1,0)\) y aproxima \(\mathbf F(1.1,\,0.05)\).</p>
+<dl><dt>Soluci&oacute;n</dt><dd>
+<p>Las componentes son \(F_1=x^2y\) y \(F_2=x+\sin y\). Colocando sus gradientes por filas,</p>
+<p>\[ J\mathbf F(x,y)=\begin{pmatrix}\dfrac{\partial F_1}{\partial x}&amp;\dfrac{\partial F_1}{\partial y}\\[2mm]\dfrac{\partial F_2}{\partial x}&amp;\dfrac{\partial F_2}{\partial y}\end{pmatrix}=\begin{pmatrix}2xy&amp;x^2\\1&amp;\cos y\end{pmatrix},\qquad J\mathbf F(1,0)=\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix}. \nonumber \]</p>
+<p>Con \(\mathbf F(1,0)=(0,1)\) y \(\mathbf h=(0.1,\,0.05)\):</p>
+<p>\[ \mathbf F(1.1,0.05)\approx\begin{pmatrix}0\\1\end{pmatrix}+\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix}\begin{pmatrix}0.1\\0.05\end{pmatrix}=\begin{pmatrix}0.05\\1.15\end{pmatrix}. \nonumber \]</p>
+<p>Los valores exactos son \((0.0605,\ 1.14998)\). La segunda componente es casi exacta y la primera tiene un error mayor, porque \(x^2y\) se curva m&aacute;s cerca de \(\mathbf a\).</p>
+</dd></dl>
+</div>
+
+<p>Algunas aplicaciones de la jacobiana:</p>
