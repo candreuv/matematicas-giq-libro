@@ -259,6 +259,8 @@ G = [
 ("Gradiente","13.3","Vector ∇f de las derivadas parciales; apunta en la dirección de máximo crecimiento y es perpendicular a las curvas de nivel."),
 ("Diferencial total","13.3","df = f_x dx + f_y dy (+ …); aproxima el incremento de una función de varias variables y permite propagar errores."),
 ("Matriz jacobiana","13.3","Matriz de las derivadas parciales de las componentes de una función vectorial de varias variables."),
+("Taylor de orden 2 en varias variables","13.4","Aproximación f(P+h) ≈ f(P) + ∇f(P)·h + ½ hᵀ H h, que añade al plano tangente un término cuadrático con la matriz hessiana."),
+("Forma cuadrática","13.4","Expresión hᵀ H h con H simétrica; según su signo (definida positiva, definida negativa o indefinida) clasifica los puntos críticos."),
 ("Punto de silla","13.4","Punto crítico de una función de varias variables que no es ni máximo ni mínimo relativo."),
 ("Criterio de la hessiana","13.4","Clasifica un punto crítico según el signo del determinante de la hessiana y de f_xx."),
 ("Multiplicadores de Lagrange","13.4","Método para hallar extremos de una función sujeta a una restricción g = 0: se resuelve ∇f = λ∇g con g = 0."),
