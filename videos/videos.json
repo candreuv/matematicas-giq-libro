@@ -3,7 +3,7 @@
 {
 "id": "bOXCLR3Wric",
 "t": "Olympiad level counting",
-"why": "<em>(relación indirecta)</em> cuenta cuántos subconjuntos de un conjunto cumplen una propiedad; es una aplicación vistosa del conjunto potencia y de contar subconjuntos."
+"why": "cuenta cuántos subconjuntos de un conjunto cumplen una propiedad; es una aplicación vistosa del conjunto potencia y de contar subconjuntos."
 }
 ],
 "175487": [
@@ -186,14 +186,14 @@
 {
 "id": "r6sGWTCMz2k",
 "t": "¿Qué es una serie de Fourier?",
-"why": "<em>(relación indirecta)</em> los coeficientes de una serie de Fourier se obtienen proyectando la función sobre senos y cosenos, que son ortogonales; es la misma idea que los coeficientes de Fourier de esta sección."
+"why": "los coeficientes de una serie de Fourier se obtienen proyectando la función sobre senos y cosenos, que son ortogonales; es la misma idea que los coeficientes de Fourier de esta sección."
 }
 ],
 "175511": [
 {
 "id": "LyGKycYT2v0",
 "t": "Productos escalares y dualidad",
-"why": "<em>(relación indirecta)</em> la proyección ortogonal sobre una recta, base del cálculo de distancias a subespacios."
+"why": "la proyección ortogonal sobre una recta, base del cálculo de distancias a subespacios."
 }
 ],
 "175513": [
@@ -231,7 +231,7 @@
 {
 "id": "PFDu9oVAE-g",
 "t": "Autovectores y autovalores",
-"why": "<em>(relación indirecta)</em> las potencias de una matriz se calculan en la base de autovectores; es la idea que lleva a la fórmula de Binet de Fibonacci."
+"why": "las potencias de una matriz se calculan en la base de autovectores; es la idea que lleva a la fórmula de Binet de Fibonacci."
 }
 ],
 "175335": [
@@ -311,14 +311,14 @@
 {
 "id": "3s7h2MHQtxc",
 "t": "Hilbert's curve: Is infinite math useful?",
-"why": "<em>(relación indirecta)</em> una curva que se obtiene como límite de otras curvas; muestra por qué importa que ese límite sea continuo."
+"why": "una curva que se obtiene como límite de otras curvas; muestra por qué importa que ese límite sea continuo."
 }
 ],
 "175395": [
 {
 "id": "IQqtsm-bBRU",
 "t": "This open problem taught me what topology is",
-"why": "<em>(relación indirecta)</em> usa argumentos de continuidad para garantizar que algo existe, como hace el teorema de Bolzano."
+"why": "usa argumentos de continuidad para garantizar que algo existe, como hace el teorema de Bolzano."
 }
 ],
 "175396": [
@@ -353,7 +353,7 @@
 {
 "id": "kfF40MiS7zA",
 "t": "Todo sobre límites, regla de L'Hôpital y épsilon-delta",
-"why": "<em>(relación indirecta)</em> la idea épsilon-delta en una variable, que en esta sección se generaliza a discos del plano."
+"why": "la idea épsilon-delta en una variable, que en esta sección se generaliza a discos del plano."
 }
 ],
 "175411": [
@@ -389,7 +389,7 @@
 {
 "id": "CfW845LNObM",
 "t": "La otra forma de visualizar las derivadas",
-"why": "<em>(relación indirecta)</em> la derivada como factor de estiramiento local, la idea que hay detrás del teorema del valor medio."
+"why": "la derivada como factor de estiramiento local, la idea que hay detrás del teorema del valor medio."
 }
 ],
 "175414": [
@@ -443,7 +443,7 @@
 {
 "id": "IHZwWFHWa-w",
 "t": "Descenso de gradiente",
-"why": "<em>(relación indirecta)</em> cómo buscar el mínimo de una función de muchas variables siguiendo el gradiente."
+"why": "cómo buscar el mínimo de una función de muchas variables siguiendo el gradiente."
 }
 ],
 "175476": [
@@ -464,14 +464,14 @@
 {
 "id": "YG15m2VwSjA",
 "t": "Visualizando la regla de la cadena y la regla del producto",
-"why": "<em>(relación indirecta)</em> el cambio de variable y la integración por partes son las reglas de la cadena y del producto leídas al revés."
+"why": "el cambio de variable y la integración por partes son las reglas de la cadena y del producto leídas al revés."
 }
 ],
 "175479": [
 {
 "id": "r6sGWTCMz2k",
 "t": "¿Qué es una serie de Fourier?",
-"why": "<em>(relación indirecta)</em> usa integrales de productos de senos y cosenos, como las de esta sección."
+"why": "usa integrales de productos de senos y cosenos, como las de esta sección."
 }
 ],
 "175480": [
