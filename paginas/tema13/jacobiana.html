@@ -12,7 +12,7 @@
 <p>Sea \(\mathbf F(x,y)=\big(x^2y,\ x+\sin y\big)\). Calcula su jacobiana en \(\mathbf a=(1,0)\) y aproxima \(\mathbf F(1.1,\,0.05)\).</p>
 <dl><dt>Soluci&oacute;n</dt><dd>
 <p>Las componentes son \(F_1=x^2y\) y \(F_2=x+\sin y\). Colocando sus gradientes por filas,</p>
-<p>\[ J\mathbf F(x,y)=\begin{pmatrix}\dfrac{\partial F_1}{\partial x}&amp;\dfrac{\partial F_1}{\partial y}\\[2mm]\dfrac{\partial F_2}{\partial x}&amp;\dfrac{\partial F_2}{\partial y}\end{pmatrix}=\begin{pmatrix}2xy&amp;x^2\\1&amp;\cos y\end{pmatrix},\qquad J\mathbf F(1,0)=\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix}. \nonumber \]</p>
+<p>\[ \begin{gathered} J\mathbf F(x,y)=\begin{pmatrix}\dfrac{\partial F_1}{\partial x}&amp;\dfrac{\partial F_1}{\partial y}\\[2mm]\dfrac{\partial F_2}{\partial x}&amp;\dfrac{\partial F_2}{\partial y}\end{pmatrix}=\begin{pmatrix}2xy&amp;x^2\\1&amp;\cos y\end{pmatrix},\\ J\mathbf F(1,0)=\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix}. \end{gathered} \nonumber \]</p>
 <p>Con \(\mathbf F(1,0)=(0,1)\) y \(\mathbf h=(0.1,\,0.05)\):</p>
 <p>\[ \mathbf F(1.1,0.05)\approx\begin{pmatrix}0\\1\end{pmatrix}+\begin{pmatrix}0&amp;1\\1&amp;1\end{pmatrix}\begin{pmatrix}0.1\\0.05\end{pmatrix}=\begin{pmatrix}0.05\\1.15\end{pmatrix}. \nonumber \]</p>
 <p>Los valores exactos son \((0.0605,\ 1.14998)\). La segunda componente es casi exacta y la primera tiene un error mayor, porque \(x^2y\) se curva m&aacute;s cerca de \(\mathbf a\).</p>

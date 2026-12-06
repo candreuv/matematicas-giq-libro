@@ -29,7 +29,7 @@
 <p>Calcula el polinomio de Taylor de orden 2 de \(f(x,y)=e^x\cos y\) en \((0,0)\) y &uacute;salo para aproximar \(f(0.1,\,0.2)\).</p>
 <dl><dt>Soluci&oacute;n</dt><dd>
 <p>Las derivadas en \((0,0)\) son</p>
-<p>\[ \begin{gathered} f=1,\quad f_x=e^x\cos y=1,\quad f_y=-e^x\sin y=0,\\ f_{xx}=e^x\cos y=1,\quad f_{xy}=-e^x\sin y=0,\quad f_{yy}=-e^x\cos y=-1. \end{gathered} \nonumber \]</p>
+<p>\[ \begin{gathered} f=1,\quad f_x=e^x\cos y=1,\\ f_y=-e^x\sin y=0,\quad f_{xx}=e^x\cos y=1,\\ f_{xy}=-e^x\sin y=0,\quad f_{yy}=-e^x\cos y=-1. \end{gathered} \nonumber \]</p>
 <p>Por tanto,</p>
 <p>\[ P_2(x,y)=1+x+\frac12\left(x^2-y^2\right). \nonumber \]</p>
 <p>Es lo mismo que multiplicar los desarrollos de una variable, \(e^x\approx1+x+\frac{x^2}2\) y \(\cos y\approx1-\frac{y^2}2\), y quedarse con los t&eacute;rminos de grado \(\le2\). En \((0.1,\,0.2)\):</p>
