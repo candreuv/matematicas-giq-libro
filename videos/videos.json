@@ -1,0 +1,503 @@
+{
+"175486": [
+{
+"id": "bOXCLR3Wric",
+"t": "Olympiad level counting",
+"why": "<em>(relación indirecta)</em> cuenta cuántos subconjuntos de un conjunto cumplen una propiedad; es una aplicación vistosa del conjunto potencia y de contar subconjuntos."
+}
+],
+"175487": [
+{
+"id": "VYQVlVoWoPY",
+"t": "¿Cómo mentir usando demostraciones visuales?",
+"why": "por qué un dibujo convincente no es una demostración."
+},
+{
+"id": "851U557j6HE",
+"t": "Los investigadores pensaron que esto era un bug (integrales de Borwein)",
+"why": "un patrón que se cumple muchas veces y de repente falla: el papel de los contraejemplos."
+}
+],
+"175490": [
+{
+"id": "5PcpBw5Hbwo",
+"t": "Complex number fundamentals",
+"why": "forma binómica y polar y el plano complejo."
+}
+],
+"175491": [
+{
+"id": "ZxYOEwM6Wbk",
+"t": "What is Euler's formula actually saying?",
+"why": "qué significa realmente la fórmula de Euler."
+},
+{
+"id": "v0YEaeIClKY",
+"t": "e^(iπ) in 3.14 minutes, using dynamics",
+"why": "la fórmula de Euler como un movimiento circular."
+}
+],
+"175492": [
+{
+"id": "b7FxPsqfkOY",
+"t": "Winding numbers and domain coloring",
+"why": "una demostración visual del teorema fundamental del álgebra."
+},
+{
+"id": "pq9LcwC7CoY",
+"t": "Intuition for i to the power i",
+"why": "logaritmos y potencias complejas."
+}
+],
+"175494": [
+{
+"id": "XkY2DOUCWMU",
+"t": "Multiplicación de matrices como composición",
+"why": "por qué el producto de matrices se define así."
+}
+],
+"175495": [
+{
+"id": "Ip3X9LOh2dk",
+"t": "El determinante",
+"why": "el determinante como factor de cambio de área o volumen."
+}
+],
+"175496": [
+{
+"id": "uQhTuRlWMxw",
+"t": "Matrices inversas, espacio columna y espacio nulo",
+"why": "sistemas lineales, rango y número de soluciones vistos geométricamente."
+}
+],
+"175497": [
+{
+"id": "uQhTuRlWMxw",
+"t": "Matrices inversas, espacio columna y espacio nulo",
+"why": "la inversa como la transformación que deshace la original."
+},
+{
+"id": "jBsC34PxzoM",
+"t": "La regla de Cramer, explicada geométricamente",
+"why": "de dónde sale la regla de Cramer."
+}
+],
+"175498": [
+{
+"id": "fNk_zzaMoSs",
+"t": "Vectores",
+"why": "qué es un vector."
+},
+{
+"id": "TgKwz5Ikpc8",
+"t": "Espacios vectoriales abstractos",
+"why": "funciones y otros objetos como vectores."
+}
+],
+"175499": [
+{
+"id": "k7RM-ot2NWY",
+"t": "Combinaciones lineales, espacio generado y vectores base",
+"why": "combinaciones lineales y envoltura lineal."
+}
+],
+"175500": [
+{
+"id": "k7RM-ot2NWY",
+"t": "Combinaciones lineales, espacio generado y vectores base",
+"why": "independencia lineal y bases."
+},
+{
+"id": "TgKwz5Ikpc8",
+"t": "Espacios vectoriales abstractos",
+"why": "bases y dimensión en espacios de funciones."
+}
+],
+"175502": [
+{
+"id": "kYB8IZa5AuE",
+"t": "Transformaciones lineales y matrices",
+"why": "qué es una aplicación lineal y cómo la describe una matriz."
+}
+],
+"175503": [
+{
+"id": "uQhTuRlWMxw",
+"t": "Matrices inversas, espacio columna y espacio nulo",
+"why": "núcleo (espacio nulo) e imagen (espacio columna)."
+},
+{
+"id": "v8VSDg_WQlA",
+"t": "Matrices no cuadradas como transformaciones",
+"why": "aplicaciones lineales entre espacios de distinta dimensión."
+}
+],
+"175504": [
+{
+"id": "P2LTAUO1TdA",
+"t": "Cambio de base",
+"why": "la matriz de cambio de base y la matriz de una aplicación en otra base."
+},
+{
+"id": "XkY2DOUCWMU",
+"t": "Multiplicación de matrices como composición",
+"why": "la composición de aplicaciones es el producto de matrices."
+}
+],
+"175505": [
+{
+"id": "PFDu9oVAE-g",
+"t": "Autovectores y autovalores",
+"why": "qué son y cómo se calculan."
+},
+{
+"id": "e50Bj7jn9IQ",
+"t": "Un truco rápido para calcular autovalores",
+"why": "autovalores de matrices 2×2 con la traza y el determinante."
+}
+],
+"175506": [
+{
+"id": "PFDu9oVAE-g",
+"t": "Autovectores y autovalores",
+"why": "la parte final explica la base de autovectores, que es lo que hace la diagonalización."
+},
+{
+"id": "P2LTAUO1TdA",
+"t": "Cambio de base",
+"why": "el cambio de base que aparece en \\(A=PDP^{-1}\\)."
+}
+],
+"175507": [
+{
+"id": "O85OWBJ2ayo",
+"t": "¿Cómo (y por qué) elevar e a la potencia de una matriz?",
+"why": "la exponencial de una matriz y su uso en sistemas que evolucionan en el tiempo."
+}
+],
+"175509": [
+{
+"id": "LyGKycYT2v0",
+"t": "Productos escalares y dualidad",
+"why": "producto escalar y proyección."
+}
+],
+"175510": [
+{
+"id": "r6sGWTCMz2k",
+"t": "¿Qué es una serie de Fourier?",
+"why": "<em>(relación indirecta)</em> los coeficientes de una serie de Fourier se obtienen proyectando la función sobre senos y cosenos, que son ortogonales; es la misma idea que los coeficientes de Fourier de esta sección."
+}
+],
+"175511": [
+{
+"id": "LyGKycYT2v0",
+"t": "Productos escalares y dualidad",
+"why": "<em>(relación indirecta)</em> la proyección ortogonal sobre una recta, base del cálculo de distancias a subespacios."
+}
+],
+"175513": [
+{
+"id": "S0ptaAXNxBU",
+"t": "¿Qué es el método de mínimos cuadrados? (AlphaOpt)",
+"why": "introducción animada y breve (3 minutos)."
+},
+{
+"id": "73xKLFsXvvM",
+"t": "Orthogonal Projection Formulas (Least Squares) (Sam Levey)",
+"why": "la solución por mínimos cuadrados como proyección ortogonal sobre el espacio columna, animada (en inglés)."
+}
+],
+"175512": [
+{
+"id": "k964_uNn3l0",
+"t": "Regresión lineal y mínimos cuadrados ordinarios (DotCSV)",
+"why": "ajuste de rectas por mínimos cuadrados, con animaciones y en español."
+},
+{
+"id": "S0ptaAXNxBU",
+"t": "¿Qué es el método de mínimos cuadrados? (AlphaOpt)",
+"why": "resumen animado de la idea del ajuste."
+}
+],
+"175333": [
+{
+"id": "elQVZLLiod4",
+"t": "The power tower puzzle",
+"why": "una sucesión definida por recurrencia y cómo estudiar su comportamiento."
+}
+],
+"175334": [
+{
+"id": "PFDu9oVAE-g",
+"t": "Autovectores y autovalores",
+"why": "<em>(relación indirecta)</em> las potencias de una matriz se calculan en la base de autovectores; es la idea que lleva a la fórmula de Binet de Fibonacci."
+}
+],
+"175335": [
+{
+"id": "kfF40MiS7zA",
+"t": "Todo sobre límites, regla de L'Hôpital y épsilon-delta",
+"why": "la definición precisa de límite."
+}
+],
+"175336": [
+{
+"id": "elQVZLLiod4",
+"t": "The power tower puzzle",
+"why": "convergencia de una sucesión recurrente y puntos fijos."
+}
+],
+"175337": [
+{
+"id": "m2MIpDrF7Es",
+"t": "¿Qué tiene de especial el número e de Euler?",
+"why": "el número \\(e\\) y la derivada de la exponencial."
+},
+{
+"id": "IAEASE5GjdI",
+"t": "Imaginary interest rates",
+"why": "interés compuesto y continuo."
+}
+],
+"175338": [
+{
+"id": "XFDM1ip5HdU",
+"t": "What does it feel like to invent math?",
+"why": "sumas parciales, series convergentes y divergentes."
+}
+],
+"175339": [
+{
+"id": "d-o3eB9sfls",
+"t": "¿Por qué está pi aquí? (el problema de Basilea)",
+"why": "la suma de la serie \\(\\sum 1/n^2\\)."
+}
+],
+"175340": [
+{
+"id": "NaL_Cb42WyY",
+"t": "Pi hiding in prime regularities",
+"why": "llega a la serie alternada de Leibniz \\(1-\\frac13+\\frac15-\\dots=\\frac\\pi4\\)."
+}
+],
+"175391": [
+{
+"id": "cEvgcoyZvB4",
+"t": "Logarithm fundamentals",
+"why": "el logaritmo como función inversa de la exponencial."
+}
+],
+"175392": [
+{
+"id": "yBw67Fb31Cs",
+"t": "Trigonometry fundamentals",
+"why": "funciones trigonométricas."
+},
+{
+"id": "4PDoT7jtxmw",
+"t": "What makes the natural log \"natural\"?",
+"why": "el logaritmo neperiano."
+}
+],
+"175393": [
+{
+"id": "kfF40MiS7zA",
+"t": "Todo sobre límites, regla de L'Hôpital y épsilon-delta",
+"why": "límites, épsilon-delta y la regla de L'Hôpital."
+}
+],
+"175394": [
+{
+"id": "3s7h2MHQtxc",
+"t": "Hilbert's curve: Is infinite math useful?",
+"why": "<em>(relación indirecta)</em> una curva que se obtiene como límite de otras curvas; muestra por qué importa que ese límite sea continuo."
+}
+],
+"175395": [
+{
+"id": "IQqtsm-bBRU",
+"t": "This open problem taught me what topology is",
+"why": "<em>(relación indirecta)</em> usa argumentos de continuidad para garantizar que algo existe, como hace el teorema de Bolzano."
+}
+],
+"175396": [
+{
+"id": "cy8r7WSuT1I",
+"t": "Why π is in the normal distribution",
+"why": "gráfica de la función de dos variables \\(e^{-x^2-y^2}\\) como superficie."
+}
+],
+"175397": [
+{
+"id": "rB83DpBJQsE",
+"t": "Divergence and curl",
+"why": "campos vectoriales y flujos."
+}
+],
+"175398": [
+{
+"id": "r6sGWTCMz2k",
+"t": "¿Qué es una serie de Fourier?",
+"why": "curvas paramétricas dibujadas con círculos que giran."
+}
+],
+"175399": [
+{
+"id": "EK32jo7i5LQ",
+"t": "Why do prime numbers make these spirals?",
+"why": "puntos y espirales en coordenadas polares."
+}
+],
+"175400": [
+{
+"id": "kfF40MiS7zA",
+"t": "Todo sobre límites, regla de L'Hôpital y épsilon-delta",
+"why": "<em>(relación indirecta)</em> la idea épsilon-delta en una variable, que en esta sección se generaliza a discos del plano."
+}
+],
+"175411": [
+{
+"id": "WUvTyaaNkzM",
+"t": "La esencia del cálculo",
+"why": "la idea general del cálculo."
+},
+{
+"id": "9vKqVkMQHKk",
+"t": "La paradoja de la derivada",
+"why": "qué es la derivada."
+}
+],
+"175412": [
+{
+"id": "S0_qX4VJhMQ",
+"t": "Fórmulas de derivadas: un enfoque geométrico",
+"why": "de dónde salen las derivadas de las funciones elementales."
+},
+{
+"id": "YG15m2VwSjA",
+"t": "Visualizando la regla de la cadena y la regla del producto",
+"why": "las reglas de derivación."
+},
+{
+"id": "qb40J4N1fa4",
+"t": "Diferenciación implícita",
+"why": "derivación implícita."
+}
+],
+"175413": [
+{
+"id": "CfW845LNObM",
+"t": "La otra forma de visualizar las derivadas",
+"why": "<em>(relación indirecta)</em> la derivada como factor de estiramiento local, la idea que hay detrás del teorema del valor medio."
+}
+],
+"175414": [
+{
+"id": "BLkz5LGWihw",
+"t": "Derivadas de orden superior",
+"why": "segunda derivada y concavidad."
+}
+],
+"175415": [
+{
+"id": "3d6DsjIBzJ4",
+"t": "Series de Taylor",
+"why": "polinomios de Taylor."
+}
+],
+"175416": [
+{
+"id": "3d6DsjIBzJ4",
+"t": "Series de Taylor",
+"why": "series de Taylor y su convergencia."
+},
+{
+"id": "O85OWBJ2ayo",
+"t": "¿Cómo (y por qué) elevar e a la potencia de una matriz?",
+"why": "la serie de potencias de la exponencial, aplicada a matrices."
+}
+],
+"175417": [
+{
+"id": "ly4S0oi3Yz8",
+"t": "¿Qué es una ecuación diferencial parcial?",
+"why": "derivadas parciales en la ecuación del calor."
+}
+],
+"175418": [
+{
+"id": "tIeHLnjs5U8",
+"t": "Cálculo de retropropagación",
+"why": "la regla de la cadena con varias variables."
+}
+],
+"175419": [
+{
+"id": "IHZwWFHWa-w",
+"t": "Descenso de gradiente",
+"why": "el gradiente como dirección de máxima variación."
+}
+],
+"175420": [
+{
+"id": "IHZwWFHWa-w",
+"t": "Descenso de gradiente",
+"why": "<em>(relación indirecta)</em> cómo buscar el mínimo de una función de muchas variables siguiendo el gradiente."
+}
+],
+"175476": [
+{
+"id": "rfG8ce4nNh0",
+"t": "¿Qué es el teorema fundamental del cálculo?",
+"why": "la integral como suma de Riemann."
+}
+],
+"175477": [
+{
+"id": "FnJqaIESC2s",
+"t": "¿Qué tiene que ver el área con la pendiente?",
+"why": "el teorema fundamental del cálculo."
+}
+],
+"175478": [
+{
+"id": "YG15m2VwSjA",
+"t": "Visualizando la regla de la cadena y la regla del producto",
+"why": "<em>(relación indirecta)</em> el cambio de variable y la integración por partes son las reglas de la cadena y del producto leídas al revés."
+}
+],
+"175479": [
+{
+"id": "r6sGWTCMz2k",
+"t": "¿Qué es una serie de Fourier?",
+"why": "<em>(relación indirecta)</em> usa integrales de productos de senos y cosenos, como las de esta sección."
+}
+],
+"175480": [
+{
+"id": "cy8r7WSuT1I",
+"t": "Why π is in the normal distribution",
+"why": "la integral de Gauss, una integral impropia."
+},
+{
+"id": "j0wJBEZdwLs",
+"t": "Pero, ¿qué es una transformada de Laplace?",
+"why": "la transformada de Laplace."
+}
+],
+"175481": [
+{
+"id": "GNcFjFmqEc8",
+"t": "Pero ¿por qué la superficie de una esfera es cuatro veces su sombra?",
+"why": "áreas y superficies calculadas sumando trozos pequeños."
+}
+],
+"175482": [
+{
+"id": "cy8r7WSuT1I",
+"t": "Why π is in the normal distribution",
+"why": "una integral doble calculada en coordenadas polares."
+}
+]
+}
