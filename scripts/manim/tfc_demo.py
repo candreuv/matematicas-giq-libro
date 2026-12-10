@@ -22,12 +22,12 @@ class TFCDemo(Scene):
         self.add(ax); self.play(Create(gf), run_time=1)
         area = ax.get_area(gf, x_range=[0, X0], color=VERDE, opacity=0.3)
         lx = MathTex("x", font_size=32).next_to(ax.c2p(X0, 0), DOWN, buff=0.12)
-        t1 = MathTex(r"g(x)=\int_0^x f(t)\,dt", font_size=32, color=VERDE).move_to([3.0, 3.3, 0])
+        t1 = MathTex(r"F(x)=\int_0^x f(t)\,dt", font_size=32, color=VERDE).move_to([3.0, 3.3, 0])
         self.play(FadeIn(area), FadeIn(lx), FadeIn(t1))
         ht = ValueTracker(1.6)
         strip = always_redraw(lambda: ax.get_area(gf, x_range=[X0, X0 + ht.get_value()], color=NARANJA, opacity=0.45))
         lxh = always_redraw(lambda: MathTex("x+h", font_size=28).set_opacity(1 if ht.get_value() > 0.4 else 0).next_to(ax.c2p(X0 + ht.get_value(), 0), DOWN, buff=0.12))
-        t2 = MathTex(r"g(x+h)-g(x)=\int_x^{x+h}f(t)\,dt", font_size=30, color=NARANJA).next_to(t1, DOWN, aligned_edge=LEFT)
+        t2 = MathTex(r"F(x+h)-F(x)=\int_x^{x+h}f(t)\,dt", font_size=30, color=NARANJA).next_to(t1, DOWN, aligned_edge=LEFT)
         self.play(FadeIn(strip), FadeIn(lxh), FadeIn(t2))
         def rect():
             h = ht.get_value(); c = ch(h); y = f(c)
@@ -40,9 +40,9 @@ class TFCDemo(Scene):
         self.play(Create(r), FadeIn(d), FadeIn(t3), FadeIn(t3b))
         panel = always_redraw(lambda: VGroup(
             MathTex(r"h=%.2f" % ht.get_value(), font_size=34),
-            MathTex(r"\frac{g(x+h)-g(x)}{h}=f(c_h)=%.3f" % f(ch(ht.get_value())), font_size=30, color=NARANJA),
+            MathTex(r"\frac{F(x+h)-F(x)}{h}=f(c_h)=%.3f" % f(ch(ht.get_value())), font_size=30, color=NARANJA),
             MathTex(r"f(x)=%.3f" % f(X0), font_size=30, color=AZUL)).arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.6, -1.6, 0]))
         self.add(panel); self.wait(0.8)
         self.play(ht.animate.set_value(0.05), run_time=6, rate_func=smooth)
-        nota = MathTex(r"h\to0:\ c_h\to x\ \Rightarrow\ g'(x)=f(x)", font_size=34).move_to([3.6, -3.2, 0])
+        nota = MathTex(r"h\to0:\ c_h\to x\ \Rightarrow\ F'(x)=f(x)", font_size=34).move_to([3.6, -3.2, 0])
         self.play(FadeIn(nota)); self.wait(2.5)
